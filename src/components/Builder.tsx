@@ -289,19 +289,34 @@ export default function Builder() {
   const [pin, setPin] = useState<{ lineup: Lineup; path: EvolutionPath | null } | null>(null);
   const [pinBusy, setPinBusy] = useState<string | undefined>();
   const pinRun = useRef(0);
-  const mapPath = async (l: Lineup) => {
+  const pinRef = useRef<EvolutionPath | null>(null);
+  const mapPath = async (l: Lineup): Promise<EvolutionPath | null> => {
     const id = ++pinRun.current;
+    pinRef.current = null;
     setPin({ lineup: l, path: null });
     const path = await buildEvolutionPath(l, { onProgress: (m) => setPinBusy(m), isCancelled: () => pinRun.current !== id });
-    if (pinRun.current !== id) return;
+    if (pinRun.current !== id) return null;
     setPinBusy(undefined);
+    pinRef.current = path;
     setPin({ lineup: l, path });
+    return path;
   };
-  const pinCurrent = () => {
-    try { localStorage.setItem("ll-pin", encodeLineup(lineupRef.current)); } catch {}
-    void mapPath(lineupRef.current);
-    setToast("Pinned. Mapping its evolution path for capacity 3–11…");
+  const pinBoard = (l: Lineup, note = true) => {
+    try { localStorage.setItem("ll-pin", encodeLineup(l)); } catch {}
+    void mapPath(l);
+    if (note) setToast("Pinned. Mapping its evolution path for capacity 3–11…");
   };
+  const pinCurrent = () => pinBoard(lineupRef.current);
+  // A board's identity for path matching: which heroes, stars, crystals and mount pairs — not tiles,
+  // so Auto-position moving heroes around doesn't count as leaving the path.
+  const boardKey = (l: Lineup) => {
+    const hero = new Map(l.units.map((u) => [u.uid, u.heroId]));
+    return l.units
+      .map((u) => `${u.heroId}*${u.star}${u.crystal ?? ""}${u.mountOf ? `>${hero.get(u.mountOf)}` : ""}`)
+      .sort()
+      .join("|");
+  };
+  const onPath = (path: EvolutionPath, l: Lineup) => Object.values(path.boards).some((b) => boardKey(b) === boardKey(l));
   const unpin = () => {
     pinRun.current++;
     setPin(null);
@@ -318,25 +333,33 @@ export default function Builder() {
     } catch {}
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loaded]);
-  const jumpTo = (capacity: number) => {
-    const board = pin?.path?.boards[capacity];
-    if (!board || !pin?.path) return false;
+  const jumpTo = (capacity: number, pathArg?: EvolutionPath | null) => {
+    const path = pathArg ?? pinRef.current;
+    const board = path?.boards[capacity];
+    if (!board || !path) return false;
     const now = lineupRef.current;
     if (now.units.length !== board.units.length || now.level !== capacity || encodeLineup(now) !== encodeLineup(board)) {
       setHistory((h) => [...h, now]);
       setLineup({ ...board, title: now.title, commander: now.commander });
     }
     setSelected(null);
-    setEvo({ dir: "path", path: pin.path, capacity });
+    setEvo({ dir: "path", path, capacity });
     return true;
   };
 
   const evolve = async (dir: "up" | "down", from?: Lineup, explore = false) => {
     const start = from ?? lineupRef.current;
-    // With a pinned path, ±1 follows it (unless exploring alternatives).
-    if (!explore && pin?.path) {
+    // With a pin, ±1 follows its path (unless exploring alternatives). If the board has left the
+    // path (loaded another lineup, edited it, used an alternative), pin the current board first.
+    if (!explore && pin) {
+      let path = pinRef.current;
+      if (!path || !onPath(path, start)) {
+        try { localStorage.setItem("ll-pin", encodeLineup(start)); } catch {}
+        setToast("Your board changed since pinning, so it's pinned now and its path is being mapped…");
+        path = await mapPath(start);
+      }
       const cur = Math.max(start.level, start.units.length);
-      if (jumpTo(dir === "up" ? cur + 1 : Math.max(3, Math.min(cur, start.units.length) - 1))) return;
+      if (path && jumpTo(dir === "up" ? cur + 1 : Math.max(3, Math.min(cur, start.units.length) - 1), path)) return;
     }
     if (evoBusy || start.units.length < (dir === "up" ? 1 : 2)) return;
     setEvo({ dir, plan: null } as Evolution);
@@ -383,7 +406,7 @@ export default function Builder() {
         value={lineup.level}
         onChange={(e) => {
           const v = +e.target.value;
-          if (pin?.path && jumpTo(v)) return;
+          if (pinRef.current && onPath(pinRef.current, lineup) && jumpTo(v)) return;
           const full = lineup.units.length >= lineup.level;
           if (v === lineup.level + 1 && full && lineup.units.length > 0) { void evolve("up"); return; }
           if (v === lineup.level - 1 && full && lineup.units.length > 1) { void evolve("down"); return; }
@@ -651,10 +674,12 @@ export default function Builder() {
             level={lineup.level}
             mine={lineup}
             onLoad={(l) => {
+              // The lineup you pick becomes the evolution reference.
+              pinBoard({ ...l, level: lineup.level, commander: lineup.commander }, false);
               setLineup((prev) => ({ ...l, level: prev.level, commander: prev.commander }));
               setSelected(null);
               setTab("build");
-              setToast(`Loaded ${l.title}.`);
+              setToast(`Loaded and pinned ${l.title}: −1 / +1 now follow its path.`);
             }}
             onBattle={(f) => {
               setOpponentId(f.id);
