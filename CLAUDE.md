@@ -159,6 +159,12 @@ Reference results (2★): SPECTRE+Mage+Balmond 700 (A at L10), Starbelle 6 board
 - `src/data/s8/items.json` (30 combat items from the in-game Equipment pages, effects hand-mapped; notes say what's approximated or not modelled) and `lib/items.ts`. Item effects exist in the score and simulator (`combatProfiles`: ATK/ATK Speed/crit/DEF/DR/lifesteal/shield/HP; penetration vs DEF, skill DMG, mana after cast, % max-HP on basics; adjacency items reach left/right neighbours) so suggestions are measured with real numbers.
 - **Never applied**: boards, Best lineups, the field, rankings and positioning are item-free. The Build sidebar's "Item suggestions" card runs `autoItems` on a copy: `itemCount(capacity)` items (1 at 3–4 … 8 at 11), each next item where it adds most power, max 3 per hero, never the same item twice on a hero (unique passives). Chou's Sash only with Chou as commander. Share links can carry items (`it`) but the UI doesn't set them.
 
+## 5h. Evolution: capacity +1 / −1 keeping the board (owner: "gift box +1 capacity should transition, not rebuild")
+
+- `lib/transition.ts`. **+1** (`planNextCapacity`): plans for a free slot if there is one, else one more slot than the heroes on the board (max 11). Shortlists 14 shop-available heroes (rarity caps) by power, places each on its best legal empty tile (nobody else moves), and judges by simulated fights vs a 10-board sparring set at the new capacity; also tries add + one swap for the 3 best adds, and lists collection boards ≤ 3 heroes away. **−1** (`planPrevCapacity`): drops the hero whose loss hurts least (greedy multi-drop when over capacity).
+- Board toolbar "−1 · Evolve · cap N · +1": applies the best option right away and opens the Evolution panel with alternatives (Use), nearby boards and "Undo step" (history stack). The Capacity picker evolves automatically on ±1 for a full board (the gift-box case).
+- The Optimizer button and dialog were removed (Best lineups + Evolution replace them); `optimize()` is still the engine behind archetypes, Fill and the field.
+
 ## 6. Code map
 
 ```

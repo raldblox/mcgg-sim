@@ -12,6 +12,7 @@ import { topOpponents } from "@/lib/field";
 import { analyze } from "@/lib/meta";
 import { exposureNotes } from "@/lib/position";
 import { reposition, type RepositionReport } from "@/lib/reposition";
+import { planNextCapacity, planPrevCapacity } from "@/lib/transition";
 import { applyMove, autoArrange, fillBoard, suggestMoves } from "@/lib/suggest";
 import { SYNERGIES } from "@/lib/synergies";
 import Board from "./Board";
@@ -23,7 +24,7 @@ import BattleView from "./BattleView";
 import BestLineups from "./BestLineups";
 import HowItWorks from "./HowItWorks";
 import Inspector from "./Inspector";
-import OptimizerModal from "./OptimizerModal";
+import EvolutionPanel, { type Evolution } from "./Evolution";
 import ScorePanel from "./ScorePanel";
 import SuggestPanel from "./SuggestPanel";
 import SynergyPanel from "./SynergyPanel";
@@ -40,7 +41,7 @@ export default function Builder() {
   const [loaded, setLoaded] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [target, setTarget] = useState<string | null>(null);
-  const [modal, setModal] = useState<null | "how" | "opt" | "export">(null);
+  const [modal, setModal] = useState<null | "how" | "export">(null);
   const [blessing, setBlessing] = useState("");
   const [toast, setToast] = useState("");
   const [tab, setTab] = useState<"build" | "best" | "battle">("build");
@@ -280,12 +281,57 @@ export default function Builder() {
   );
   const layerInfo = LAYERS.find((x) => x.id === layer)!;
 
+  // ---- Evolution: capacity +1 / −1 keeping the board ----------------------
+  const [evo, setEvo] = useState<Evolution | null>(null);
+  const [evoBusy, setEvoBusy] = useState<string | undefined>();
+  const [history, setHistory] = useState<Lineup[]>([]);
+  const evolve = async (dir: "up" | "down", from?: Lineup) => {
+    const start = from ?? lineupRef.current;
+    if (evoBusy || start.units.length < (dir === "up" ? 1 : 2)) return;
+    setEvo({ dir, plan: null } as Evolution);
+    setEvoBusy("Working…");
+    const onProgress = (m: string) => setEvoBusy(m);
+    if (dir === "up") {
+      const plan = await planNextCapacity(start, { onProgress });
+      setEvoBusy(undefined);
+      if (!plan) return;
+      const top = plan.options[0];
+      if (top && lineupRef.current === start) {
+        const label = top.kind === "add" ? `Add ${top.add.name}` : `Add ${top.add.name}, swap ${top.swapOut!.name} → ${top.swapIn!.name}`;
+        setHistory((h) => [...h, start]);
+        setLineup({ ...top.lineup, level: plan.capacity });
+        setSelected(null);
+        setEvo({ dir, plan, applied: label });
+      } else {
+        setEvo({ dir, plan });
+        if (!plan.options.length) setToast(`The board already has ${start.units.length} heroes; capacity 11 is the most.`);
+      }
+    } else {
+      const plan = await planPrevCapacity(start, { onProgress });
+      setEvoBusy(undefined);
+      if (!plan) return;
+      const top = plan.options[0];
+      if (top && lineupRef.current === start) {
+        setHistory((h) => [...h, start]);
+        setLineup(top.lineup);
+        setSelected(null);
+        setEvo({ dir, plan, applied: `Drop ${top.removed.map((h) => h.name).join(", ")}` });
+      } else setEvo({ dir, plan });
+    }
+  };
+
   const levelSelect = (
     <label className="flex items-center gap-1.5 text-sm">
       <span className="text-muted">Capacity</span>
       <select
         value={lineup.level}
-        onChange={(e) => update((l) => ({ ...l, level: +e.target.value }))}
+        onChange={(e) => {
+          const v = +e.target.value;
+          const full = lineup.units.length >= lineup.level;
+          if (v === lineup.level + 1 && full && lineup.units.length > 0) { void evolve("up"); return; }
+          if (v === lineup.level - 1 && full && lineup.units.length > 1) { void evolve("down"); return; }
+          update((l) => ({ ...l, level: v }));
+        }}
         className="rounded-md border border-line bg-panel-2 px-2 py-1.5"
       >
         {Array.from({ length: 11 }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n}</option>)}
@@ -370,7 +416,11 @@ export default function Builder() {
                 <button onClick={fill} disabled={lineup.units.length >= lineup.level || !lineup.units.length} className="rounded-md border border-line px-2.5 py-1.5 font-semibold disabled:opacity-40">
                   Fill to {lineup.level}
                 </button>
-                <button onClick={() => setModal("opt")} className="rounded-md border border-line px-2.5 py-1.5 font-semibold">Optimizer</button>
+                <span className="flex items-center overflow-hidden rounded-md border border-gold/60" title="Evolve the board: capacity −1 drops the least useful hero, +1 adds the best new hero">
+                  <button onClick={() => evolve("down")} disabled={!!evoBusy || lineup.units.length < 2} className="px-2.5 py-1.5 font-bold text-gold hover:bg-gold/10 disabled:opacity-40" aria-label="Capacity minus one">−1</button>
+                  <span className="border-x border-gold/40 px-2 py-1.5 font-semibold">Evolve · cap {lineup.level}</span>
+                  <button onClick={() => evolve("up")} disabled={!!evoBusy || lineup.units.length < 1 || (lineup.level >= 11 && lineup.units.length >= lineup.level)} className="px-2.5 py-1.5 font-bold text-gold hover:bg-gold/10 disabled:opacity-40" aria-label="Capacity plus one">+1</button>
+                </span>
                 <label className="ml-auto flex items-center gap-1.5">
                   <span className="text-muted">Layer</span>
                   <select value={layer} onChange={(e) => setLayer(e.target.value as LayerKind)} className="rounded-md border border-line bg-panel-2 px-2 py-1">
@@ -400,6 +450,27 @@ export default function Builder() {
                 ★ carry · ✦ Lightstick · ⬢ Mech Platform · ◆ crystal
               </p>
             </section>
+
+            {evo && (
+              <EvolutionPanel
+                evo={evo}
+                busy={evoBusy}
+                canUndo={history.length > 0}
+                onApply={(l, label) => {
+                  setLineup(l);
+                  setSelected(null);
+                  setEvo((e) => (e ? ({ ...e, applied: label } as Evolution) : e));
+                }}
+                onUndo={() => {
+                  const prev = history[history.length - 1];
+                  if (!prev) return;
+                  setHistory((h) => h.slice(0, -1));
+                  setLineup(prev);
+                  setEvo(null);
+                }}
+                onClose={() => setEvo(null)}
+              />
+            )}
 
             {report && (
               <PositionReport
@@ -539,18 +610,6 @@ export default function Builder() {
       )}
 
       {modal === "how" && <HowItWorks onClose={() => setModal(null)} />}
-      {modal === "opt" && (
-        <OptimizerModal
-          lineup={lineup}
-          onClose={() => setModal(null)}
-          onUse={(l) => {
-            setLineup((prev) => ({ ...l, commander: prev.commander }));
-            setSelected(null);
-            setModal(null);
-            setToast("Lineup loaded. Adjust carries and positions to taste.");
-          }}
-        />
-      )}
       {modal === "export" && (
         <ExportModal lineup={lineup} score={score} shareUrl={shareUrl} onClose={() => setModal(null)} />
       )}
