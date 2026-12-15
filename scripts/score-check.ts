@@ -1,3 +1,4 @@
+import { commanderFit } from "../src/lib/commanders";
 import { autoPlace, optimize } from "../src/lib/optimize";
 import { scoreLineup, type Lineup } from "../src/lib/score";
 import { encodeLineup, decodeLineup } from "../src/lib/share";
@@ -32,4 +33,16 @@ for (const level of [6, 8, 9, 10]) {
   const s = scoreLineup(top.lineup);
   console.log(`L${level} best`, top.power, s.grade, `${Date.now()-t}ms`, top.lineup.units.map(u=>u.heroId).join(" "));
   console.log("   ", s.active.filter(a=>a.tier).map(a=>`${a.name} ${a.count}`).join(", "));
+}
+
+{
+  // Commander: survives the share link, old links without it still decode, power unchanged.
+  const withC: Lineup = { ...boards[0], commander: { id: "chou", level: 2 } };
+  const back2 = decodeLineup(encodeLineup(withC))!;
+  console.log("commander roundtrip", JSON.stringify(back2.commander), "old link", decodeLineup(code)!.commander === undefined,
+    "power unchanged", scoreLineup(withC).power === scoreLineup(boards[0]).power);
+  for (const b of boards) {
+    const f = commanderFit({ ...b, commander: { id: "chou", level: 1 } })!;
+    console.log("chou fit", b.title.padEnd(32), f.verdict, "needs L" + f.needsLevel);
+  }
 }

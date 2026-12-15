@@ -23,6 +23,7 @@ export type Lineup = {
   units: Unit[];
   bonus: Record<string, number>; // +N to a synergy (blessings)
   lightstickCounts: boolean; // treat the Fan as a Starbelle
+  commander?: { id: string; level: number }; // shown separately; never changes power
 };
 
 export const emptyLineup = (): Lineup => ({

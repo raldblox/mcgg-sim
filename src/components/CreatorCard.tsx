@@ -1,4 +1,5 @@
 import { forwardRef } from "react";
+import { COMMANDER_BY_ID } from "@/lib/commanders";
 import { COST_COLORS, HERO_BY_ID } from "@/lib/heroes";
 import { COLS, ROWS, mechaUnit, type Lineup, type Score } from "@/lib/score";
 import { SYNERGY_BY_NAME } from "@/lib/synergies";
@@ -171,7 +172,11 @@ const CreatorCard = forwardRef<HTMLDivElement, { lineup: Lineup; score: Score; o
 
         <div style={{ marginTop: "auto", display: "flex", justifyContent: "space-between", alignItems: "flex-end", fontSize: story ? 30 : 24, color: "#9aa3b5" }}>
           <span style={{ color: "#e9ecf2", fontWeight: 800, fontSize: story ? 40 : 30 }}>{opts.handle}</span>
-          <span>Level {lineup.level} · made with Lineup Lab</span>
+          <span>
+            Level {lineup.level}
+            {lineup.commander && COMMANDER_BY_ID[lineup.commander.id] ? ` · ${COMMANDER_BY_ID[lineup.commander.id].name}` : ""}
+            {" "}· made with Lineup Lab
+          </span>
         </div>
       </div>
     );

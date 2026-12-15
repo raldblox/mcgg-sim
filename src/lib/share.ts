@@ -1,9 +1,11 @@
+import { COMMANDERS, commanderIndex } from "./commanders";
 import { HEROES, heroIndex } from "./heroes";
 import { SYNERGY_NAMES } from "./synergies";
 import type { Lineup, Unit } from "./score";
 
 // Compact, versioned share format: "1." + base64url(JSON).
 // Units: [heroIdx, star, row, col, flags, crystalIdx, mountOfIdx]
+// c (optional, added later): [commanderIdx, commanderLevel]. Old links without it still decode.
 
 type Packed = {
   t: string;
@@ -11,6 +13,7 @@ type Packed = {
   u: [number, number, number, number, number, number, number][];
   b: [number, number][];
   f: number;
+  c?: [number, number];
 };
 
 const toB64 = (s: string) =>
@@ -41,6 +44,8 @@ export function encodeLineup(l: Lineup): string {
       .map(([k, n]) => [SYNERGY_NAMES.indexOf(k), n]),
     f: l.lightstickCounts ? 1 : 0,
   };
+  const ci = l.commander ? commanderIndex(l.commander.id) : -1;
+  if (ci >= 0) p.c = [ci, l.commander!.level];
   return "1." + toB64(JSON.stringify(p));
 }
 
@@ -76,6 +81,9 @@ export function decodeLineup(code: string): Lineup | null {
       units,
       bonus,
       lightstickCounts: !!p.f,
+      commander: p.c && COMMANDERS[p.c[0]]
+        ? { id: COMMANDERS[p.c[0]].id, level: Math.min(COMMANDERS[p.c[0]].skills.length, Math.max(1, p.c[1] ?? 1)) }
+        : undefined,
     };
   } catch {
     return null;

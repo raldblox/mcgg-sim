@@ -61,7 +61,7 @@ export default function HowItWorks({ onClose }: { onClose: () => void }) {
           <h3 className="mb-1 font-semibold text-text">What it doesn&apos;t cover</h3>
           <ul className="list-disc space-y-0.5 pl-5">
             <li>Individual hero skills and stats beyond cost and star level</li>
-            <li>Items, Go Go Cards and commander skills</li>
+            <li>Items and Go Go Cards. Commander skills are shown in the Commander panel with a rough fit check, but don&apos;t change power</li>
             <li>Targeting, movement, range and what your opponent is playing</li>
             <li>Contested heroes and how hard a lineup is to assemble</li>
           </ul>

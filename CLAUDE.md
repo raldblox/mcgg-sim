@@ -47,6 +47,7 @@ The owner (GitHub `raldblox`, based in the Philippines) plays MCGG with the **Ch
 | Share link `?l=1.<base64url json>` plus localStorage autosave | `lib/share.ts` |
 | Creator card: 1080×1920 story or 1080×1080 square PNG, handle, subtitle, accent colour, grade toggle; story layout keeps a 300px bottom margin for TikTok captions | `components/CreatorCard.tsx`, `components/ExportModal.tsx` |
 | Two example lineups (the owner's real boards) | `lib/presets.ts` |
+| Commander picker (Chou only so far) with skill level, gold summary and a "fit" verdict (good/okay/weak) from the board's shape; kept across presets, Clear and optimizer results; saved in share links; shown on the creator card footer. **Never changes power.** | `lib/commanders.ts`, `components/CommanderPanel.tsx` |
 
 ---
 
@@ -78,6 +79,7 @@ The owner (GitHub `raldblox`, based in the Philippines) plays MCGG with the **Ch
 |---|---|---|
 | `src/lib/heroes.ts` | 56 heroes: name, cost (1–5, Alpha 7), synergies, `special` (gift/summon) | mcggdb.com S8 hero list, Dec 2026 |
 | `src/lib/synergies.ts` | Every synergy's tiers, effect text and `mods` (machine-readable stats) | mcggdb.com S8 synergy pages |
+| `src/lib/commanders.ts` | Commanders: skills per level, gold per win/loss, `style` that drives the fit check | Owner, in game (Chou only). Add others only from in-game text |
 
 - Tiers whose numbers are our estimates carry `approx: true` (Dragonslayer assumes 2 Dragon Soul stacks; Dawnbringer equipment and Titan 10 are rough). The UI labels them.
 - **Defender's DEF is entered ×1.5** because the bonus doubles for the first 20s of a fight. That's documented in the modal; keep the modal in sync if you change it.
@@ -142,7 +144,7 @@ scripts/score-check.ts  scores sample boards, round-trips share codes, times the
 Conventions:
 - Pure logic lives in `lib/` with **relative imports** so `tsx scripts/...` works without path aliases. Components use `@/`.
 - `CreatorCard` must use **inline styles and fixed px sizes**: `html-to-image` clones the DOM, and Tailwind classes or transforms on ancestors can render wrong.
-- The share format is versioned (`"1."` prefix) and stores hero **indices** into `HEROES`. **Reordering or removing heroes breaks old links**: append new heroes at the end, or bump to `"2."` with a migration in `decodeLineup`.
+- The share format is versioned (`"1."` prefix) and stores hero **indices** into `HEROES` (and an optional `c: [commanderIdx, level]` into `COMMANDERS`, same append-only rule). **Reordering or removing heroes breaks old links**: append new heroes at the end, or bump to `"2."` with a migration in `decodeLineup`.
 - localStorage access is always wrapped in try/catch.
 
 ---
@@ -165,7 +167,7 @@ Manual smoke test after UI changes: load both Examples; open Melissa's settings;
 
 1. **Deploy to Vercel** (section 9) and put the live URL in the README.
 2. **Data check against the in-game encyclopedia** (owner's screenshots): costs, synergies, tier numbers. Fix `heroes.ts` and `synergies.ts` and recalibrate par.
-3. **Commander support:** pick a commander (start with Chou); show its economy effect, and later weight power by level reachability.
+3. **Commander support:** done for Chou (Dec 15, 2026): picker, effect, fit verdict, share links, card. Next: add more commanders from the owner's in-game screenshots (append to `COMMANDERS`, never reorder: share links store indices), and new `style`s with their own fit rules for non-economy commanders.
 4. **Compare mode:** A vs B side by side, and a compare card for TikTok ("Which is stronger?").
 5. **Shareable OG images** for share links (Next.js `ImageResponse` at `/api/og?l=…`) so links preview nicely on social apps.
 6. **Short share URLs:** if links get too long, add a tiny KV store (Vercel KV/Upstash) for `/l/<id>`.

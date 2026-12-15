@@ -10,6 +10,7 @@ import {
 import { decodeLineup, encodeLineup } from "@/lib/share";
 import { SYNERGIES } from "@/lib/synergies";
 import Board from "./Board";
+import CommanderPanel from "./CommanderPanel";
 import ExportModal from "./ExportModal";
 import HeroPool from "./HeroPool";
 import HowItWorks from "./HowItWorks";
@@ -217,7 +218,7 @@ export default function Builder() {
           onChange={(e) => {
             const p = PRESETS.find((x) => x.id === e.target.value);
             if (p) {
-              setLineup(p.build());
+              setLineup((l) => ({ ...p.build(), commander: l.commander }));
               setSelected(null);
             }
           }}
@@ -261,7 +262,7 @@ export default function Builder() {
               <button
                 onClick={() => {
                   if (lineup.units.length && !window.confirm("Clear the board?")) return;
-                  setLineup((l) => ({ ...emptyLineup(), title: l.title, level: l.level }));
+                  setLineup((l) => ({ ...emptyLineup(), title: l.title, level: l.level, commander: l.commander }));
                   setSelected(null);
                 }}
                 className="rounded-md border border-line px-2 py-1 text-xs text-muted hover:text-text"
@@ -328,6 +329,8 @@ export default function Builder() {
               The Lightstick holder counts as a Starbelle (check in-game; unconfirmed for Season 8)
             </label>
           </section>
+
+          <CommanderPanel lineup={lineup} onChange={(commander) => update((l) => ({ ...l, commander }))} />
         </div>
 
         <aside className="order-3 flex flex-col gap-3 lg:order-3">
@@ -354,7 +357,7 @@ export default function Builder() {
           lineup={lineup}
           onClose={() => setModal(null)}
           onUse={(l) => {
-            setLineup(l);
+            setLineup((prev) => ({ ...l, commander: prev.commander }));
             setSelected(null);
             setModal(null);
             setToast("Lineup loaded. Adjust carries and positions to taste.");
