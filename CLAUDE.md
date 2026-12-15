@@ -147,6 +147,13 @@ Reference results (2★): SPECTRE+Mage+Balmond 700 (A at L10), Starbelle 6 board
 - **Board display**: a blessed hero (crystal) shows a "◆ Synergy" badge on its icon; other synergies appear only on hover (owner wants a clean board); a synergy-count strip sits above the board.
 - **Layers** (`lib/layers.ts`): damage dealt, damage taken, survival (share of the fight alive) and Shadeweaver wind, from fights against the 6 strongest boards, both sides. Tiles are tinted and labelled.
 
+## 5f. Best positions = `lib/reposition.ts` (owner: "should be based on different arrangements tested against different lineups")
+
+1. **Sparring set** (`sparringSet`): the 5 strongest boards plus boards chosen to cover other synergies and threats (divers, leapers, crowd bombardment, sky/spread hitters) — 12 opponents (8 for Auto-position).
+2. **Starting formations** (`startFormations`): your layout (if legal), rule-based, mirrored, carries in the centre, tanks stacked left/right, spread corners, 2 random legal layouts. Each is hill-climbed (45 steps; 25 for Auto) under the formation rules against the sparring set, both sides.
+3. **Validation** (`check`): the 3 best candidates and your layout fight the **whole collection** (both sides) and 4 randomized-crit fights per sparring opponent. Combined score = 0.6 × collection win + 0.4 × randomized win (+ core survival tiebreak). Applied only if it beats yours by > 0.01, or if your layout breaks the formation rules.
+4. **Position report** panel under the board: before/after for collection win, randomized win and core survival; which collection boards it got better/worse against; winning formation; fights run (~6,000, ~4 s); Undo. `position.ts`'s simpler `optimizePositions` is still used by `npm run field`.
+
 ## 6. Code map
 
 ```

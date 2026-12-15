@@ -10,7 +10,8 @@ import {
 import { decodeLineup, encodeLineup } from "@/lib/share";
 import { topOpponents } from "@/lib/field";
 import { analyze } from "@/lib/meta";
-import { coreLife, exposureNotes, optimizePositions } from "@/lib/position";
+import { exposureNotes } from "@/lib/position";
+import { reposition, type RepositionReport } from "@/lib/reposition";
 import { applyMove, autoArrange, fillBoard, suggestMoves } from "@/lib/suggest";
 import { SYNERGIES } from "@/lib/synergies";
 import Board from "./Board";
@@ -27,6 +28,7 @@ import ScorePanel from "./ScorePanel";
 import SuggestPanel from "./SuggestPanel";
 import SynergyPanel from "./SynergyPanel";
 import SynergyStrip from "./SynergyStrip";
+import PositionReport from "./PositionReport";
 import ThreeStarList from "./ThreeStarList";
 
 const STORAGE_KEY = "ll-lineup-v1";
@@ -220,30 +222,30 @@ export default function Builder() {
   };
 
   // ---- Positioning, fill and layers (on the board toolbar) ----------------
+  const lineupRef = useRef(lineup);
+  lineupRef.current = lineup;
+  const [report, setReport] = useState<{ r: RepositionReport; prev: Lineup } | null>(null);
   const bestPositions = async (start: Lineup, auto = false) => {
     if (start.units.length < 2 || posBusy) return;
-    const opp = topOpponents(start.level);
-    const opps = opp.map((o) => ({ ...o.lineup, level: start.level }));
-    const winBefore = analyze(start, opp).winRate;
-    const lifeBefore = coreLife(start, opps);
-    setPosBusy(auto ? "Auto-positioning…" : "Testing 0%");
-    const res = await optimizePositions(start, opp, {
-      steps: auto ? 70 : 150, yieldEvery: 8,
-      onProgress: (p) => setPosBusy(`${auto ? "Auto-positioning" : "Testing"} ${Math.round((p.step / p.steps) * 100)}%`),
+    setPosBusy(auto ? "Auto-positioning…" : "Testing…");
+    const r = await reposition(start, {
+      light: auto,
+      onProgress: (msg) => setPosBusy(msg),
     });
     setPosBusy(undefined);
-    const improved = res.after > res.before + 0.01;
-    const notes = exposureNotes(improved ? res.lineup : start);
-    const tail = notes.length ? ` Weak spot: ${notes.join(" ")}` : "";
-    if (improved) {
-      const winAfter = analyze(res.lineup, opp).winRate;
-      const lifeAfter = coreLife(res.lineup, opps);
-      // Only apply if the board hasn't changed meanwhile.
-      setLineup((l) => (l === start ? res.lineup : l));
-      setToast(`${auto ? "Auto-positioned" : "Repositioned"}: wins vs top boards ${Math.round(winBefore * 100)}% → ${Math.round(winAfter * 100)}%, core heroes survive ${lifeBefore.toFixed(1)} s → ${lifeAfter.toFixed(1)} s.${tail}`);
-    } else if (!auto) {
-      setToast(`No better layout found (wins ${Math.round(winBefore * 100)}%, core heroes survive ${lifeBefore.toFixed(1)} s).${tail}`);
+    if (!r) return;
+    // Only apply if the board hasn't changed meanwhile.
+    const unchanged = lineupRef.current === start;
+    const applied = r.applied && unchanged;
+    if (applied) setLineup(r.lineup);
+    if (!auto || applied) {
+      setReport({
+        r: applied || !r.applied ? r : { ...r, applied: false, reason: "Your board changed while testing, so nothing was applied. Run it again." },
+        prev: start,
+      });
     }
+    const notes = exposureNotes(r.lineup);
+    if (notes.length && !auto) setToast(`Weak spot: ${notes.join(" ")}`);
   };
 
   const fill = () => {
@@ -269,8 +271,6 @@ export default function Builder() {
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [compKey, autoPos, loaded]);
-  const lineupRef = useRef(lineup);
-  lineupRef.current = lineup;
 
   const [layer, setLayer] = useState<LayerKind>("none");
   const layerData = useMemo(
@@ -399,6 +399,14 @@ export default function Builder() {
                 ★ carry · ✦ Lightstick · ⬢ Mech Platform · ◆ crystal
               </p>
             </section>
+
+            {report && (
+              <PositionReport
+                report={report.r}
+                onUndo={() => { setLineup(report.prev); setReport(null); }}
+                onClose={() => setReport(null)}
+              />
+            )}
 
             {sel && (
               <Inspector

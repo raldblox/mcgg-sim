@@ -37,12 +37,12 @@ export function positionFitness(l: Lineup, opponents: Lineup[]): number {
 }
 
 // Small deterministic RNG so the same board gives the same answer.
-function rng(seed: number) {
+export function rng(seed: number) {
   let s = seed >>> 0 || 1;
   return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
 }
 
-function syncMounts(units: Unit[]) {
+export function syncMounts(units: Unit[]) {
   for (const m of units) {
     if (!m.mountOf) continue;
     const r = units.find((u) => u.uid === m.mountOf);
@@ -51,7 +51,7 @@ function syncMounts(units: Unit[]) {
 }
 
 /** One random neighbour: swap two fighters, or move one to an empty tile. Melee stays out of the back row. */
-function neighbour(l: Lineup, rand: () => number): Lineup {
+export function neighbour(l: Lineup, rand: () => number): Lineup {
   const units = l.units.map((u) => ({ ...u }));
   const fighters = units.filter((u) => !u.mountOf);
   const occupied = new Set(fighters.map((u) => `${u.row}:${u.col}`));
