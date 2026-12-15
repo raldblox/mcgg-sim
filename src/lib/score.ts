@@ -107,9 +107,11 @@ export type ActiveSynergy = {
 export function countSynergies(l: Lineup): ActiveSynergy[] {
   const seen: Record<string, Set<string>> = {};
   for (const u of l.units) {
-    for (const t of unitTraits(u)) {
-      (seen[t] ??= new Set()).add(u.heroId + (u.crystal === t ? `#${u.uid}` : ""));
-    }
+    // Heroes count once per synergy (two copies of a hero count once).
+    for (const t of HERO_BY_ID[u.heroId].traits) (seen[t] ??= new Set()).add(u.heroId);
+    // A Magic Crystal always adds +1 to its synergy: a Choice Magic Crystal on one of the hero's own
+    // synergies (the in-game options) counts that synergy twice; a specific crystal adds a new one.
+    if (u.crystal) (seen[u.crystal] ??= new Set()).add(`crystal#${u.uid}`);
     if (l.lightstickCounts && u.lightstick && !unitTraits(u).includes("Starbelle")) {
       (seen["Starbelle"] ??= new Set()).add(`fan#${u.uid}`);
     }
@@ -353,7 +355,7 @@ export function scoreLineup(l: Lineup): Score {
 
 /** Grade relative to what a strong board at this level usually reaches. */
 export function gradeFor(power: number, level: number): Score["grade"] {
-  const par = PAR_BY_LEVEL[Math.max(1, Math.min(11, level))] ?? 735;
+  const par = PAR_BY_LEVEL[Math.max(1, Math.min(11, level))] ?? 720;
   const r = power / par;
   if (r >= 1.15) return "S";
   if (r >= 0.95) return "A";
@@ -364,7 +366,7 @@ export function gradeFor(power: number, level: number): Score["grade"] {
 
 // Par = 85% of the optimizer's best 2-star board per capacity: shop costs, rarity caps, 1 crystal (npm run calibrate).
 export const PAR_BY_LEVEL: Record<number, number> = {
-  1: 35, 2: 80, 3: 130, 4: 175, 5: 230, 6: 310, 7: 390, 8: 505, 9: 630, 10: 735, 11: 825,
+  1: 40, 2: 80, 3: 125, 4: 170, 5: 225, 6: 305, 7: 375, 8: 485, 9: 620, 10: 720, 11: 810,
 };
 
 function warnings(l: Lineup, active: ActiveSynergy[]): string[] {

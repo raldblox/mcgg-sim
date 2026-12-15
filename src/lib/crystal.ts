@@ -1,10 +1,13 @@
 import { HERO_BY_ID } from "./heroes";
-import { countSynergies, scoreLineup, unitBase, unitTraits, type Lineup, type Unit } from "./score";
+import { countSynergies, scoreLineup, unitBase, type Lineup, type Unit } from "./score";
 import { SYNERGIES, SYNERGY_BY_NAME } from "./synergies";
 
-// Magic Crystals: a crystal on a hero adds one synergy to it (+1 to that synergy).
-// Every lineup is assumed to have at least one (Choice Magic Crystals arrive at the start of
-// stages II, III and IV). In-game, synergies whose highest tier is below 4 can't be offered.
+// Magic Crystals (+1 to a synergy). The dependable one is the Choice Magic Crystal (start of stages
+// II, III and IV): in-game, its first two options are the holder's OWN Faction and Role synergies
+// (the third is random), and minor synergies (highest tier below 4) never appear. So automatic
+// crystals only double one of the holder's own synergies — e.g. a 5th Starbelle with a Starbelle
+// crystal makes Starbelle 6. Specific crystals (creep drops) can add a new synergy; those are only
+// set by hand in the hero's settings.
 
 export const DEFAULT_CRYSTALS = 1;
 
@@ -14,10 +17,11 @@ export const CRYSTAL_SYNERGIES = SYNERGIES.filter(
 
 export const crystalCount = (l: Lineup) => l.units.filter((u) => u.crystal).length;
 
-/** Put a crystal for `synergy` on the weakest fighter that doesn't have it and has no crystal yet. */
+/** Choice Magic Crystal for `synergy` on a hero that already has it (its own faction/role). */
 export function withCrystal(l: Lineup, synergy: string): Lineup | null {
+  if (!CRYSTAL_SYNERGIES.includes(synergy)) return null;
   const holder = l.units
-    .filter((u) => !u.mountOf && !u.crystal && !unitTraits(u).includes(synergy) && !HERO_BY_ID[u.heroId].special)
+    .filter((u) => !u.mountOf && !u.crystal && HERO_BY_ID[u.heroId].traits.includes(synergy) && !HERO_BY_ID[u.heroId].special)
     .sort((a, b) => unitBase(a) - unitBase(b))[0];
   if (!holder) return null;
   return { ...l, units: l.units.map((u) => (u.uid === holder.uid ? { ...u, crystal: synergy } : u)) };

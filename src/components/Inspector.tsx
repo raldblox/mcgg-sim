@@ -2,6 +2,7 @@
 
 import { HERO_BY_ID } from "@/lib/heroes";
 import { heroStats } from "@/lib/heroStats";
+import { CRYSTAL_SYNERGIES } from "@/lib/crystal";
 import { SYNERGIES } from "@/lib/synergies";
 import { unitTraits, type Unit, type UnitScore } from "@/lib/score";
 import HeroToken from "./HeroToken";
@@ -76,16 +77,23 @@ export default function Inspector({
         )}
 
         <label className="col-span-2 flex flex-col gap-1 sm:col-span-3">
-          <span className="text-xs text-muted">◆ Magic Crystal / blessing (adds a synergy)</span>
+          <span className="text-xs text-muted">◆ Magic Crystal (+1 to a synergy)</span>
           <select
             value={unit.crystal ?? ""}
             onChange={(e) => onChange({ crystal: e.target.value || undefined })}
             className="rounded-md border border-line bg-panel-2 px-2 py-2"
           >
             <option value="">None</option>
-            {SYNERGIES.filter((s) => !hero.traits.includes(s.name)).map((s) => (
-              <option key={s.name} value={s.name}>{s.name}</option>
-            ))}
+            <optgroup label="Choice Magic Crystal: this hero's own synergies">
+              {hero.traits.filter((t) => CRYSTAL_SYNERGIES.includes(t)).map((t) => (
+                <option key={t} value={t}>{t} (counts twice)</option>
+              ))}
+            </optgroup>
+            <optgroup label="Specific crystal (creep drop / random 3rd option)">
+              {SYNERGIES.filter((s) => !hero.traits.includes(s.name) && CRYSTAL_SYNERGIES.includes(s.name)).map((s) => (
+                <option key={s.name} value={s.name}>{s.name}</option>
+              ))}
+            </optgroup>
           </select>
         </label>
 
