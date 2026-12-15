@@ -2,7 +2,7 @@
 
 import type { Lineup } from "@/lib/score";
 import { rarityCaps, shopOdds } from "@/lib/rules";
-import type { ShrinkPlan, TransitionPlan } from "@/lib/transition";
+import type { EvolutionPath, ShrinkPlan, TransitionPlan } from "@/lib/transition";
 import HeroToken from "./HeroToken";
 import LineupStrip from "./LineupStrip";
 
@@ -22,7 +22,8 @@ function ShopLine({ capacity }: { capacity: number }) {
 
 export type Evolution =
   | { dir: "up"; plan: TransitionPlan | null; applied?: string }
-  | { dir: "down"; plan: ShrinkPlan | null; applied?: string };
+  | { dir: "down"; plan: ShrinkPlan | null; applied?: string }
+  | { dir: "path"; path: EvolutionPath; capacity: number };
 
 /** Board evolution: capacity +1 (best new hero) or −1 (drop the least useful hero), with alternatives. */
 export default function EvolutionPanel({
@@ -32,6 +33,8 @@ export default function EvolutionPanel({
   onApply,
   onUndo,
   onClose,
+  onJump,
+  onExplore,
 }: {
   evo: Evolution;
   busy?: string;
@@ -39,8 +42,12 @@ export default function EvolutionPanel({
   onApply: (l: Lineup, label: string) => void;
   onUndo: () => void;
   onClose: () => void;
+  onJump?: (capacity: number) => void;
+  onExplore?: (dir: "up" | "down") => void;
 }) {
+  if (evo.dir === "path") return <PathPanel evo={evo} canUndo={canUndo} onUndo={onUndo} onClose={onClose} onJump={onJump} onExplore={onExplore} />;
   const head = evo.plan ? `Capacity ${evo.plan.capacity}` : evo.dir === "up" ? "Capacity +1" : "Capacity −1";
+  void onJump;
   return (
     <section aria-label="Board evolution" className="rounded-2xl border border-gold/50 bg-panel p-3 text-xs">
       <div className="mb-2 flex items-center gap-2">
@@ -158,6 +165,64 @@ export default function EvolutionPanel({
           <p className="mt-2 text-[11px] text-muted">{evo.plan.fights.toLocaleString()} simulated fights.</p>
         </>
       )}
+    </section>
+  );
+}
+
+/** Following the pinned lineup's evolution path: a timeline of capacities 3–11. */
+function PathPanel({
+  evo,
+  canUndo,
+  onUndo,
+  onClose,
+  onJump,
+  onExplore,
+}: {
+  evo: Extract<Evolution, { dir: "path" }>;
+  canUndo: boolean;
+  onUndo: () => void;
+  onClose: () => void;
+  onJump?: (capacity: number) => void;
+  onExplore?: (dir: "up" | "down") => void;
+}) {
+  const { path, capacity } = evo;
+  const caps = Object.keys(path.boards).map(Number).sort((a, b) => a - b);
+  const board = path.boards[capacity];
+  return (
+    <section aria-label="Board evolution" className="rounded-2xl border border-gold/50 bg-panel p-3 text-xs">
+      <div className="mb-2 flex items-center gap-2">
+        <h2 className="mr-auto font-display text-sm font-bold uppercase tracking-wider text-gold">
+          📌 Pinned path · capacity {capacity}
+        </h2>
+        {canUndo && <button onClick={onUndo} className="rounded-md border border-line px-2 py-1 font-semibold">Undo step</button>}
+        <button onClick={onClose} className="rounded-md px-2 py-1 text-muted hover:text-text" aria-label="Close">✕</button>
+      </div>
+      <ShopLine capacity={capacity} />
+      <ol className="mb-2 flex flex-wrap gap-1" aria-label="Evolution path">
+        {caps.map((c) => (
+          <li key={c}>
+            <button
+              onClick={() => onJump?.(c)}
+              aria-current={c === capacity ? "step" : undefined}
+              className={`flex flex-col items-center rounded-md px-2 py-1 ${c === capacity ? "bg-gold font-bold text-gold-ink" : c === path.pinCapacity ? "bg-panel-2 ring-1 ring-gold/70" : "bg-panel-2 hover:bg-panel-2/70"}`}
+              title={`Capacity ${c}: ${path.boards[c].units.length} heroes${c === path.pinCapacity ? " (pinned)" : ""}`}
+            >
+              <span className="tabular-nums">{c}{c === path.pinCapacity ? " 📌" : ""}</span>
+              <span className={`text-[10px] tabular-nums ${c === capacity ? "" : "text-muted"}`}>{pct(path.wins[c] ?? 0)}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <p className="mb-2 text-muted">
+        Following your pinned lineup: −1 and +1 (and the Capacity picker) move along this path, so going down and
+        back up always returns to the same boards. Each step down follows the shop at that capacity; each step up adds
+        the best hero. Percentages are simulated wins against varied strong boards at that capacity.
+      </p>
+      {board && <LineupStrip lineup={board} size={24} />}
+      <div className="mt-2 flex flex-wrap gap-2">
+        <button onClick={() => onExplore?.("down")} className="rounded-md border border-line px-2 py-1 font-semibold">Explore −1 alternatives</button>
+        <button onClick={() => onExplore?.("up")} className="rounded-md border border-line px-2 py-1 font-semibold">Explore +1 alternatives</button>
+      </div>
     </section>
   );
 }

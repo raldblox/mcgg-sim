@@ -12,7 +12,7 @@ import { topOpponents } from "@/lib/field";
 import { analyze } from "@/lib/meta";
 import { exposureNotes } from "@/lib/position";
 import { reposition, type RepositionReport } from "@/lib/reposition";
-import { planNextCapacity, planPrevCapacity } from "@/lib/transition";
+import { buildEvolutionPath, planNextCapacity, planPrevCapacity, type EvolutionPath } from "@/lib/transition";
 import { applyMove, autoArrange, fillBoard, suggestMoves } from "@/lib/suggest";
 import { SYNERGIES } from "@/lib/synergies";
 import Board from "./Board";
@@ -285,8 +285,59 @@ export default function Builder() {
   const [evo, setEvo] = useState<Evolution | null>(null);
   const [evoBusy, setEvoBusy] = useState<string | undefined>();
   const [history, setHistory] = useState<Lineup[]>([]);
-  const evolve = async (dir: "up" | "down", from?: Lineup) => {
+  // Pinned lineup: its evolution path (capacity 3–11) makes ±1 consistent both ways.
+  const [pin, setPin] = useState<{ lineup: Lineup; path: EvolutionPath | null } | null>(null);
+  const [pinBusy, setPinBusy] = useState<string | undefined>();
+  const pinRun = useRef(0);
+  const mapPath = async (l: Lineup) => {
+    const id = ++pinRun.current;
+    setPin({ lineup: l, path: null });
+    const path = await buildEvolutionPath(l, { onProgress: (m) => setPinBusy(m), isCancelled: () => pinRun.current !== id });
+    if (pinRun.current !== id) return;
+    setPinBusy(undefined);
+    setPin({ lineup: l, path });
+  };
+  const pinCurrent = () => {
+    try { localStorage.setItem("ll-pin", encodeLineup(lineupRef.current)); } catch {}
+    void mapPath(lineupRef.current);
+    setToast("Pinned. Mapping its evolution path for capacity 3–11…");
+  };
+  const unpin = () => {
+    pinRun.current++;
+    setPin(null);
+    setPinBusy(undefined);
+    try { localStorage.removeItem("ll-pin"); } catch {}
+    setEvo((e) => (e?.dir === "path" ? null : e));
+  };
+  useEffect(() => {
+    if (!loaded) return;
+    try {
+      const code = localStorage.getItem("ll-pin");
+      const l = code ? decodeLineup(code) : null;
+      if (l) void mapPath(l);
+    } catch {}
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loaded]);
+  const jumpTo = (capacity: number) => {
+    const board = pin?.path?.boards[capacity];
+    if (!board || !pin?.path) return false;
+    const now = lineupRef.current;
+    if (now.units.length !== board.units.length || now.level !== capacity || encodeLineup(now) !== encodeLineup(board)) {
+      setHistory((h) => [...h, now]);
+      setLineup({ ...board, title: now.title, commander: now.commander });
+    }
+    setSelected(null);
+    setEvo({ dir: "path", path: pin.path, capacity });
+    return true;
+  };
+
+  const evolve = async (dir: "up" | "down", from?: Lineup, explore = false) => {
     const start = from ?? lineupRef.current;
+    // With a pinned path, ±1 follows it (unless exploring alternatives).
+    if (!explore && pin?.path) {
+      const cur = Math.max(start.level, start.units.length);
+      if (jumpTo(dir === "up" ? cur + 1 : Math.max(3, Math.min(cur, start.units.length) - 1))) return;
+    }
     if (evoBusy || start.units.length < (dir === "up" ? 1 : 2)) return;
     setEvo({ dir, plan: null } as Evolution);
     setEvoBusy("Working…");
@@ -332,6 +383,7 @@ export default function Builder() {
         value={lineup.level}
         onChange={(e) => {
           const v = +e.target.value;
+          if (pin?.path && jumpTo(v)) return;
           const full = lineup.units.length >= lineup.level;
           if (v === lineup.level + 1 && full && lineup.units.length > 0) { void evolve("up"); return; }
           if (v === lineup.level - 1 && full && lineup.units.length > 1) { void evolve("down"); return; }
@@ -426,6 +478,20 @@ export default function Builder() {
                   <span className="border-x border-gold/40 px-2 py-1.5 font-semibold">Evolve · cap {lineup.level}</span>
                   <button onClick={() => evolve("up")} disabled={!!evoBusy || lineup.units.length < 1 || (lineup.level >= 11 && lineup.units.length >= lineup.level)} className="px-2.5 py-1.5 font-bold text-gold hover:bg-gold/10 disabled:opacity-40" aria-label="Capacity plus one">+1</button>
                 </span>
+                {pin ? (
+                  <span className="flex items-center gap-1 rounded-md bg-gold/15 px-2 py-1.5 font-semibold text-gold" title="Evolution follows this pinned lineup's path">
+                    📌 {pinBusy ?? `Pinned · cap ${pin.path?.pinCapacity ?? pin.lineup.level}`}
+                    {pin.path && (
+                      <button onClick={() => setEvo({ dir: "path", path: pin.path!, capacity: Math.max(3, Math.min(11, lineup.level)) })} className="ml-1 underline">path</button>
+                    )}
+                    <button onClick={pinCurrent} className="ml-1 underline" title="Pin the current board instead">re-pin</button>
+                    <button onClick={unpin} className="ml-1 underline">unpin</button>
+                  </span>
+                ) : (
+                  <button onClick={pinCurrent} disabled={lineup.units.length < 2} className="rounded-md border border-gold/60 px-2.5 py-1.5 font-semibold text-gold disabled:opacity-40" title="Pin this lineup: evolution then follows its path, so down and back up returns here">
+                    📌 Pin
+                  </button>
+                )}
                 <label className="ml-auto flex items-center gap-1.5">
                   <span className="text-muted">Layer</span>
                   <select value={layer} onChange={(e) => setLayer(e.target.value as LayerKind)} className="rounded-md border border-line bg-panel-2 px-2 py-1">
@@ -474,6 +540,8 @@ export default function Builder() {
                   setEvo(null);
                 }}
                 onClose={() => setEvo(null)}
+                onJump={(c) => { jumpTo(c); }}
+                onExplore={(d) => { void evolve(d, undefined, true); }}
               />
             )}
 

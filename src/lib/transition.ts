@@ -295,3 +295,45 @@ function lost(before: Lineup, after: Lineup): string[] {
     .filter((x) => x.tier && (a.get(x.name) ?? 0) < x.tier.n)
     .map((x) => `${x.name} ${x.tier!.n}`);
 }
+
+export type EvolutionPath = {
+  pinned: Lineup;
+  pinCapacity: number;
+  boards: Record<number, Lineup>; // capacity -> board on the path
+  wins: Record<number, number>; // capacity -> share of fights won vs that capacity's sparring set
+};
+
+/**
+ * The pinned lineup's full evolution path, capacity 3–11: down by the shop rules (planPrevCapacity),
+ * up by the best add (planNextCapacity). Evolving while pinned follows this path, so going down and
+ * back up returns exactly to the pinned board.
+ */
+export async function buildEvolutionPath(
+  pinned: Lineup,
+  opts: { onProgress?: (msg: string) => void; isCancelled?: () => boolean } = {},
+): Promise<EvolutionPath | null> {
+  const pinCapacity = Math.max(3, Math.min(11, Math.max(pinned.level, pinned.units.length)));
+  const start: Lineup = { ...pinned, level: pinCapacity };
+  const boards: Record<number, Lineup> = { [pinCapacity]: start };
+  let cur = start;
+  for (let c = pinCapacity - 1; c >= 3; c--) {
+    opts.onProgress?.(`Mapping the path down: capacity ${c}`);
+    const plan = await planPrevCapacity({ ...cur, level: c + 1 }, { isCancelled: opts.isCancelled });
+    if (!plan || !plan.options[0]) return null;
+    cur = { ...plan.options[0].lineup, level: c };
+    boards[c] = cur;
+  }
+  cur = start;
+  for (let c = pinCapacity + 1; c <= 11; c++) {
+    opts.onProgress?.(`Mapping the path up: capacity ${c}`);
+    const full = { ...cur, level: c - 1 };
+    const plan = await planNextCapacity(full, { isCancelled: opts.isCancelled });
+    if (!plan) return null;
+    if (!plan.options[0]) break;
+    cur = { ...plan.options[0].lineup, level: c };
+    boards[c] = cur;
+  }
+  const wins: Record<number, number> = {};
+  for (const [c, l] of Object.entries(boards)) wins[+c] = winVs(l, sparringSet(+c, 10));
+  return { pinned: start, pinCapacity, boards, wins };
+}
