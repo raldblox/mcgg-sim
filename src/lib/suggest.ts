@@ -1,10 +1,13 @@
 import { HEROES, HERO_BY_ID, defaultRow, type Hero } from "./heroes";
 import { arrange, newUid, optimize } from "./optimize";
+import { bestCrystal, crystalCount, DEFAULT_CRYSTALS, fillCrystals } from "./crystal";
 import { maxShopCost, shopOdds } from "./rules";
 import { countSynergies, scoreLineup, unitTraits, type Lineup, type Unit } from "./score";
 
 export type Move = {
-  kind: "add" | "swap";
+  kind: "add" | "swap" | "crystal";
+  crystal?: string; // for kind "crystal": the synergy the crystal adds (hero = holder)
+  holderUid?: string;
   hero: Hero;
   out?: Hero; // the hero replaced, for swaps
   outUid?: string;
@@ -41,6 +44,9 @@ export function swapIn(l: Lineup, outUid: string, heroId: string, star: Unit["st
 
 /** Apply a suggested move exactly as it was scored. */
 export function applyMove(l: Lineup, m: Move): Lineup {
+  if (m.kind === "crystal" && m.holderUid && m.crystal) {
+    return { ...l, units: l.units.map((u) => (u.uid === m.holderUid ? { ...u, crystal: m.crystal } : u)) };
+  }
   if (m.kind === "swap" && m.outUid) return swapIn(l, m.outUid, m.hero.id);
   return withHero(l, m.hero.id) ?? l;
 }
@@ -89,10 +95,22 @@ export function suggestMoves(l: Lineup, opts: { limit?: number; includeSpecial?:
       }
     }
   }
+  // Every lineup gets a Magic Crystal: suggest the best one if the board has none yet.
+  if (l.units.length && crystalCount(l) < DEFAULT_CRYSTALS) {
+    const c = bestCrystal(l);
+    if (c && c.gain > 0) {
+      moves.push({
+        kind: "crystal", crystal: c.synergy, holderUid: c.holder.uid, hero: HERO_BY_ID[c.holder.heroId],
+        delta: c.gain, power: base + c.gain, unlocks: unlocked(l, c.lineup), odds: 0,
+      });
+    }
+  }
   moves.sort((a, b) => b.delta - a.delta);
   // One entry per incoming hero (its best version).
   const seen = new Set<string>();
-  return moves.filter((m) => (seen.has(m.hero.id) ? false : (seen.add(m.hero.id), true))).slice(0, limit);
+  return moves
+    .filter((m) => m.kind === "crystal" || (seen.has(m.hero.id) ? false : (seen.add(m.hero.id), true)))
+    .slice(0, limit);
 }
 
 /**
@@ -151,6 +169,7 @@ export function fillBoard(l: Lineup, opts: { maxCost?: number } = {}): Lineup | 
     star: 2,
     includeSpecial: false,
     maxCost,
+    crystals: 0,
   });
   if (!top) return null;
   // Keep the player's own units (stars, crystals) and add only the new heroes.
@@ -161,5 +180,6 @@ export function fillBoard(l: Lineup, opts: { maxCost?: number } = {}): Lineup | 
     const added = withHero(next, u.heroId, 2);
     if (added) next = added;
   }
+  next = fillCrystals(next, DEFAULT_CRYSTALS);
   return autoArrange(next);
 }

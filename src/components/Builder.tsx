@@ -8,6 +8,9 @@ import {
   emptyLineup, mechaUnit, scoreLineup, type Lineup, type Unit,
 } from "@/lib/score";
 import { decodeLineup, encodeLineup } from "@/lib/share";
+import { topOpponents } from "@/lib/field";
+import { analyze } from "@/lib/meta";
+import { optimizePositions } from "@/lib/position";
 import { applyMove, autoArrange, fillBoard, suggestMoves } from "@/lib/suggest";
 import { SYNERGIES } from "@/lib/synergies";
 import Board from "./Board";
@@ -23,6 +26,7 @@ import OptimizerModal from "./OptimizerModal";
 import ScorePanel from "./ScorePanel";
 import SuggestPanel from "./SuggestPanel";
 import SynergyPanel from "./SynergyPanel";
+import ThreeStarList from "./ThreeStarList";
 
 const STORAGE_KEY = "ll-lineup-v1";
 const ORDER = [3, 2, 4, 1, 5, 0, 6];
@@ -37,6 +41,7 @@ export default function Builder() {
   const [toast, setToast] = useState("");
   const [tab, setTab] = useState<"build" | "best" | "battle">("build");
   const [opponentId, setOpponentId] = useState<string | null>(null);
+  const [posBusy, setPosBusy] = useState<string | undefined>();
 
   // Load from a share link first, then from this browser.
   useEffect(() => {
@@ -215,7 +220,7 @@ export default function Builder() {
 
   const levelSelect = (
     <label className="flex items-center gap-1.5 text-sm">
-      <span className="text-muted">Level</span>
+      <span className="text-muted">Capacity</span>
       <select
         value={lineup.level}
         onChange={(e) => update((l) => ({ ...l, level: +e.target.value }))}
@@ -398,7 +403,28 @@ export default function Builder() {
                 const after = scoreLineup(next).power;
                 setToast(after > before ? `Rearranged: power ${before} → ${after}.` : "Already the best arrangement found.");
               }}
-              onFill={() => {
+              positionBusy={posBusy}
+            onBestPositions={async () => {
+              if (lineup.units.length < 2) return;
+              const start = lineup;
+              const opp = topOpponents(start.level);
+              const before = analyze(start, opp).winRate;
+              setPosBusy("Testing 0%");
+              const res = await optimizePositions(start, opp, {
+                steps: 120, yieldEvery: 8,
+                onProgress: (p) => setPosBusy(`Testing ${Math.round((p.step / p.steps) * 100)}%`),
+              });
+              setPosBusy(undefined);
+              const after = analyze(res.lineup, opp).winRate;
+              if (after > before) {
+                setLineup((l) => (l === start ? res.lineup : l));
+                setSelected(null);
+                setToast(`Better positions: wins vs top boards ${Math.round(before * 100)}% → ${Math.round(after * 100)}%.`);
+              } else {
+                setToast("Current positions are already the best found.");
+              }
+            }}
+            onFill={() => {
                 const next = fillBoard(lineup);
                 if (!next) return;
                 setLineup(next);
@@ -406,6 +432,7 @@ export default function Builder() {
                 setToast(`Filled to level ${lineup.level}: power ${score.power} → ${scoreLineup(next).power}.`);
               }}
             />
+            <ThreeStarList lineup={lineup} />
             <SynergyPanel active={score.active} />
           </aside>
         </main>

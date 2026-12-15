@@ -1,3 +1,5 @@
+import statsData from "../data/s8/hero-stats.json";
+
 // Season 8 hero pool: name, gold cost and synergies.
 // Source: compiled from public community data (mcggdb.com, Dec 2026).
 // Update this file when a new season or patch changes the pool.
@@ -93,8 +95,16 @@ const MAGIC = ["Mage", "Stargazer"];
 const MAGIC_NAMES = new Set(["harley", "angela"]);
 const FRONT_NAMES = new Set(["alpha", "ling", "fanny", "karina", "gray", "yi-sun-shin", "leo"]);
 
-/** Rough default position. Players can move anyone. */
+/** In-game ATK Range (2★) where captured; melee is 1. */
+export function heroRange(id: string): number | null {
+  const r = (statsData as { heroes: Record<string, { range: number[] }> }).heroes[id]?.range;
+  return r ? r[1] : null;
+}
+
+/** Default row from real attack range: melee front, range 2 middle, range 3+ back. */
 export function defaultRow(h: Hero): 0 | 1 | 2 {
+  const range = heroRange(h.id);
+  if (range !== null) return range <= 1 ? 0 : range === 2 ? 1 : 2;
   if (h.traits.some((t) => FRONT.includes(t)) || FRONT_NAMES.has(h.id)) return 0;
   if (h.traits.includes("Stargazer") && !h.traits.includes("Mage") && h.cost <= 3) return 1;
   return 2;

@@ -1,420 +1,1046 @@
 {
- "6": [
+ "3": [
   {
    "focus": "Highest power",
-   "code": "1.eyJ0IjoiU1BFQ1RSRSAyIMK3IFN0YXJiZWxsZSAyIMK3IERyYWdvbnNsYXllciAyIiwibCI6NiwidSI6W1szNSwyLDIsMCwzLC0xLC0xXSxbMzcsMiwwLDQsMCwtMSwtMV0sWzMyLDIsMCwzLDAsLTEsLTFdLFsyMiwyLDAsNSwwLC0xLC0xXSxbMzgsMiwwLDIsMCwtMSwtMV0sWzI0LDIsMCwxLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiRkFJUlkgVEFJTCAyIMK3IFN0YXJnYXplciAyIiwibCI6MywidSI6W1sxMiwyLDIsMCwxLC0xLC0xXSxbMTYsMiwyLDQsMSw1LC0xXSxbMjQsMiwwLDQsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "SPECTRE",
-   "code": "1.eyJ0IjoiU1BFQ1RSRSA0IMK3IERyYWdvbnNsYXllciAyIMK3IFN3aWZ0YmxhZGUgMiIsImwiOjYsInUiOltbMzIsMiwwLDMsMCwtMSwtMV0sWzI0LDIsMCw0LDAsLTEsLTFdLFsxNywyLDAsMSwwLC0xLC0xXSxbMywyLDAsNSwwLC0xLC0xXSxbMzUsMiwyLDAsMSwtMSwtMV0sWzM3LDIsMCwyLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiU1BFQ1RSRSAyIMK3IERhdW50bGVzcyAyIiwibCI6MywidSI6W1syNCwyLDAsMSwxLC0xLC0xXSxbMTcsMiwxLDQsMSwtMSwtMV0sWzMsMiwwLDYsMCwxNSwtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "Starbelle",
-   "code": "1.eyJ0IjoiU3RhcmJlbGxlIDQgwrcgRGVhZGV5ZSAyIiwibCI6NiwidSI6W1szOCwyLDAsMywwLC0xLC0xXSxbMjIsMiwwLDIsMCwtMSwtMV0sWzEsMiwwLDQsMCwtMSwtMV0sWzE4LDIsMiwzLDAsLTEsLTFdLFszNSwyLDIsMCwzLC0xLC0xXSxbMjEsMiwyLDYsMSwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+   "code": "1.eyJ0IjoiU3RhcmJlbGxlIDIgwrcgRGVmZW5kZXIgMiIsImwiOjMsInUiOltbMjIsMiwyLDAsMywtMSwtMV0sWzEsMiwyLDYsMSwtMSwtMV0sWzE4LDIsMiwyLDAsMTQsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "Dragonslayer",
-   "code": "1.eyJ0IjoiRHJhZ29uc2xheWVyIDQgwrcgRGF3bmJyaW5nZXIgMiDCtyBTdGFyZ2F6ZXIgMiIsImwiOjYsInUiOltbMzUsMiwyLDAsMSwtMSwtMV0sWzM3LDIsMCwyLDAsLTEsLTFdLFsxNCwyLDAsNCwwLC0xLC0xXSxbMzAsMiwxLDMsMCwtMSwtMV0sWzMzLDIsMiw2LDEsLTEsLTFdLFs0MiwyLDAsMywwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiRHJhZ29uc2xheWVyIDIgwrcgU3RhcmdhemVyIDIgwrcgQnJ1aXNlciAyIiwibCI6MywidSI6W1sxNCwyLDEsMCwxLC0xLC0xXSxbMTYsMiwyLDQsMSwtMSwtMV0sWzMwLDIsMCwyLDAsMTgsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "Frostrider",
-   "code": "1.eyJ0IjoiRnJvc3RyaWRlciA0IMK3IERlYWRleWUgMiDCtyBEZWZlbmRlciAyIiwibCI6NiwidSI6W1szNiwyLDIsNiwwLC0xLDNdLFsyOCwyLDAsMiwwLC0xLC0xXSxbMjAsMiwwLDQsMCwtMSwtMV0sWzExLDIsMiw2LDEsLTEsLTFdLFszNSwyLDIsMCwxLC0xLC0xXSxbMzIsMiwwLDMsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+   "code": "1.eyJ0IjoiRnJvc3RyaWRlciAyIMK3IERlZmVuZGVyIDIiLCJsIjozLCJ1IjpbWzI4LDIsMSwwLDAsLTEsMl0sWzIwLDIsMiwwLDEsLTEsLTFdLFsxMSwyLDEsMCwxLDE0LC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Titan",
-   "code": "1.eyJ0IjoiVGl0YW4gNCDCtyBEZWFkZXllIDIgwrcgRGVmZW5kZXIgMiIsImwiOjYsInUiOltbMzEsMiwwLDIsNCwtMSwtMV0sWzQwLDIsMiwzLDAsLTEsLTFdLFsyMSwyLDIsMCwxLC0xLC0xXSxbMiwyLDAsNCwwLC0xLC0xXSxbMzUsMiwyLDYsMSwtMSwtMV0sWzMyLDIsMCwzLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiVGl0YW4gMiDCtyBEZWZlbmRlciAyIiwibCI6MywidSI6W1syMSwyLDEsMSwxLC0xLC0xXSxbMiwyLDAsMiw0LC0xLC0xXSxbOSwyLDAsMywxLDE0LC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "FAIRY TAIL",
-   "code": "1.eyJ0IjoiRkFJUlkgVEFJTCA0IMK3IERyYWdvbnNsYXllciAyIMK3IFN3aWZ0YmxhZGUgMiIsImwiOjYsInUiOltbMzksMiwyLDMsMCwtMSwtMV0sWzM0LDIsMCwyLDAsLTEsLTFdLFsyMywyLDAsNCwwLC0xLC0xXSxbMTIsMiwyLDAsMSwtMSwtMV0sWzM1LDIsMiw2LDEsLTEsLTFdLFszNywyLDAsMywwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiRkFJUlkgVEFJTCAyIMK3IFN0YXJnYXplciAyIiwibCI6MywidSI6W1syMywyLDEsMywwLC0xLC0xXSxbMTIsMiwxLDAsMSwtMSwtMV0sWzcsMiwyLDAsMSwxMywtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "Echomancer",
-   "code": "1.eyJ0IjoiRWNob21hbmNlciA0IMK3IFN0YXJnYXplciAyIiwibCI6NiwidSI6W1s0MSwyLDIsMiwwLC0xLC0xXSxbMjUsMiwwLDMsMCwtMSwtMV0sWzE2LDIsMiwwLDEsLTEsLTFdLFs4LDIsMiw0LDAsLTEsLTFdLFszNSwyLDIsNiwxLC0xLC0xXSxbMzMsMiwyLDMsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+   "code": "1.eyJ0IjoiRWNob21hbmNlciAyIMK3IFN0YXJnYXplciAyIiwibCI6MywidSI6W1syNSwyLDAsNiwxLC0xLC0xXSxbMTYsMiwyLDMsMSwtMSwtMV0sWzgsMiwwLDQsMCwxMywtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "Dawnbringer",
-   "code": "1.eyJ0IjoiRGF3bmJyaW5nZXIgNCDCtyBEcmFnb25zbGF5ZXIgMiDCtyBTd2lmdGJsYWRlIDIiLCJsIjo2LCJ1IjpbWzQyLDIsMCwzLDAsLTEsLTFdLFszMywyLDIsNiwxLC0xLC0xXSxbMjcsMiwwLDQsMCwtMSwtMV0sWzEzLDIsMCwxLDAsLTEsLTFdLFszNSwyLDIsMCwxLC0xLC0xXSxbMzcsMiwwLDIsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+   "code": "1.eyJ0IjoiRGF3bmJyaW5nZXIgMiDCtyBTd2lmdGJsYWRlIDIiLCJsIjozLCJ1IjpbWzI3LDIsMiwwLDEsLTEsLTFdLFsxMywyLDEsNSwxLC0xLC0xXSxbMCwyLDIsMywwLDE2LC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Shadeweaver",
-   "code": "1.eyJ0IjoiRHJhZ29uc2xheWVyIDIgwrcgU2hhZGV3ZWF2ZXIgMiDCtyBEZWFkZXllIDIiLCJsIjo2LCJ1IjpbWzEwLDIsMSwwLDAsLTEsLTFdLFsyNiwyLDEsNiwwLC0xLC0xXSxbMzUsMiwyLDAsMSwtMSwtMV0sWzMyLDIsMCwzLDAsLTEsLTFdLFszNywyLDAsMiwwLC0xLC0xXSxbMjEsMiwyLDYsMSwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+   "code": "1.eyJ0IjoiU2hhZGV3ZWF2ZXIgMiDCtyBNYWdlIDIgwrcgRGVmZW5kZXIgMiIsImwiOjMsInUiOltbMTAsMiwyLDAsMSwxMSwtMV0sWzI2LDIsMiw2LDAsLTEsLTFdLFsyMCwyLDAsNiwxLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Mage",
-   "code": "1.eyJ0IjoiTWFnZSA0IMK3IFNoYWRld2VhdmVyIDIgwrcgRGVmZW5kZXIgMiIsImwiOjYsInUiOltbMzksMiwyLDAsMSwtMSwtMV0sWzQwLDIsMiw2LDEsLTEsLTFdLFsyNiwyLDEsNiwwLC0xLC0xXSxbMTgsMiwyLDMsMCwtMSwtMV0sWzEwLDIsMSwwLDAsLTEsLTFdLFszMiwyLDAsMywwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiTWFnZSAyIMK3IFN0YXJiZWxsZSAyIiwibCI6MywidSI6W1syNiwyLDEsMSwzLC0xLC0xXSxbMTgsMiwwLDUsMSwtMSwtMV0sWzYsMiwxLDMsMCwxLC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Deadeye",
-   "code": "1.eyJ0IjoiRGVhZGV5ZSA0IMK3IERyYWdvbnNsYXllciAyIMK3IEZBSVJZIFRBSUwgMiIsImwiOjYsInUiOltbMzUsMiwyLDAsMSwtMSwtMV0sWzIxLDIsMiw2LDEsLTEsLTFdLFsxMSwyLDIsMywwLC0xLC0xXSxbNywyLDIsMiwwLC0xLC0xXSxbMzcsMiwwLDMsMCwtMSwtMV0sWzM0LDIsMCwyLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
-  },
-  {
-   "focus": "Stargazer",
-   "code": "1.eyJ0IjoiU3RhcmdhemVyIDQgwrcgRHJhZ29uc2xheWVyIDIgwrcgRGF3bmJyaW5nZXIgMiIsImwiOjYsInUiOltbMzMsMiwyLDMsMCwtMSwtMV0sWzE2LDIsMiwwLDEsLTEsLTFdLFsxMiwyLDEsMywwLC0xLC0xXSxbMzAsMiwxLDIsMCwtMSwtMV0sWzM1LDIsMiw2LDEsLTEsLTFdLFs0MiwyLDAsMywwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
-  },
-  {
-   "focus": "Defender",
-   "code": "1.eyJ0IjoiRGVmZW5kZXIgNCDCtyBTdGFyYmVsbGUgMiIsImwiOjYsInUiOltbMzIsMiwwLDMsMCwtMSwtMV0sWzIwLDIsMCw0LDAsLTEsLTFdLFsyMiwyLDAsMSwwLC0xLC0xXSxbMTAsMiwxLDAsMCwtMSwtMV0sWzM1LDIsMiwwLDMsLTEsLTFdLFszOCwyLDAsMiwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiRGVhZGV5ZSAyIMK3IEZBSVJZIFRBSUwgMiIsImwiOjMsInUiOltbMjEsMiwxLDAsMSwtMSwtMV0sWzExLDIsMiwyLDEsNSwtMV0sWzcsMiwyLDYsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "Dauntless",
-   "code": "1.eyJ0IjoiRGF1bnRsZXNzIDQgwrcgU1BFQ1RSRSAyIiwibCI6NiwidSI6W1szOCwyLDAsMiwwLC0xLC0xXSxbMjQsMiwwLDQsMCwtMSwtMV0sWzI1LDIsMCwxLDAsLTEsLTFdLFsxMywyLDAsNSwwLC0xLC0xXSxbMzUsMiwyLDAsMSwtMSwtMV0sWzMyLDIsMCwzLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiRGF1bnRsZXNzIDIgwrcgV2VhcG9uIE1hc3RlciAyIiwibCI6MywidSI6W1syNCwyLDEsMSwxLC0xLC0xXSxbMjUsMiwyLDYsMSwxNywtMV0sWzEzLDIsMSwwLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "Swiftblade",
-   "code": "1.eyJ0IjoiU3dpZnRibGFkZSA0IMK3IFNQRUNUUkUgMiDCtyBEcmFnb25zbGF5ZXIgMiIsImwiOjYsInUiOltbMzcsMiwwLDIsMCwtMSwtMV0sWzM0LDIsMCw0LDAsLTEsLTFdLFsyNywyLDAsMSwwLC0xLC0xXSxbMTcsMiwwLDUsMCwtMSwtMV0sWzM1LDIsMiwwLDEsLTEsLTFdLFszMiwyLDAsMywwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiU3dpZnRibGFkZSAyIMK3IFNQRUNUUkUgMiIsImwiOjMsInUiOltbMjcsMiwxLDAsMSwtMSwtMV0sWzE3LDIsMCw0LDEsLTEsLTFdLFs0LDIsMSw1LDAsMCwtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "Weapon Master",
-   "code": "1.eyJ0IjoiV2VhcG9uIE1hc3RlciA0IMK3IFRpdGFuIDIgwrcgRGVhZGV5ZSAyIiwibCI6NiwidSI6W1szNiwyLDAsMywwLC0xLC0xXSxbMzEsMiwwLDIsMCwtMSwtMV0sWzIzLDIsMCw0LDAsLTEsLTFdLFsxLDIsMCwxLDAsLTEsLTFdLFszNSwyLDIsMCwxLC0xLC0xXSxbMjEsMiwyLDYsMSwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+   "code": "1.eyJ0IjoiV2VhcG9uIE1hc3RlciAyIMK3IEZBSVJZIFRBSUwgMiIsImwiOjMsInUiOltbMjMsMiwxLDEsMSwtMSwtMV0sWzEsMiwyLDMsMCwtMSwtMV0sWzEzLDIsMSwwLDEsNSwtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "Bruiser",
-   "code": "1.eyJ0IjoiQnJ1aXNlciA0IMK3IERyYWdvbnNsYXllciAyIMK3IERhd25icmluZ2VyIDIiLCJsIjo2LCJ1IjpbWzQyLDIsMCwzLDAsLTEsLTFdLFsyOCwyLDAsMiwwLC0xLC0xXSxbMTksMiwwLDQsMCwtMSwtMV0sWzE0LDIsMCwxLDAsLTEsLTFdLFszNSwyLDIsMCwxLC0xLC0xXSxbMzMsMiwyLDYsMSwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+   "code": "1.eyJ0IjoiQnJ1aXNlciAyIMK3IERyYWdvbnNsYXllciAyIMK3IE1pc3RiZW5kZXIgMSIsImwiOjMsInUiOltbMjgsMiwxLDAsMSwtMSwtMV0sWzE5LDIsMiw2LDEsMiwtMV0sWzE0LDIsMCwyLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "Phasewarper",
-   "code": "1.eyJ0IjoiU2hhZGV3ZWF2ZXIgMiDCtyBNYWdlIDIgwrcgRGVmZW5kZXIgMiIsImwiOjYsInUiOltbMjYsMiwxLDYsMCwtMSwtMV0sWzgsMiwyLDMsMCwtMSwtMV0sWzM1LDIsMiwwLDEsLTEsLTFdLFszMiwyLDAsMywwLC0xLC0xXSxbMTAsMiwxLDAsMCwtMSwtMV0sWzM5LDIsMiw2LDEsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiTWFnZSAyIMK3IFBoYXNld2FycGVyIDIiLCJsIjozLCJ1IjpbWzI2LDIsMSw2LDEsLTEsLTFdLFs4LDIsMSw0LDAsMTEsLTFdLFsyMSwyLDEsMCwxLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Scavenger",
-   "code": "1.eyJ0IjoiU2NhdmVuZ2VyIDMgwrcgRHJhZ29uc2xheWVyIDIgwrcgRGF3bmJyaW5nZXIgMiIsImwiOjYsInUiOltbNDEsMiwyLDYsMSwtMSwtMV0sWzksMiwyLDMsMCwtMSwtMV0sWzAsMiwyLDIsMCwtMSwtMV0sWzM1LDIsMiwwLDEsLTEsLTFdLFszNywyLDAsMiwwLC0xLC0xXSxbNDIsMiwwLDMsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+   "code": "1.eyJ0IjoiU3RhcmdhemVyIDIgwrcgU2NhdmVuZ2VyIDIiLCJsIjozLCJ1IjpbWzksMiwxLDEsMCwtMSwtMV0sWzAsMiwyLDYsMSwxMywtMV0sWzE2LDIsMSwwLDEsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  }
+ ],
+ "4": [
+  {
+   "focus": "Highest power",
+   "code": "1.eyJ0IjoiRkFJUlkgVEFJTCAyIMK3IEVjaG9tYW5jZXIgMiDCtyBTdGFyZ2F6ZXIgMiIsImwiOjQsInUiOltbMTIsMiwyLDYsMSwtMSwtMV0sWzE2LDIsMiwzLDEsNSwtMV0sWzI0LDIsMCw1LDAsLTEsLTFdLFsyNSwyLDAsMCwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "SPECTRE",
+   "code": "1.eyJ0IjoiU1BFQ1RSRSA0IMK3IEJydWlzZXIgMiDCtyBNaXN0YmVuZGVyIDEiLCJsIjo0LCJ1IjpbWzI0LDIsMCw0LDAsLTEsLTFdLFsxNywyLDEsMCwwLC0xLC0xXSxbMywyLDAsMiwwLC0xLC0xXSxbMTksMiwwLDMsMCwwLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Starbelle",
+   "code": "1.eyJ0IjoiU3RhcmJlbGxlIDQgwrcgRGVmZW5kZXIgMiIsImwiOjQsInUiOltbMjIsMiwxLDIsMCwtMSwtMV0sWzEsMiwyLDAsMywtMSwtMV0sWzE4LDIsMiw2LDEsLTEsLTFdLFsyMCwyLDEsMCwwLDEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Dragonslayer",
+   "code": "1.eyJ0IjoiRHJhZ29uc2xheWVyIDIgwrcgRWNob21hbmNlciAyIMK3IFN0YXJnYXplciAyIiwibCI6NCwidSI6W1sxNCwyLDAsNiwwLC0xLC0xXSxbMTYsMiwyLDYsMSwtMSwtMV0sWzMwLDIsMiwwLDEsNiwtMV0sWzE5LDIsMSwwLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Dragonslayer",
+   "code": "1.eyJ0IjoiRHJhZ29uc2xheWVyIDIgwrcgRkFJUlkgVEFJTCAyIMK3IFN0YXJnYXplciAyIiwibCI6NCwidSI6W1sxNCwyLDAsNSwwLC0xLC0xXSxbMTIsMiwxLDEsMSwtMSwtMV0sWzMwLDIsMSwyLDEsMTcsLTFdLFsyMywyLDAsMCwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Frostrider",
+   "code": "1.eyJ0IjoiRnJvc3RyaWRlciA0IMK3IERlYWRleWUgMiIsImwiOjQsInUiOltbMjgsMiwyLDYsMCwtMSwyXSxbMjAsMiwwLDAsMCwtMSwtMV0sWzExLDIsMiw2LDEsLTEsLTFdLFsyMSwyLDEsMSwxLDMsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Titan",
+   "code": "1.eyJ0IjoiVGl0YW4gNCDCtyBEZWZlbmRlciAyIiwibCI6NCwidSI6W1syMSwyLDIsMCwxLC0xLC0xXSxbMiwyLDAsMiwwLC0xLC0xXSxbOSwyLDAsNCwwLC0xLC0xXSxbMjAsMiwwLDAsMCw0LC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "FAIRY TAIL",
+   "code": "1.eyJ0IjoiRkFJUlkgVEFJTCA0IMK3IFN0YXJnYXplciAyIiwibCI6NCwidSI6W1syMywyLDAsNSwwLC0xLC0xXSxbMTIsMiwxLDAsMSwtMSwtMV0sWzcsMiwxLDEsMCwtMSwtMV0sWzE2LDIsMCwwLDEsNSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Echomancer",
+   "code": "1.eyJ0IjoiRWNob21hbmNlciA0IMK3IFN0YXJnYXplciAyIiwibCI6NCwidSI6W1syNSwyLDEsMCwwLC0xLC0xXSxbMTYsMiwyLDAsMSwtMSwtMV0sWzgsMiwwLDUsMCwtMSwtMV0sWzMwLDIsMiw2LDEsNiwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Dawnbringer",
+   "code": "1.eyJ0IjoiRGF3bmJyaW5nZXIgNCIsImwiOjQsInUiOltbMjcsMiwxLDIsMCwtMSwtMV0sWzEzLDIsMCw2LDAsLTEsLTFdLFswLDIsMiw2LDEsLTEsLTFdLFsyMSwyLDIsMCwxLDcsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Shadeweaver",
+   "code": "1.eyJ0IjoiU3RhcmJlbGxlIDIgwrcgU2hhZGV3ZWF2ZXIgMiDCtyBNYWdlIDIiLCJsIjo0LCJ1IjpbWzEwLDIsMSwyLDAsLTEsLTFdLFsyNiwyLDIsMCwzLC0xLC0xXSxbMjIsMiwwLDIsMCwtMSwtMV0sWzE4LDIsMiw2LDEsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Shadeweaver",
+   "code": "1.eyJ0IjoiU2hhZGV3ZWF2ZXIgMiDCtyBTdGFyZ2F6ZXIgMiDCtyBEZWZlbmRlciAyIiwibCI6NCwidSI6W1sxMCwyLDAsMSwwLC0xLC0xXSxbMjYsMiwwLDYsMCwxNCwtMV0sWzE2LDIsMiw2LDEsLTEsLTFdLFsxMiwyLDIsNCwxLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Mage",
+   "code": "1.eyJ0IjoiTWFnZSA0IiwibCI6NCwidSI6W1syNiwyLDEsNiwxLC0xLC0xXSxbMTgsMiwyLDIsMCwtMSwtMV0sWzYsMiwyLDMsMCwtMSwtMV0sWzIxLDIsMiwwLDEsMTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Deadeye",
+   "code": "1.eyJ0IjoiRGVhZGV5ZSA0IMK3IEZBSVJZIFRBSUwgMiIsImwiOjQsInUiOltbMjEsMiwxLDMsMSwtMSwtMV0sWzExLDIsMiwzLDAsLTEsLTFdLFs3LDIsMiwyLDAsLTEsLTFdLFsxMiwyLDIsNiwxLDEyLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Stargazer",
+   "code": "1.eyJ0IjoiU3RhcmdhemVyIDQgwrcgRkFJUlkgVEFJTCAyIiwibCI6NCwidSI6W1sxNiwyLDIsNiwxLC0xLC0xXSxbMTIsMiwyLDMsMSwtMSwtMV0sWzMwLDIsMCw0LDAsLTEsLTFdLFsyOSwyLDEsMCwwLDUsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Defender",
+   "code": "1.eyJ0IjoiRGVmZW5kZXIgNCIsImwiOjQsInUiOltbMjAsMiwwLDMsMCwtMSwtMV0sWzIyLDIsMCwwLDAsLTEsLTFdLFsxMCwyLDAsMiwwLC0xLC0xXSxbMjEsMiwxLDMsMSwxNCwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Dauntless",
+   "code": "1.eyJ0IjoiRGF1bnRsZXNzIDQiLCJsIjo0LCJ1IjpbWzI0LDIsMSwxLDAsLTEsLTFdLFsyNSwyLDAsNSwwLC0xLC0xXSxbMTMsMiwwLDIsMCwtMSwtMV0sWzIxLDIsMSwwLDEsMTUsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Swiftblade",
+   "code": "1.eyJ0IjoiU3dpZnRibGFkZSA0IMK3IFNQRUNUUkUgMiIsImwiOjQsInUiOltbMjcsMiwwLDEsMCwtMSwtMV0sWzE3LDIsMSwwLDAsLTEsLTFdLFs0LDIsMCwyLDAsLTEsLTFdLFsyNCwyLDAsNCwwLDE2LC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Weapon Master",
+   "code": "1.eyJ0IjoiV2VhcG9uIE1hc3RlciA0IMK3IEZBSVJZIFRBSUwgMiIsImwiOjQsInUiOltbMjMsMiwwLDEsMCwtMSwtMV0sWzEsMiwyLDAsMSwtMSwtMV0sWzEzLDIsMCw2LDAsLTEsLTFdLFsxMiwyLDEsMSwxLDE3LC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Bruiser",
+   "code": "1.eyJ0IjoiQnJ1aXNlciA0IMK3IE1pc3RiZW5kZXIgMSIsImwiOjQsInUiOltbMjgsMiwxLDEsMCwtMSwtMV0sWzE5LDIsMCwyLDAsLTEsLTFdLFsxNCwyLDAsNiwwLC0xLC0xXSxbMjEsMiwwLDAsMSwxOCwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Phasewarper",
+   "code": "1.eyJ0IjoiU2hhZGV3ZWF2ZXIgMiDCtyBNYWdlIDIgwrcgRGVmZW5kZXIgMiIsImwiOjQsInUiOltbMjYsMiwyLDAsMSwtMSwtMV0sWzgsMiwyLDYsMSwxMSwtMV0sWzIwLDIsMCwwLDAsLTEsLTFdLFsxMCwyLDAsMywwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Scavenger",
+   "code": "1.eyJ0IjoiRkFJUlkgVEFJTCAyIMK3IFN0YXJnYXplciAyIMK3IFNjYXZlbmdlciAyIiwibCI6NCwidSI6W1s5LDIsMCw2LDAsLTEsLTFdLFswLDIsMiwyLDAsNSwtMV0sWzE2LDIsMiw2LDEsLTEsLTFdLFsxMiwyLDIsMCwxLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  }
+ ],
+ "5": [
+  {
+   "focus": "Highest power",
+   "code": "1.eyJ0IjoiU3RhcmdhemVyIDQgwrcgU1BFQ1RSRSAyIMK3IEVjaG9tYW5jZXIgMiIsImwiOjUsInUiOltbMTIsMiwxLDQsMSwtMSwtMV0sWzE2LDIsMiw0LDEsLTEsLTFdLFsyNCwyLDAsMCwwLC0xLC0xXSxbMjUsMiwwLDYsMCwxMywtMV0sWzI5LDIsMCwxLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "SPECTRE",
+   "code": "1.eyJ0IjoiU1BFQ1RSRSA0IMK3IFN0YXJnYXplciAyIMK3IERhdW50bGVzcyAyIiwibCI6NSwidSI6W1syNCwyLDEsMSwwLC0xLC0xXSxbMTcsMiwxLDAsMCwtMSwtMV0sWzMsMiwwLDUsMCwtMSwtMV0sWzI5LDIsMiw2LDEsMTUsLTFdLFsxNiwyLDIsMCwxLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Starbelle",
+   "code": "1.eyJ0IjoiU3RhcmJlbGxlIDQgwrcgU3RhcmdhemVyIDIiLCJsIjo1LCJ1IjpbWzIyLDIsMCwwLDAsLTEsLTFdLFsxLDIsMiwyLDAsLTEsLTFdLFsxOCwyLDIsNSwwLC0xLC0xXSxbMTIsMiwxLDAsMCwxLC0xXSxbMTYsMiwyLDAsMywtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Starbelle",
+   "code": "1.eyJ0IjoiU3RhcmJlbGxlIDQgwrcgU2hhZGV3ZWF2ZXIgMiDCtyBNYWdlIDIiLCJsIjo1LCJ1IjpbWzIyLDIsMCwwLDAsLTEsLTFdLFsxLDIsMiw2LDMsLTEsLTFdLFsxOCwyLDEsMCwxLC0xLC0xXSxbMjYsMiwyLDAsMCwxLC0xXSxbMTAsMiwwLDMsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Dragonslayer",
+   "code": "1.eyJ0IjoiRHJhZ29uc2xheWVyIDIgwrcgRkFJUlkgVEFJTCAyIMK3IFN0YXJnYXplciAyIiwibCI6NSwidSI6W1sxNCwyLDAsNSwwLC0xLC0xXSxbMTIsMiwyLDAsMSwtMSwtMV0sWzMwLDIsMiw2LDEsMTcsLTFdLFsxOSwyLDAsMywwLC0xLC0xXSxbMjMsMiwxLDEsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Frostrider",
+   "code": "1.eyJ0IjoiRnJvc3RyaWRlciA0IMK3IERlYWRleWUgMiDCtyBCcnVpc2VyIDIiLCJsIjo1LCJ1IjpbWzI4LDIsMiwzLDAsLTEsMl0sWzIwLDIsMCw2LDAsLTEsLTFdLFsxMSwyLDIsMywxLC0xLC0xXSxbMjEsMiwyLDAsMSwtMSwtMV0sWzE5LDIsMCwwLDAsMywtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Frostrider",
+   "code": "1.eyJ0IjoiRnJvc3RyaWRlciA0IMK3IFN0YXJnYXplciAyIiwibCI6NSwidSI6W1syOCwyLDEsMiwwLC0xLDJdLFsyMCwyLDAsMCwwLC0xLC0xXSxbMTEsMiwxLDIsMCwtMSwtMV0sWzEyLDIsMiw2LDEsMywtMV0sWzE2LDIsMiwwLDEsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Titan",
+   "code": "1.eyJ0IjoiVGl0YW4gNCDCtyBTdGFyYmVsbGUgMiDCtyBEZWFkZXllIDIiLCJsIjo1LCJ1IjpbWzIxLDIsMSwxLDMsLTEsLTFdLFsyLDIsMSwyLDAsLTEsLTFdLFs5LDIsMCw1LDAsLTEsLTFdLFsyMiwyLDAsMCwwLC0xLC0xXSxbMTUsMiwyLDYsMSw0LC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Titan",
+   "code": "1.eyJ0IjoiVGl0YW4gNCDCtyBTdGFyZ2F6ZXIgMiIsImwiOjUsInUiOltbMjEsMiwyLDAsMSwtMSwtMV0sWzIsMiwxLDIsMCwtMSwtMV0sWzksMiwwLDYsMCwtMSwtMV0sWzEyLDIsMiwzLDAsNCwtMV0sWzE2LDIsMiw2LDEsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "FAIRY TAIL",
+   "code": "1.eyJ0IjoiRkFJUlkgVEFJTCA0IMK3IERlYWRleWUgMiDCtyBTdGFyZ2F6ZXIgMiIsImwiOjUsInUiOltbMjMsMiwwLDUsMCwtMSwtMV0sWzEyLDIsMSwwLDEsLTEsLTFdLFs3LDIsMSwyLDAsLTEsLTFdLFsxNiwyLDIsMCwxLDUsLTFdLFsyMSwyLDAsMCw0LC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "FAIRY TAIL",
+   "code": "1.eyJ0IjoiRkFJUlkgVEFJTCA0IMK3IFNQRUNUUkUgMiDCtyBTdGFyZ2F6ZXIgMiIsImwiOjUsInUiOltbMjMsMiwwLDYsMCwtMSwtMV0sWzEyLDIsMiwwLDEsLTEsLTFdLFs3LDIsMSwxLDAsLTEsLTFdLFsyOSwyLDIsNiwxLDUsLTFdLFsyNCwyLDAsMCwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Echomancer",
+   "code": "1.eyJ0IjoiRWNob21hbmNlciA0IMK3IFN0YXJnYXplciAyIiwibCI6NSwidSI6W1syNSwyLDAsMCwwLC0xLC0xXSxbMTYsMiwyLDAsMSwtMSwtMV0sWzgsMiwwLDYsMCwtMSwtMV0sWzMwLDIsMiw2LDAsNiwtMV0sWzIxLDIsMCwyLDEsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Dawnbringer",
+   "code": "1.eyJ0IjoiRGF3bmJyaW5nZXIgNCDCtyBTdGFyZ2F6ZXIgMiIsImwiOjUsInUiOltbMjcsMiwxLDIsMCwtMSwtMV0sWzEzLDIsMCw2LDAsLTEsLTFdLFswLDIsMiw2LDAsLTEsLTFdLFsxNiwyLDEsMCwxLC0xLC0xXSxbMTIsMiwyLDAsMSw3LC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Dawnbringer",
+   "code": "1.eyJ0IjoiRGF3bmJyaW5nZXIgNCDCtyBTUEVDVFJFIDIgwrcgRGF1bnRsZXNzIDIiLCJsIjo1LCJ1IjpbWzI3LDIsMCwzLDAsLTEsLTFdLFsxMywyLDEsNCwwLC0xLC0xXSxbMCwyLDIsMCwxLC0xLC0xXSxbMjQsMiwwLDIsMCwtMSwtMV0sWzE3LDIsMCwwLDAsNywtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Shadeweaver",
+   "code": "1.eyJ0IjoiRkFJUlkgVEFJTCAyIMK3IFNoYWRld2VhdmVyIDIgwrcgU3RhcmdhemVyIDIiLCJsIjo1LCJ1IjpbWzEwLDIsMCw2LDAsLTEsLTFdLFsyNiwyLDIsMCwwLDUsLTFdLFsxNiwyLDIsNCwxLC0xLC0xXSxbMTIsMiwxLDAsMSwtMSwtMV0sWzIwLDIsMCwwLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Mage",
+   "code": "1.eyJ0IjoiTWFnZSA0IMK3IEVjaG9tYW5jZXIgMiDCtyBTdGFyZ2F6ZXIgMiIsImwiOjUsInUiOltbMjYsMiwyLDYsMCwtMSwtMV0sWzE4LDIsMSw2LDAsLTEsLTFdLFs2LDIsMSwzLDAsLTEsLTFdLFsxMiwyLDIsMiwxLDExLC0xXSxbMTYsMiwxLDAsMSwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Deadeye",
+   "code": "1.eyJ0IjoiRGVhZGV5ZSA0IMK3IERhdW50bGVzcyAyIiwibCI6NSwidSI6W1syMSwyLDIsMywxLC0xLC0xXSxbMTEsMiwyLDAsMSwtMSwtMV0sWzcsMiwyLDYsMCwtMSwtMV0sWzI0LDIsMCwwLDAsLTEsLTFdLFsyNSwyLDAsNiwwLDEyLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Stargazer",
+   "code": "1.eyJ0IjoiU3RhcmdhemVyIDQgwrcgU1BFQ1RSRSAyIMK3IEZBSVJZIFRBSUwgMiIsImwiOjUsInUiOltbMTYsMiwxLDAsMSwtMSwtMV0sWzEyLDIsMiwwLDEsLTEsLTFdLFszMCwyLDIsMywwLDAsLTFdLFsyOSwyLDAsMiwwLC0xLC0xXSxbMjMsMiwwLDQsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Defender",
+   "code": "1.eyJ0IjoiRGVmZW5kZXIgNCDCtyBUaXRhbiAyIMK3IERlYWRleWUgMiIsImwiOjUsInUiOltbMjAsMiwwLDAsMCwtMSwtMV0sWzIyLDIsMCwzLDAsLTEsLTFdLFsxMCwyLDEsMiwwLC0xLC0xXSxbMjEsMiwxLDAsMSwtMSwtMV0sWzIsMiwwLDYsMCwxMiwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Swiftblade",
+   "code": "1.eyJ0IjoiU3dpZnRibGFkZSA0IMK3IFN0YXJnYXplciAyIiwibCI6NSwidSI6W1syNywyLDAsMywwLC0xLC0xXSxbMTcsMiwwLDAsMCwtMSwtMV0sWzQsMiwwLDYsMCwtMSwtMV0sWzE2LDIsMiwwLDEsLTEsLTFdLFsxMiwyLDEsMiwxLDE2LC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Swiftblade",
+   "code": "1.eyJ0IjoiU3dpZnRibGFkZSA0IMK3IFNQRUNUUkUgMiIsImwiOjUsInUiOltbMjcsMiwwLDYsMCwtMSwtMV0sWzE3LDIsMSwxLDAsLTEsLTFdLFs0LDIsMCwyLDAsLTEsLTFdLFsyMSwyLDAsMywxLC0xLC0xXSxbMjQsMiwwLDAsMCwxNiwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Weapon Master",
+   "code": "1.eyJ0IjoiV2VhcG9uIE1hc3RlciA0IMK3IEZBSVJZIFRBSUwgMiDCtyBTdGFyZ2F6ZXIgMiIsImwiOjUsInUiOltbMjMsMiwwLDAsMCwtMSwtMV0sWzEsMiwxLDMsMCwtMSwtMV0sWzEzLDIsMCw2LDAsLTEsLTFdLFsxMiwyLDIsNiwxLDE3LC0xXSxbMTYsMiwxLDQsMSwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Weapon Master",
+   "code": "1.eyJ0IjoiV2VhcG9uIE1hc3RlciA0IMK3IERhdW50bGVzcyAyIiwibCI6NSwidSI6W1syMywyLDAsNiwwLC0xLC0xXSxbMSwyLDAsMCwxLC0xLC0xXSxbMTMsMiwwLDUsMCwtMSwtMV0sWzIxLDIsMCwzLDEsLTEsLTFdLFsyNCwyLDAsMiwwLDE3LC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Bruiser",
+   "code": "1.eyJ0IjoiQnJ1aXNlciA0IMK3IFN0YXJnYXplciAyIMK3IE1pc3RiZW5kZXIgMSIsImwiOjUsInUiOltbMjgsMiwxLDIsMCwtMSwtMV0sWzE5LDIsMCw2LDAsLTEsLTFdLFsxNCwyLDEsMSwwLC0xLC0xXSxbMTIsMiwyLDAsMSwxOCwtMV0sWzE2LDIsMCwwLDEsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Bruiser",
+   "code": "1.eyJ0IjoiQnJ1aXNlciA0IMK3IFNQRUNUUkUgMiDCtyBEYXVudGxlc3MgMiIsImwiOjUsInUiOltbMjgsMiwwLDMsMCwtMSwtMV0sWzE5LDIsMCwyLDAsLTEsLTFdLFsxNCwyLDEsMCwwLC0xLC0xXSxbMywyLDAsNiwwLDE1LC0xXSxbMjQsMiwxLDIsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Phasewarper",
+   "code": "1.eyJ0IjoiRkFJUlkgVEFJTCAyIMK3IEVjaG9tYW5jZXIgMiDCtyBNYWdlIDIiLCJsIjo1LCJ1IjpbWzI2LDIsMiwwLDAsLTEsLTFdLFs4LDIsMiwzLDAsMTEsLTFdLFsxMiwyLDEsMCwxLC0xLC0xXSxbMTYsMiwxLDEsMSwtMSwtMV0sWzIzLDIsMCwwLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Phasewarper",
+   "code": "1.eyJ0IjoiU2hhZGV3ZWF2ZXIgMiDCtyBNYWdlIDIgwrcgRGVmZW5kZXIgMiIsImwiOjUsInUiOltbMjYsMiwyLDAsMSwtMSwtMV0sWzgsMiwyLDYsMCwxMSwtMV0sWzIxLDIsMSwwLDUsLTEsLTFdLFsxMCwyLDAsMCwwLC0xLC0xXSxbMjAsMiwwLDIsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Scavenger",
+   "code": "1.eyJ0IjoiRGF3bmJyaW5nZXIgMiDCtyBTd2lmdGJsYWRlIDIgwrcgQnJ1aXNlciAyIiwibCI6NSwidSI6W1s5LDIsMCw0LDAsLTEsLTFdLFswLDIsMiwwLDEsMTYsLTFdLFsyOCwyLDAsMCwwLC0xLC0xXSxbMTksMiwxLDEsMCwtMSwtMV0sWzI3LDIsMCwzLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  }
+ ],
+ "6": [
+  {
+   "focus": "Highest power",
+   "code": "1.eyJ0IjoiRGVhZGV5ZSA0IMK3IFN0YXJiZWxsZSAyIMK3IERyYWdvbnNsYXllciAyIiwibCI6NiwidSI6W1szNSwyLDIsMCwzLC0xLC0xXSxbMjEsMiwyLDIsMSwtMSwtMV0sWzIwLDIsMCw2LDAsLTEsLTFdLFsyMiwyLDAsMiwwLC0xLC0xXSxbMzAsMiwwLDMsMCwxMiwtMV0sWzE1LDIsMiw2LDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "SPECTRE",
+   "code": "1.eyJ0IjoiU1BFQ1RSRSA2IMK3IFN0YXJnYXplciAyIiwibCI6NiwidSI6W1szMiwyLDAsMCwwLC0xLC0xXSxbMjQsMiwxLDQsMCwtMSwtMV0sWzE3LDIsMSwwLDAsLTEsLTFdLFszLDIsMCwyLDAsLTEsLTFdLFsyOSwyLDIsNiwxLC0xLC0xXSxbMTYsMiwyLDAsMSwwLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Starbelle",
+   "code": "1.eyJ0IjoiU3RhcmJlbGxlIDYgwrcgRGVhZGV5ZSAyIiwibCI6NiwidSI6W1szOCwyLDAsMSwyLC0xLC0xXSxbMjIsMiwxLDQsMCwtMSwtMV0sWzEsMiwyLDUsMCwtMSwtMV0sWzE4LDIsMSwzLDAsLTEsLTFdLFsxNSwyLDIsNCwwLC0xLC0xXSxbMjEsMiwyLDMsNCwxLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Dragonslayer",
+   "code": "1.eyJ0IjoiRHJhZ29uc2xheWVyIDQgwrcgRGVhZGV5ZSAyIMK3IFN0YXJnYXplciAyIiwibCI6NiwidSI6W1szNSwyLDIsMCwxLC0xLC0xXSxbMTQsMiwwLDYsMCwtMSwtMV0sWzMwLDIsMiwyLDAsLTEsLTFdLFsyMSwyLDIsNCw0LC0xLC0xXSxbMTYsMiwyLDYsMSwyLC0xXSxbMTksMiwwLDAsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Dragonslayer",
+   "code": "1.eyJ0IjoiRHJhZ29uc2xheWVyIDQgwrcgU3RhcmdhemVyIDIgwrcgRGVmZW5kZXIgMiIsImwiOjYsInUiOltbMzUsMiwyLDMsMSwtMSwtMV0sWzE0LDIsMCwzLDAsLTEsLTFdLFszMCwyLDEsNCwwLC0xLC0xXSxbMjAsMiwwLDAsMCwtMSwtMV0sWzIyLDIsMCw2LDAsLTEsLTFdLFsxMiwyLDIsNiwxLDIsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Frostrider",
+   "code": "1.eyJ0IjoiRnJvc3RyaWRlciA2IMK3IERlYWRleWUgMiIsImwiOjYsInUiOltbMzYsMiwwLDAsMCwtMSwzXSxbMjgsMiwxLDAsMCwtMSwtMV0sWzIwLDIsMSw1LDAsLTEsLTFdLFsxMSwyLDAsMCwxLC0xLC0xXSxbNCwyLDAsNSwwLC0xLC0xXSxbMjEsMiwwLDEsMSwzLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Titan",
+   "code": "1.eyJ0IjoiVGl0YW4gNCDCtyBTdGFyZ2F6ZXIgMiDCtyBEZWZlbmRlciAyIiwibCI6NiwidSI6W1szMSwyLDAsMCw0LC0xLC0xXSxbMjEsMiwxLDUsMSwtMSwtMV0sWzIsMiwwLDMsMCwtMSwtMV0sWzEyLDIsMiw2LDEsNCwtMV0sWzE2LDIsMiwzLDAsLTEsLTFdLFsyMCwyLDAsNiwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Titan",
+   "code": "1.eyJ0IjoiVGl0YW4gNCDCtyBTdGFyYmVsbGUgMiDCtyBEZWZlbmRlciAyIiwibCI6NiwidSI6W1szMSwyLDAsMCwwLC0xLC0xXSxbMjEsMiwyLDAsMywtMSwtMV0sWzIsMiwwLDIsMCwtMSwtMV0sWzIyLDIsMCwzLDAsLTEsLTFdLFsxLDIsMSwxLDEsNCwtMV0sWzE5LDIsMCw2LDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "FAIRY TAIL",
+   "code": "1.eyJ0IjoiRkFJUlkgVEFJTCA0IMK3IFNQRUNUUkUgMiDCtyBTdGFyZ2F6ZXIgMiIsImwiOjYsInUiOltbMzQsMiwyLDMsMSwtMSwtMV0sWzIzLDIsMCw2LDAsLTEsLTFdLFsxMiwyLDIsNiwxLC0xLC0xXSxbNywyLDAsNSwwLDE3LC0xXSxbMjksMiwyLDAsMCwtMSwtMV0sWzE3LDIsMSwxLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "FAIRY TAIL",
+   "code": "1.eyJ0IjoiRkFJUlkgVEFJTCA0IMK3IERlYWRleWUgMiDCtyBTdGFyZ2F6ZXIgMiIsImwiOjYsInUiOltbMzQsMiwyLDMsMCwtMSwtMV0sWzIzLDIsMSwxLDAsLTEsLTFdLFsxMiwyLDIsNiwxLC0xLC0xXSxbMTYsMiwyLDEsMCwtMSwtMV0sWzcsMiwyLDQsMCwxNywtMV0sWzIxLDIsMiwyLDUsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Echomancer",
+   "code": "1.eyJ0IjoiRWNob21hbmNlciA2IMK3IFN0YXJnYXplciAyIiwibCI6NiwidSI6W1s0MSwyLDEsMSwwLC0xLC0xXSxbMjUsMiwxLDQsMCwtMSwtMV0sWzE2LDIsMiwwLDEsLTEsLTFdLFs4LDIsMCwyLDAsLTEsLTFdLFs2LDIsMiw2LDAsLTEsLTFdLFsxMiwyLDEsMCwxLDYsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Dawnbringer",
+   "code": "1.eyJ0IjoiRGF3bmJyaW5nZXIgNCDCtyBGQUlSWSBUQUlMIDIgwrcgU3RhcmdhemVyIDIiLCJsIjo2LCJ1IjpbWzQyLDIsMCwzLDAsLTEsLTFdLFsyNywyLDAsMCwwLC0xLC0xXSxbMTMsMiwwLDYsMCwtMSwtMV0sWzE2LDIsMiw2LDEsLTEsLTFdLFsxMiwyLDEsNiwxLDcsLTFdLFsyMywyLDEsNSwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Dawnbringer",
+   "code": "1.eyJ0IjoiRGF3bmJyaW5nZXIgNCDCtyBTUEVDVFJFIDIgwrcgRGF1bnRsZXNzIDIiLCJsIjo2LCJ1IjpbWzQyLDIsMCwwLDAsLTEsLTFdLFsyNywyLDAsNCwwLC0xLC0xXSxbMTMsMiwwLDUsMCwtMSwtMV0sWzE5LDIsMCwxLDAsLTEsLTFdLFsyNCwyLDAsMywwLC0xLC0xXSxbMTcsMiwwLDIsMCw3LC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Shadeweaver",
+   "code": "1.eyJ0IjoiU3RhcmJlbGxlIDIgwrcgRHJhZ29uc2xheWVyIDIgwrcgU2hhZGV3ZWF2ZXIgMiIsImwiOjYsInUiOltbMTAsMiwwLDYsMCwtMSwtMV0sWzI2LDIsMiwwLDAsLTEsLTFdLFszNSwyLDIsNiwzLC0xLC0xXSxbMjEsMiwwLDIsMSwtMSwtMV0sWzIyLDIsMCwwLDAsLTEsLTFdLFsxOCwyLDIsMywwLDIsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Shadeweaver",
+   "code": "1.eyJ0IjoiRkFJUlkgVEFJTCAyIMK3IEVjaG9tYW5jZXIgMiDCtyBTaGFkZXdlYXZlciAyIiwibCI6NiwidSI6W1sxMCwyLDAsNiwwLC0xLC0xXSxbMjYsMiwxLDIsMCw2LC0xXSxbMzksMiwyLDMsMSwtMSwtMV0sWzEyLDIsMiw2LDEsLTEsLTFdLFsxNiwyLDIsNCwwLC0xLC0xXSxbMjAsMiwwLDAsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Mage",
+   "code": "1.eyJ0IjoiTWFnZSA0IMK3IEZBSVJZIFRBSUwgMiDCtyBFY2hvbWFuY2VyIDIiLCJsIjo2LCJ1IjpbWzQwLDIsMCw2LDUsLTEsLTFdLFsyNiwyLDIsMCwwLC0xLC0xXSxbMTgsMiwyLDQsMCwtMSwtMV0sWzE2LDIsMiwzLDAsLTEsLTFdLFsxMiwyLDIsNiwxLC0xLC0xXSxbNiwyLDIsMiwwLDUsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Deadeye",
+   "code": "1.eyJ0IjoiRGVhZGV5ZSA2IMK3IFN0YXJiZWxsZSAyIiwibCI6NiwidSI6W1szNSwyLDIsNCwzLC0xLC0xXSxbMjEsMiwyLDMsMSwtMSwtMV0sWzExLDIsMiwwLDAsLTEsLTFdLFs3LDIsMiwyLDAsLTEsLTFdLFsxNSwyLDEsMywwLC0xLC0xXSxbMjIsMiwwLDAsMCwxMiwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Stargazer",
+   "code": "1.eyJ0IjoiU3RhcmdhemVyIDYgwrcgU1BFQ1RSRSAyIiwibCI6NiwidSI6W1szMywyLDEsNCwxLC0xLC0xXSxbMTYsMiwyLDYsMSwtMSwtMV0sWzEyLDIsMiwyLDAsLTEsLTFdLFszMCwyLDAsNCwwLC0xLC0xXSxbMjksMiwxLDIsMCwtMSwtMV0sWzI0LDIsMCwwLDAsMTMsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Defender",
+   "code": "1.eyJ0IjoiRGVmZW5kZXIgNiDCtyBUaXRhbiAyIiwibCI6NiwidSI6W1szMiwyLDAsMywwLC0xLC0xXSxbMjAsMiwxLDIsMCwtMSwtMV0sWzIyLDIsMCw2LDAsLTEsLTFdLFsxMCwyLDAsNCwwLC0xLC0xXSxbMiwyLDAsMCwwLC0xLC0xXSxbMjEsMiwxLDMsMSwxNCwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Dauntless",
+   "code": "1.eyJ0IjoiRGF1bnRsZXNzIDYgwrcgU3RhcmJlbGxlIDIgwrcgV2VhcG9uIE1hc3RlciAyIiwibCI6NiwidSI6W1szOCwyLDAsNCwwLC0xLC0xXSxbMjQsMiwxLDUsMCwtMSwtMV0sWzI1LDIsMCwwLDAsLTEsLTFdLFsxMywyLDAsNiwwLC0xLC0xXSxbNSwyLDAsMiwwLC0xLC0xXSxbMSwyLDAsNSwzLDE1LC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Swiftblade",
+   "code": "1.eyJ0IjoiU3dpZnRibGFkZSA0IMK3IFNQRUNUUkUgMiDCtyBTdGFyZ2F6ZXIgMiIsImwiOjYsInUiOltbMzcsMiwwLDIsMCwtMSwtMV0sWzI3LDIsMCw2LDAsLTEsLTFdLFsxNywyLDAsMywwLC0xLC0xXSxbMTYsMiwwLDAsMSwtMSwtMV0sWzEyLDIsMiwwLDEsMTYsLTFdLFsyNCwyLDAsNCwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Swiftblade",
+   "code": "1.eyJ0IjoiU3dpZnRibGFkZSA0IMK3IFNQRUNUUkUgMiDCtyBEcmFnb25zbGF5ZXIgMiIsImwiOjYsInUiOltbMzcsMiwwLDAsMCwtMSwtMV0sWzI3LDIsMCw2LDAsLTEsLTFdLFsxNywyLDEsMywwLC0xLC0xXSxbMzAsMiwwLDIsMSwtMSwtMV0sWzI5LDIsMiw0LDAsMTYsLTFdLFsyMSwyLDIsMCwxLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Weapon Master",
+   "code": "1.eyJ0IjoiV2VhcG9uIE1hc3RlciA0IMK3IFN0YXJiZWxsZSAyIMK3IEZBSVJZIFRBSUwgMiIsImwiOjYsInUiOltbMzYsMiwwLDUsMCwtMSwtMV0sWzIzLDIsMCw2LDAsLTEsLTFdLFsxLDIsMSwzLDAsLTEsLTFdLFsxMiwyLDIsNiwzLDE3LC0xXSxbMTYsMiwyLDAsMSwtMSwtMV0sWzIyLDIsMCwwLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Weapon Master",
+   "code": "1.eyJ0IjoiV2VhcG9uIE1hc3RlciA0IMK3IFNQRUNUUkUgMiDCtyBEYXVudGxlc3MgMiIsImwiOjYsInUiOltbMzYsMiwwLDAsMCwtMSwtMV0sWzIzLDIsMCwyLDAsLTEsLTFdLFsxLDIsMSwyLDEsLTEsLTFdLFsyMSwyLDIsMCwxLC0xLC0xXSxbMTMsMiwwLDMsMCwwLC0xXSxbMjQsMiwwLDYsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Bruiser",
+   "code": "1.eyJ0IjoiQnJ1aXNlciA2IMK3IFNQRUNUUkUgMiDCtyBNaXN0YmVuZGVyIDEiLCJsIjo2LCJ1IjpbWzQyLDIsMCwzLDAsLTEsLTFdLFsyOCwyLDAsMiwwLC0xLC0xXSxbMTksMiwwLDEsMCwtMSwtMV0sWzE0LDIsMCwwLDAsLTEsLTFdLFszLDIsMCw0LDAsLTEsLTFdLFsyNCwyLDAsNiwwLDE4LC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Phasewarper",
+   "code": "1.eyJ0IjoiRHJhZ29uc2xheWVyIDIgwrcgU2hhZGV3ZWF2ZXIgMiDCtyBEZWFkZXllIDIiLCJsIjo2LCJ1IjpbWzI2LDIsMiwwLDAsLTEsLTFdLFs4LDIsMiw2LDAsMiwtMV0sWzM1LDIsMSwwLDEsLTEsLTFdLFsyMSwyLDIsNCwxLC0xLC0xXSxbMTAsMiwwLDYsMCwtMSwtMV0sWzIwLDIsMCwxLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Scavenger",
+   "code": "1.eyJ0IjoiU2NhdmVuZ2VyIDMgwrcgVGl0YW4gMiDCtyBFY2hvbWFuY2VyIDIiLCJsIjo2LCJ1IjpbWzQxLDIsMCwwLDAsLTEsLTFdLFs5LDIsMCw2LDAsNywtMV0sWzAsMiwxLDQsMCwtMSwtMV0sWzEyLDIsMSwwLDAsLTEsLTFdLFsxNiwyLDAsMiwxLC0xLC0xXSxbMjEsMiwwLDQsMSwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Scavenger",
+   "code": "1.eyJ0IjoiU2NhdmVuZ2VyIDMgwrcgRGF3bmJyaW5nZXIgMiDCtyBTd2lmdGJsYWRlIDIiLCJsIjo2LCJ1IjpbWzQxLDIsMCwwLDAsLTEsLTFdLFs5LDIsMSw0LDAsLTEsLTFdLFswLDIsMiwwLDEsMTYsLTFdLFsyOCwyLDAsMiwwLC0xLC0xXSxbMTksMiwxLDAsMCwtMSwtMV0sWzI3LDIsMCw0LDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
   }
  ],
  "7": [
   {
    "focus": "Highest power",
-   "code": "1.eyJ0IjoiRGVmZW5kZXIgMiDCtyBEYXduYnJpbmdlciAyIMK3IFNoYWRld2VhdmVyIDIiLCJsIjo3LCJ1IjpbWzQ5LDIsMiwwLDEsLTEsLTFdLFszMywyLDIsMywwLC0xLC0xXSxbNTIsMiwwLDIsMCwtMSwtMV0sWzMyLDIsMCwzLDAsLTEsLTFdLFszNSwyLDIsNiwxLC0xLC0xXSxbNDcsMiwxLDAsMCwtMSwtMV0sWzEwLDIsMSw2LDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiU1BFQ1RSRSAyIMK3IERyYWdvbnNsYXllciAyIMK3IEVjaG9tYW5jZXIgMiIsImwiOjcsInUiOltbMzUsMiwyLDIsMSwtMSwtMV0sWzMyLDIsMSwyLDAsLTEsLTFdLFsyMSwyLDIsNiwxLC0xLC0xXSxbMjQsMiwxLDAsMCwtMSwtMV0sWzMwLDIsMiwwLDAsMTQsLTFdLFsxNiwyLDIsMywwLC0xLC0xXSxbMjUsMiwwLDYsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "SPECTRE",
-   "code": "1.eyJ0IjoiU1BFQ1RSRSA2IMK3IFN0YXJnYXplciAyIMK3IE1pc3RiZW5kZXIgMSIsImwiOjcsInUiOltbMzIsMiwwLDMsMCwtMSwtMV0sWzU0LDIsMiw2LDEsLTEsLTFdLFsyNCwyLDAsMiwwLC0xLC0xXSxbMTcsMiwwLDQsMCwtMSwtMV0sWzMsMiwwLDEsMCwtMSwtMV0sWzI5LDIsMSwzLDAsLTEsLTFdLFs0OSwyLDIsMCwxLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiU1BFQ1RSRSA2IMK3IERyYWdvbnNsYXllciAyIMK3IFN0YXJnYXplciAyIiwibCI6NywidSI6W1szMiwyLDAsMCwwLC0xLC0xXSxbMjQsMiwxLDMsMCwtMSwtMV0sWzE3LDIsMSwwLDAsLTEsLTFdLFszLDIsMCwyLDAsLTEsLTFdLFsyOSwyLDAsNCwwLC0xLC0xXSxbMzUsMiwyLDAsMSwtMSwtMV0sWzMwLDIsMiw2LDEsMCwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "SPECTRE",
+   "code": "1.eyJ0IjoiU1BFQ1RSRSA2IMK3IERhd25icmluZ2VyIDIgwrcgU3RhcmdhemVyIDIiLCJsIjo3LCJ1IjpbWzMyLDIsMCwwLDAsLTEsLTFdLFsyNCwyLDAsNiwwLC0xLC0xXSxbMTcsMiwxLDEsMCwtMSwtMV0sWzMsMiwwLDQsMCwtMSwtMV0sWzI5LDIsMCwyLDEsLTEsLTFdLFszMywyLDIsMCwxLC0xLC0xXSxbMjcsMiwwLDEsMCwwLC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Starbelle",
-   "code": "1.eyJ0IjoiU3RhcmJlbGxlIDYgwrcgRGVhZGV5ZSAyIiwibCI6NywidSI6W1s0NSwyLDAsMywwLC0xLC0xXSxbMzgsMiwwLDIsMCwtMSwtMV0sWzIyLDIsMCw0LDAsLTEsLTFdLFsxLDIsMCwxLDAsLTEsLTFdLFsxOCwyLDIsMywwLC0xLC0xXSxbMTUsMiwyLDIsMCwtMSwtMV0sWzM1LDIsMiwwLDMsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiU3RhcmJlbGxlIDYgwrcgRHJhZ29uc2xheWVyIDIgwrcgRGVhZGV5ZSAyIiwibCI6NywidSI6W1szOCwyLDAsMCwwLC0xLC0xXSxbMjIsMiwwLDYsMCwtMSwtMV0sWzEsMiwxLDMsMCwtMSwtMV0sWzE4LDIsMiw0LDAsLTEsLTFdLFsxNSwyLDIsMiwwLC0xLC0xXSxbMzUsMiwyLDAsMywtMSwtMV0sWzMwLDIsMiw2LDEsMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Starbelle",
+   "code": "1.eyJ0IjoiU3RhcmJlbGxlIDYgwrcgU1BFQ1RSRSAyIMK3IERlZmVuZGVyIDIiLCJsIjo3LCJ1IjpbWzM4LDIsMCwwLDIsLTEsLTFdLFsyMiwyLDAsMiwwLC0xLC0xXSxbMSwyLDEsMSwwLC0xLC0xXSxbMTgsMiwwLDQsMCwtMSwtMV0sWzE1LDIsMSwyLDAsLTEsLTFdLFszMiwyLDAsMSwwLC0xLC0xXSxbMjQsMiwwLDYsMCwxLC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Dragonslayer",
-   "code": "1.eyJ0IjoiRHJhZ29uc2xheWVyIDQgwrcgU3RhcmJlbGxlIDIgwrcgU3RhcmdhemVyIDIiLCJsIjo3LCJ1IjpbWzM1LDIsMiw2LDMsLTEsLTFdLFszNywyLDAsNCwwLC0xLC0xXSxbMTQsMiwwLDEsMCwtMSwtMV0sWzMwLDIsMSwzLDAsLTEsLTFdLFs0OSwyLDIsMCwxLC0xLC0xXSxbNDUsMiwwLDMsMCwtMSwtMV0sWzM4LDIsMCwyLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiRHJhZ29uc2xheWVyIDQgwrcgRGVhZGV5ZSAyIMK3IFN0YXJnYXplciAyIiwibCI6NywidSI6W1szNSwyLDEsMCwxLC0xLC0xXSxbMzcsMiwxLDEsMCwtMSwtMV0sWzE0LDIsMCw2LDAsLTEsLTFdLFsyMSwyLDIsMiwxLC0xLC0xXSxbMzAsMiwyLDYsMCwxNiwtMV0sWzE2LDIsMiwwLDAsLTEsLTFdLFsxOSwyLDAsMywwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Dragonslayer",
+   "code": "1.eyJ0IjoiRHJhZ29uc2xheWVyIDQgwrcgRkFJUlkgVEFJTCAyIMK3IERhd25icmluZ2VyIDIiLCJsIjo3LCJ1IjpbWzM1LDIsMiwwLDEsLTEsLTFdLFszNywyLDEsMiwwLC0xLC0xXSxbMTQsMiwwLDMsMCwtMSwtMV0sWzMwLDIsMiw2LDAsLTEsLTFdLFsxMiwyLDEsMCwxLC0xLC0xXSxbNywyLDIsMiwwLDcsLTFdLFsyNywyLDAsNiwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Frostrider",
-   "code": "1.eyJ0IjoiRnJvc3RyaWRlciA2IMK3IFdlYXBvbiBNYXN0ZXIgMiIsImwiOjcsInUiOltbNTEsMiwyLDAsMSwtMSwtMV0sWzM2LDIsMiwwLDAsLTEsMF0sWzI4LDIsMiw2LDAsLTEsNF0sWzIwLDIsMCwyLDAsLTEsLTFdLFsxMSwyLDIsNiwxLC0xLC0xXSxbNCwyLDAsNCwwLC0xLC0xXSxbNTMsMiwwLDMsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+   "code": "1.eyJ0IjoiRnJvc3RyaWRlciA2IMK3IERlYWRleWUgMiDCtyBEZWZlbmRlciAyIiwibCI6NywidSI6W1szNiwyLDAsMCwwLC0xLDNdLFsyOCwyLDEsMCwwLC0xLC0xXSxbMjAsMiwxLDUsMCwtMSwtMV0sWzExLDIsMCwwLDEsLTEsLTFdLFs0LDIsMCwyLDAsLTEsLTFdLFszNSwyLDIsMCwxLC0xLC0xXSxbMjIsMiwxLDMsMCwzLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Frostrider",
+   "code": "1.eyJ0IjoiRnJvc3RyaWRlciA2IMK3IFNQRUNUUkUgMiDCtyBEZWZlbmRlciAyIiwibCI6NywidSI6W1szNiwyLDIsMCwwLC0xLDNdLFsyOCwyLDAsMywwLC0xLC0xXSxbMjAsMiwwLDUsMCwtMSwtMV0sWzExLDIsMiwwLDEsLTEsLTFdLFs0LDIsMSwzLDAsLTEsLTFdLFszMiwyLDAsMCwwLC0xLC0xXSxbMTcsMiwwLDEsMCwzLC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Titan",
-   "code": "1.eyJ0IjoiVGl0YW4gNiDCtyBEZWFkZXllIDIiLCJsIjo3LCJ1IjpbWzQzLDIsMCwzLDQsLTEsLTFdLFszMSwyLDAsMiwwLC0xLC0xXSxbNDAsMiwyLDMsMCwtMSwtMV0sWzIxLDIsMiwwLDEsLTEsLTFdLFsyLDIsMCw0LDAsLTEsLTFdLFs5LDIsMiwyLDAsLTEsLTFdLFszNSwyLDIsNiwxLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiVGl0YW4gNiDCtyBTaGFkZXdlYXZlciAyIMK3IE1hZ2UgMiIsImwiOjcsInUiOltbMzEsMiwwLDAsMCwtMSwtMV0sWzQwLDIsMSwwLDEsLTEsLTFdLFsyMSwyLDAsMSwxLC0xLC0xXSxbMiwyLDAsMiwwLC0xLC0xXSxbOSwyLDEsNCwwLC0xLC0xXSxbMjYsMiwyLDAsMCw0LC0xXSxbMTAsMiwwLDMsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Titan",
+   "code": "1.eyJ0IjoiVGl0YW4gNiDCtyBTdGFyYmVsbGUgMiDCtyBEZWZlbmRlciAyIiwibCI6NywidSI6W1szMSwyLDEsMSw0LC0xLC0xXSxbNDAsMiwyLDIsMCwtMSwtMV0sWzIxLDIsMiwwLDMsLTEsLTFdLFsyLDIsMCwyLDAsLTEsLTFdLFs5LDIsMCw2LDAsLTEsLTFdLFsyMiwyLDAsMCwwLC0xLC0xXSxbMSwyLDIsMywxLDQsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "FAIRY TAIL",
-   "code": "1.eyJ0IjoiRkFJUlkgVEFJTCA2IMK3IFN0YXJnYXplciAyIMK3IE1pc3RiZW5kZXIgMSIsImwiOjcsInUiOltbNTAsMiwwLDMsMCwtMSwtMV0sWzM5LDIsMiwzLDAsLTEsLTFdLFszNCwyLDAsMiwwLC0xLC0xXSxbMjMsMiwwLDQsMCwtMSwtMV0sWzEyLDIsMiwwLDEsLTEsLTFdLFs3LDIsMiwyLDAsLTEsLTFdLFs0OSwyLDIsNiwxLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiRkFJUlkgVEFJTCA2IMK3IEVjaG9tYW5jZXIgMiDCtyBNYWdlIDIiLCJsIjo3LCJ1IjpbWzM0LDIsMiwzLDAsLTEsLTFdLFszOSwyLDIsMCwxLC0xLC0xXSxbMjMsMiwwLDYsMCwtMSwtMV0sWzEyLDIsMiw2LDEsLTEsLTFdLFs3LDIsMiw0LDAsLTEsLTFdLFsxNiwyLDIsMSwwLC0xLC0xXSxbNiwyLDAsMiwwLDUsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "FAIRY TAIL",
+   "code": "1.eyJ0IjoiRkFJUlkgVEFJTCA2IMK3IFNQRUNUUkUgMiDCtyBTdGFyZ2F6ZXIgMiIsImwiOjcsInUiOltbMzQsMiwyLDMsMSwtMSwtMV0sWzM5LDIsMiw2LDAsLTEsLTFdLFsyMywyLDAsMCwwLC0xLC0xXSxbMTIsMiwyLDIsMSwtMSwtMV0sWzcsMiwyLDAsMCwtMSwtMV0sWzI5LDIsMiw0LDAsNSwtMV0sWzE3LDIsMCw2LDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "Echomancer",
-   "code": "1.eyJ0IjoiRWNob21hbmNlciA2IMK3IFN0YXJnYXplciAyIMK3IE1pc3RiZW5kZXIgMSIsImwiOjcsInUiOltbNTMsMiwwLDMsMCwtMSwtMV0sWzQxLDIsMiwzLDAsLTEsLTFdLFsyNSwyLDAsMiwwLC0xLC0xXSxbMTYsMiwyLDAsMSwtMSwtMV0sWzgsMiwyLDIsMCwtMSwtMV0sWzYsMiwyLDQsMCwtMSwtMV0sWzQ5LDIsMiw2LDEsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiRWNob21hbmNlciA2IMK3IERyYWdvbnNsYXllciAyIMK3IFN0YXJnYXplciAyIiwibCI6NywidSI6W1s0MSwyLDAsMCwwLC0xLC0xXSxbMjUsMiwxLDMsMCwtMSwtMV0sWzE2LDIsMiw2LDEsLTEsLTFdLFs4LDIsMiwyLDAsLTEsLTFdLFs2LDIsMiw0LDAsLTEsLTFdLFszNSwyLDIsMCwxLC0xLC0xXSxbMzAsMiwyLDMsMCw2LC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Echomancer",
+   "code": "1.eyJ0IjoiRWNob21hbmNlciA2IMK3IEZBSVJZIFRBSUwgMiDCtyBNYWdlIDIiLCJsIjo3LCJ1IjpbWzQxLDIsMCwwLDAsLTEsLTFdLFsyNSwyLDEsMiwwLC0xLC0xXSxbMTYsMiwyLDIsMSwtMSwtMV0sWzgsMiwwLDIsMCwtMSwtMV0sWzYsMiwyLDYsMCwtMSwtMV0sWzEyLDIsMiwwLDEsNiwtMV0sWzM5LDIsMSwzLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "Dawnbringer",
-   "code": "1.eyJ0IjoiRGF3bmJyaW5nZXIgNiDCtyBTdGFyZ2F6ZXIgMiDCtyBNaXN0YmVuZGVyIDEiLCJsIjo3LCJ1IjpbWzQyLDIsMCwzLDAsLTEsLTFdLFs1MiwyLDAsMiwwLC0xLC0xXSxbMzMsMiwyLDYsMSwtMSwtMV0sWzI3LDIsMCw0LDAsLTEsLTFdLFsxMywyLDAsMSwwLC0xLC0xXSxbMCwyLDIsMywwLC0xLC0xXSxbNDksMiwyLDAsMSwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+   "code": "1.eyJ0IjoiRGF3bmJyaW5nZXIgNiDCtyBFY2hvbWFuY2VyIDIgwrcgU3RhcmdhemVyIDIiLCJsIjo3LCJ1IjpbWzQyLDIsMCwwLDAsLTEsLTFdLFszMywyLDEsMCwxLC0xLC0xXSxbMjcsMiwxLDIsMCwtMSwtMV0sWzEzLDIsMCw2LDAsLTEsLTFdLFswLDIsMCwyLDAsLTEsLTFdLFsxNiwyLDIsMCwxLDcsLTFdLFsyNSwyLDAsMywwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Dawnbringer",
+   "code": "1.eyJ0IjoiRGF3bmJyaW5nZXIgNiDCtyBGQUlSWSBUQUlMIDIgwrcgU3RhcmdhemVyIDIiLCJsIjo3LCJ1IjpbWzQyLDIsMCw2LDAsLTEsLTFdLFszMywyLDIsMCwxLC0xLC0xXSxbMjcsMiwwLDAsMCwtMSwtMV0sWzEzLDIsMSwwLDAsLTEsLTFdLFswLDIsMiwzLDAsLTEsLTFdLFsxMiwyLDIsNiwxLDcsLTFdLFsyMywyLDAsMywwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Shadeweaver",
-   "code": "1.eyJ0IjoiU2hhZGV3ZWF2ZXIgMyDCtyBEYXduYnJpbmdlciAyIMK3IERlYWRleWUgMiIsImwiOjcsInUiOltbNDcsMiwxLDAsMCwtMSwtMV0sWzEwLDIsMSw2LDAsLTEsLTFdLFsyNiwyLDIsMiwwLC0xLC0xXSxbMzUsMiwyLDYsMSwtMSwtMV0sWzQ5LDIsMiwwLDEsLTEsLTFdLFs1MiwyLDAsMywwLC0xLC0xXSxbMzMsMiwyLDMsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+   "code": "1.eyJ0IjoiU1BFQ1RSRSAyIMK3IERyYWdvbnNsYXllciAyIMK3IFNoYWRld2VhdmVyIDIiLCJsIjo3LCJ1IjpbWzEwLDIsMCw2LDAsLTEsLTFdLFsyNiwyLDIsMCwwLC0xLC0xXSxbMzUsMiwxLDAsMSwtMSwtMV0sWzMyLDIsMCwwLDAsLTEsLTFdLFsyMSwyLDIsNiwxLC0xLC0xXSxbMzAsMiwyLDMsMCwtMSwtMV0sWzI5LDIsMiwyLDAsMTEsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
-   "focus": "Mistbender",
-   "code": "1.eyJ0IjoiTWlzdGJlbmRlciAzIMK3IFNQRUNUUkUgMiDCtyBEYXduYnJpbmdlciAyIiwibCI6NywidSI6W1s0OSwyLDIsMCwxLC0xLC0xXSxbMTksMiwwLDQsMCwtMSwtMV0sWzUsMiwwLDUsMCwtMSwtMV0sWzMzLDIsMiw2LDEsLTEsLTFdLFs1MiwyLDAsMiwwLC0xLC0xXSxbMzIsMiwwLDMsMCwtMSwtMV0sWzI0LDIsMCwxLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "focus": "Shadeweaver",
+   "code": "1.eyJ0IjoiRkFJUlkgVEFJTCAyIMK3IERhd25icmluZ2VyIDIgwrcgU2hhZGV3ZWF2ZXIgMiIsImwiOjcsInUiOltbMTAsMiwwLDYsMCwtMSwtMV0sWzI2LDIsMiwwLDAsMTYsLTFdLFszMywyLDAsMiwxLC0xLC0xXSxbMTIsMiwxLDAsMSwtMSwtMV0sWzM5LDIsMiwzLDAsLTEsLTFdLFsyMCwyLDEsMywwLC0xLC0xXSxbMjcsMiwwLDAsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "Mage",
-   "code": "1.eyJ0IjoiTWFnZSA2IMK3IE1pc3RiZW5kZXIgMSIsImwiOjcsInUiOltbNTQsMiwyLDMsMCwtMSwtMV0sWzM5LDIsMiwwLDEsLTEsLTFdLFs0MCwyLDIsMiw0LC0xLC0xXSxbMjYsMiwxLDAsMCwtMSwtMV0sWzE4LDIsMiw0LDAsLTEsLTFdLFs2LDIsMiwxLDAsLTEsLTFdLFs0OSwyLDIsNiwxLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiTWFnZSA2IMK3IEZBSVJZIFRBSUwgMiDCtyBFY2hvbWFuY2VyIDIiLCJsIjo3LCJ1IjpbWzQwLDIsMiwwLDQsLTEsLTFdLFszOSwyLDIsMywxLC0xLC0xXSxbMjYsMiwyLDQsMCwtMSwtMV0sWzE4LDIsMiwxLDAsLTEsLTFdLFs2LDIsMSwwLDAsLTEsLTFdLFsxMiwyLDIsNiwxLDExLC0xXSxbMTYsMiwyLDIsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Mage",
+   "code": "1.eyJ0IjoiTWFnZSA2IMK3IFN0YXJiZWxsZSAyIMK3IFNoYWRld2VhdmVyIDIiLCJsIjo3LCJ1IjpbWzQwLDIsMSwwLDMsLTEsLTFdLFszOSwyLDAsMCwxLC0xLC0xXSxbMjYsMiwyLDAsMCwtMSwtMV0sWzE4LDIsMSwxLDAsLTEsLTFdLFs2LDIsMiwyLDAsLTEsLTFdLFsxMCwyLDAsNiwwLDExLC0xXSxbMjIsMiwxLDQsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "Deadeye",
-   "code": "1.eyJ0IjoiRGVhZGV5ZSA2IMK3IFN0YXJiZWxsZSAyIiwibCI6NywidSI6W1szNSwyLDIsMCwzLC0xLC0xXSxbNDcsMiwyLDYsMSwtMSwtMV0sWzIxLDIsMiwzLDAsLTEsLTFdLFsxMSwyLDIsMiwwLC0xLC0xXSxbNywyLDIsNCwwLC0xLC0xXSxbMTUsMiwyLDEsMCwtMSwtMV0sWzQ1LDIsMCwzLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiRGVhZGV5ZSA2IMK3IFN0YXJiZWxsZSAyIMK3IERlZmVuZGVyIDIiLCJsIjo3LCJ1IjpbWzM1LDIsMiw2LDMsLTEsLTFdLFsyMSwyLDIsNCwxLC0xLC0xXSxbMTEsMiwxLDIsMCwtMSwtMV0sWzcsMiwyLDAsMCwtMSwtMV0sWzE1LDIsMCwzLDAsLTEsLTFdLFszMiwyLDAsMCwwLC0xLC0xXSxbMjIsMiwwLDYsMCwxMiwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Deadeye",
+   "code": "1.eyJ0IjoiRGVhZGV5ZSA2IMK3IFN0YXJiZWxsZSAyIMK3IERhdW50bGVzcyAyIiwibCI6NywidSI6W1szNSwyLDIsMCwzLC0xLC0xXSxbMjEsMiwyLDYsMSwtMSwtMV0sWzExLDIsMiwzLDAsLTEsLTFdLFs3LDIsMiwyLDAsLTEsLTFdLFsxNSwyLDIsNCwwLC0xLC0xXSxbMzgsMiwwLDYsMCwtMSwtMV0sWzI0LDIsMCwwLDAsMTIsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "Stargazer",
-   "code": "1.eyJ0IjoiU3RhcmdhemVyIDYgwrcgRGF3bmJyaW5nZXIgMiDCtyBNaXN0YmVuZGVyIDEiLCJsIjo3LCJ1IjpbWzQ5LDIsMiwwLDEsLTEsLTFdLFszMywyLDIsMywwLC0xLC0xXSxbMTYsMiwyLDYsMSwtMSwtMV0sWzEyLDIsMSwzLDAsLTEsLTFdLFszMCwyLDEsMiwwLC0xLC0xXSxbMjksMiwxLDQsMCwtMSwtMV0sWzUyLDIsMCwzLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiU3RhcmdhemVyIDYgwrcgU1BFQ1RSRSAyIMK3IERlZmVuZGVyIDIiLCJsIjo3LCJ1IjpbWzMzLDIsMiwwLDEsLTEsLTFdLFsxNiwyLDIsMywxLC0xLC0xXSxbMTIsMiwyLDQsMCwtMSwtMV0sWzMwLDIsMCw1LDAsLTEsLTFdLFsyOSwyLDIsNiwwLC0xLC0xXSxbMzIsMiwwLDYsMCwtMSwtMV0sWzIwLDIsMCwwLDAsMTMsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Stargazer",
+   "code": "1.eyJ0IjoiU3RhcmdhemVyIDYgwrcgU1BFQ1RSRSAyIMK3IERyYWdvbnNsYXllciAyIiwibCI6NywidSI6W1szMywyLDIsNiwxLC0xLC0xXSxbMTYsMiwyLDMsMCwtMSwtMV0sWzEyLDIsMiwxLDAsLTEsLTFdLFszMCwyLDIsMiwwLC0xLC0xXSxbMjksMiwyLDQsMCwtMSwtMV0sWzM1LDIsMiwwLDEsLTEsLTFdLFsyNCwyLDEsMCwwLDEzLC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Defender",
-   "code": "1.eyJ0IjoiRGVmZW5kZXIgNiDCtyBNaXN0YmVuZGVyIDEiLCJsIjo3LCJ1IjpbWzMyLDIsMCwzLDAsLTEsLTFdLFs1MiwyLDAsMiwwLC0xLC0xXSxbMjAsMiwwLDQsMCwtMSwtMV0sWzIyLDIsMCwxLDAsLTEsLTFdLFsxMCwyLDEsMCwwLC0xLC0xXSxbMiwyLDAsNSwwLC0xLC0xXSxbNDksMiwyLDAsMSwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+   "code": "1.eyJ0IjoiRGVmZW5kZXIgNiDCtyBUaXRhbiAyIMK3IERlYWRleWUgMiIsImwiOjcsInUiOltbMzIsMiwxLDAsMCwtMSwtMV0sWzIwLDIsMSw0LDAsLTEsLTFdLFsyMiwyLDAsMywwLC0xLC0xXSxbMTAsMiwwLDIsMCwtMSwtMV0sWzIsMiwwLDEsMCwtMSwtMV0sWzM1LDIsMiwzLDEsLTEsLTFdLFsyMSwyLDIsNiwxLDE0LC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Defender",
+   "code": "1.eyJ0IjoiRGVmZW5kZXIgNiDCtyBTdGFyZ2F6ZXIgMiIsImwiOjcsInUiOltbMzIsMiwwLDIsMCwtMSwtMV0sWzIwLDIsMCwzLDAsLTEsLTFdLFsyMiwyLDAsNCwwLC0xLC0xXSxbMTAsMiwwLDAsMCwtMSwtMV0sWzIsMiwwLDYsMCwtMSwtMV0sWzMzLDIsMiwxLDEsLTEsLTFdLFsxNiwyLDEsMCwxLDE0LC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Dauntless",
-   "code": "1.eyJ0IjoiRGF1bnRsZXNzIDYgwrcgTWlzdGJlbmRlciAxIiwibCI6NywidSI6W1s0MywyLDAsMywwLC0xLC0xXSxbMzgsMiwwLDIsMCwtMSwtMV0sWzI0LDIsMCw0LDAsLTEsLTFdLFsyNSwyLDAsMSwwLC0xLC0xXSxbMTMsMiwwLDUsMCwtMSwtMV0sWzUsMiwwLDAsMCwtMSwtMV0sWzM1LDIsMiwwLDEsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiRGF1bnRsZXNzIDYgwrcgU3RhcmJlbGxlIDIgwrcgV2VhcG9uIE1hc3RlciAyIiwibCI6NywidSI6W1szOCwyLDAsMywwLC0xLC0xXSxbMjQsMiwxLDIsMCwtMSwtMV0sWzI1LDIsMCw2LDAsLTEsLTFdLFsxMywyLDAsNCwwLC0xLC0xXSxbNSwyLDAsMSwwLC0xLC0xXSxbMzUsMiwyLDYsMywtMSwtMV0sWzEsMiwxLDUsMSwxNSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Dauntless",
+   "code": "1.eyJ0IjoiRGF1bnRsZXNzIDYgwrcgRWNob21hbmNlciAyIMK3IERhd25icmluZ2VyIDIiLCJsIjo3LCJ1IjpbWzM4LDIsMCwwLDAsLTEsLTFdLFsyNCwyLDEsNCwwLC0xLC0xXSxbMjUsMiwwLDMsMCwtMSwtMV0sWzEzLDIsMSw1LDAsLTEsLTFdLFs1LDIsMCw0LDAsLTEsLTFdLFszMywyLDIsMCwxLC0xLC0xXSxbMTYsMiwyLDYsMSwxNSwtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "Swiftblade",
-   "code": "1.eyJ0IjoiU3dpZnRibGFkZSA2IMK3IERyYWdvbnNsYXllciAyIiwibCI6NywidSI6W1s0NSwyLDAsMywwLC0xLC0xXSxbMzcsMiwwLDIsMCwtMSwtMV0sWzM0LDIsMCw0LDAsLTEsLTFdLFsyNywyLDAsMSwwLC0xLC0xXSxbMTcsMiwwLDUsMCwtMSwtMV0sWzQsMiwwLDAsMCwtMSwtMV0sWzM1LDIsMiwwLDEsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiU3dpZnRibGFkZSA2IMK3IFNQRUNUUkUgMiDCtyBGQUlSWSBUQUlMIDIiLCJsIjo3LCJ1IjpbWzM3LDIsMCw2LDAsLTEsLTFdLFszNCwyLDIsMywxLC0xLC0xXSxbMjcsMiwwLDAsMCwtMSwtMV0sWzE3LDIsMCwyLDAsLTEsLTFdLFs0LDIsMCw0LDAsLTEsLTFdLFsxMiwyLDIsNiwxLC0xLC0xXSxbMjksMiwyLDAsMCwxNiwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Swiftblade",
+   "code": "1.eyJ0IjoiU3dpZnRibGFkZSA2IMK3IFNQRUNUUkUgMiDCtyBEYXduYnJpbmdlciAyIiwibCI6NywidSI6W1szNywyLDAsMiwwLC0xLC0xXSxbMzQsMiwyLDEsMSwtMSwtMV0sWzI3LDIsMCwwLDAsLTEsLTFdLFsxNywyLDEsMCwwLC0xLC0xXSxbNCwyLDAsNSwwLC0xLC0xXSxbMjQsMiwwLDMsMCwtMSwtMV0sWzEzLDIsMCw0LDAsMTYsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "Weapon Master",
-   "code": "1.eyJ0IjoiV2VhcG9uIE1hc3RlciA2IMK3IEZyb3N0cmlkZXIgMiIsImwiOjcsInUiOltbNTMsMiwwLDMsMCwtMSwtMV0sWzM2LDIsMiwwLDAsLTEsNl0sWzMxLDIsMCwyLDAsLTEsLTFdLFsyMywyLDAsNCwwLC0xLC0xXSxbMSwyLDAsMSwwLC0xLC0xXSxbMTMsMiwwLDUsMCwtMSwtMV0sWzUxLDIsMiwwLDEsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiV2VhcG9uIE1hc3RlciA2IMK3IEZBSVJZIFRBSUwgMiDCtyBTdGFyZ2F6ZXIgMiIsImwiOjcsInUiOltbMzYsMiwwLDAsMCwtMSwtMV0sWzMxLDIsMCw2LDAsLTEsLTFdLFsyMywyLDAsMywwLC0xLC0xXSxbMSwyLDEsMywwLC0xLC0xXSxbMTMsMiwwLDUsMCwtMSwtMV0sWzEyLDIsMiw2LDEsMTcsLTFdLFsxNiwyLDEsNSwxLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Weapon Master",
+   "code": "1.eyJ0IjoiV2VhcG9uIE1hc3RlciA2IMK3IFRpdGFuIDIgwrcgRGF1bnRsZXNzIDIiLCJsIjo3LCJ1IjpbWzM2LDIsMCwwLDAsLTEsLTFdLFszMSwyLDEsNSwwLC0xLC0xXSxbMjMsMiwwLDIsMCwtMSwtMV0sWzEsMiwyLDYsMSwtMSwtMV0sWzEzLDIsMCw0LDAsLTEsLTFdLFsyMSwyLDIsMCwxLC0xLC0xXSxbMjQsMiwwLDMsMCwxNywtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "Bruiser",
-   "code": "1.eyJ0IjoiQnJ1aXNlciA2IMK3IERyYWdvbnNsYXllciAyIMK3IE1pc3RiZW5kZXIgMSIsImwiOjcsInUiOltbNTAsMiwwLDMsMCwtMSwtMV0sWzQyLDIsMCwyLDAsLTEsLTFdLFsyOCwyLDAsNCwwLC0xLC0xXSxbMTksMiwwLDEsMCwtMSwtMV0sWzE0LDIsMCw1LDAsLTEsLTFdLFszLDIsMCwwLDAsLTEsLTFdLFszNSwyLDIsMCwxLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiQnJ1aXNlciA2IMK3IERyYWdvbnNsYXllciAyIMK3IERlYWRleWUgMiIsImwiOjcsInUiOltbNDIsMiwwLDEsMCwtMSwtMV0sWzI4LDIsMSwyLDAsLTEsLTFdLFsxOSwyLDAsNCwwLC0xLC0xXSxbMTQsMiwwLDMsMCwtMSwtMV0sWzMsMiwwLDYsMCwtMSwtMV0sWzM1LDIsMCwwLDEsLTEsLTFdLFsyMSwyLDIsMCwxLDE4LC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Bruiser",
+   "code": "1.eyJ0IjoiQnJ1aXNlciA2IMK3IFNQRUNUUkUgMiDCtyBEYXduYnJpbmdlciAyIiwibCI6NywidSI6W1s0MiwyLDAsMCwwLC0xLC0xXSxbMjgsMiwxLDMsMCwtMSwtMV0sWzE5LDIsMSwwLDAsLTEsLTFdLFsxNCwyLDAsNCwwLC0xLC0xXSxbMywyLDAsMSwwLC0xLC0xXSxbMzMsMiwyLDAsMSwtMSwtMV0sWzI5LDIsMSwxLDEsMTgsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "Phasewarper",
-   "code": "1.eyJ0IjoiUGhhc2V3YXJwZXIgMyDCtyBEYXduYnJpbmdlciAyIMK3IFNoYWRld2VhdmVyIDIiLCJsIjo3LCJ1IjpbWzUxLDIsMiw2LDEsLTEsLTFdLFsyNiwyLDEsNiwwLC0xLC0xXSxbOCwyLDIsMiwwLC0xLC0xXSxbNDksMiwyLDAsMSwtMSwtMV0sWzMzLDIsMiwzLDAsLTEsLTFdLFs1MiwyLDAsMywwLC0xLC0xXSxbMTAsMiwxLDAsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+   "code": "1.eyJ0IjoiU1BFQ1RSRSAyIMK3IERyYWdvbnNsYXllciAyIMK3IFNoYWRld2VhdmVyIDIiLCJsIjo3LCJ1IjpbWzI2LDIsMiwwLDAsLTEsLTFdLFs4LDIsMiw0LDAsMiwtMV0sWzM1LDIsMSwwLDEsLTEsLTFdLFszMiwyLDAsMCwwLC0xLC0xXSxbMTAsMiwwLDUsMCwtMSwtMV0sWzIxLDIsMSwyLDEsLTEsLTFdLFsyNCwyLDAsNiwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Phasewarper",
+   "code": "1.eyJ0IjoiU3RhcmdhemVyIDQgwrcgRkFJUlkgVEFJTCAyIMK3IEVjaG9tYW5jZXIgMiIsImwiOjcsInUiOltbMjYsMiwyLDYsMCwtMSwtMV0sWzgsMiwyLDQsMCw3LC0xXSxbMzMsMiwyLDIsMSwtMSwtMV0sWzEyLDIsMiwxLDEsLTEsLTFdLFszOSwyLDAsNiwwLC0xLC0xXSxbMTYsMiwyLDAsMCwtMSwtMV0sWzMwLDIsMCwxLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "Scavenger",
-   "code": "1.eyJ0IjoiU2NhdmVuZ2VyIDMgwrcgRWNob21hbmNlciAyIMK3IERhd25icmluZ2VyIDIiLCJsIjo3LCJ1IjpbWzQxLDIsMiwyLDAsLTEsLTFdLFs5LDIsMiw0LDAsLTEsLTFdLFswLDIsMiwxLDAsLTEsLTFdLFs0OSwyLDIsMCwxLC0xLC0xXSxbMzMsMiwyLDMsMCwtMSwtMV0sWzM1LDIsMiw2LDEsLTEsLTFdLFs1MywyLDAsMywwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiU2NhdmVuZ2VyIDMgwrcgRHJhZ29uc2xheWVyIDIgwrcgVGl0YW4gMiIsImwiOjcsInUiOltbNDEsMiwwLDAsMCwtMSwtMV0sWzksMiwwLDYsMCw3LC0xXSxbMCwyLDIsNCwwLC0xLC0xXSxbMzUsMiwyLDYsMSwtMSwtMV0sWzIxLDIsMiwwLDEsLTEsLTFdLFszMCwyLDEsMCwwLC0xLC0xXSxbMTYsMiwyLDIsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Scavenger",
+   "code": "1.eyJ0IjoiU2NhdmVuZ2VyIDMgwrcgU1BFQ1RSRSAyIMK3IEVjaG9tYW5jZXIgMiIsImwiOjcsInUiOltbNDEsMiwwLDAsMCwtMSwtMV0sWzksMiwxLDQsMCwtMSwtMV0sWzAsMiwyLDMsMCwwLC0xXSxbMzMsMiwxLDEsMSwtMSwtMV0sWzEyLDIsMiwwLDEsLTEsLTFdLFsyNCwyLDEsMywwLC0xLC0xXSxbMjUsMiwxLDAsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
   }
  ],
  "8": [
   {
    "focus": "Highest power",
-   "code": "1.eyJ0IjoiU1BFQ1RSRSAyIMK3IERhd25icmluZ2VyIDIgwrcgU2hhZGV3ZWF2ZXIgMiIsImwiOjgsInUiOltbNDksMiwyLDAsMSwtMSwtMV0sWzMzLDIsMiwzLDAsLTEsLTFdLFs1MiwyLDAsMiwwLC0xLC0xXSxbMzIsMiwwLDMsMCwtMSwtMV0sWzM1LDIsMiw2LDEsLTEsLTFdLFs0NywyLDEsMCwwLC0xLC0xXSxbMjYsMiwxLDYsMCwtMSwtMV0sWzU0LDIsMiwyLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiRGVmZW5kZXIgNCDCtyBTaGFkZXdlYXZlciAzIMK3IFNQRUNUUkUgMiIsImwiOjgsInUiOltbMzUsMiwxLDAsMywtMSwtMV0sWzQ3LDIsMiwyLDEsLTEsLTFdLFszMiwyLDEsMiwwLC0xLC0xXSxbMjYsMiwyLDAsMCwxNCwtMV0sWzEwLDIsMCwzLDAsLTEsLTFdLFsyNCwyLDAsNSwwLC0xLC0xXSxbMzgsMiwwLDAsMCwtMSwtMV0sWzIyLDIsMCwyLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "SPECTRE",
-   "code": "1.eyJ0IjoiU1BFQ1RSRSA2IMK3IFN0YXJnYXplciAyIMK3IERlZmVuZGVyIDIiLCJsIjo4LCJ1IjpbWzMyLDIsMCwzLDAsLTEsLTFdLFs1NCwyLDIsNiwxLC0xLC0xXSxbMjQsMiwwLDQsMCwtMSwtMV0sWzE3LDIsMCwxLDAsLTEsLTFdLFszLDIsMCw1LDAsLTEsLTFdLFsyOSwyLDEsMywwLC0xLC0xXSxbNDksMiwyLDAsMSwtMSwtMV0sWzUyLDIsMCwyLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiU1BFQ1RSRSA2IMK3IERyYWdvbnNsYXllciAyIMK3IERlZmVuZGVyIDIiLCJsIjo4LCJ1IjpbWzMyLDIsMCwwLDAsLTEsLTFdLFs1NCwyLDIsNiwxLC0xLC0xXSxbMjQsMiwwLDMsMCwtMSwtMV0sWzE3LDIsMCw2LDAsLTEsLTFdLFszLDIsMCw0LDAsLTEsLTFdLFszNSwyLDIsMCwxLC0xLC0xXSxbMzcsMiwxLDIsMCwtMSwtMV0sWzI5LDIsMiwzLDAsMTQsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "SPECTRE",
+   "code": "1.eyJ0IjoiU1BFQ1RSRSA2IMK3IERhd25icmluZ2VyIDIgwrcgU3RhcmdhemVyIDIiLCJsIjo4LCJ1IjpbWzMyLDIsMCwzLDAsLTEsLTFdLFs1NCwyLDIsMiwxLC0xLC0xXSxbMjQsMiwwLDQsMCwtMSwtMV0sWzE3LDIsMCwwLDAsLTEsLTFdLFszLDIsMCwyLDAsLTEsLTFdLFsyOSwyLDIsNiwwLDE0LC0xXSxbMzMsMiwyLDQsMSwtMSwtMV0sWzQyLDIsMCw2LDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "Starbelle",
-   "code": "1.eyJ0IjoiU3RhcmJlbGxlIDYgwrcgU3RhcmdhemVyIDIgwrcgTWlzdGJlbmRlciAxIiwibCI6OCwidSI6W1s0NSwyLDAsMywwLC0xLC0xXSxbMzgsMiwwLDIsMCwtMSwtMV0sWzIyLDIsMCw0LDAsLTEsLTFdLFsxLDIsMCwxLDAsLTEsLTFdLFsxOCwyLDIsMywwLC0xLC0xXSxbMTUsMiwyLDIsMCwtMSwtMV0sWzQ5LDIsMiwwLDMsLTEsLTFdLFszMywyLDIsNiwxLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiU3RhcmJlbGxlIDYgwrcgRGVhZGV5ZSAyIMK3IERlZmVuZGVyIDIiLCJsIjo4LCJ1IjpbWzQ1LDIsMCwwLDAsLTEsLTFdLFszOCwyLDAsNiwwLC0xLC0xXSxbMjIsMiwwLDMsMCwtMSwtMV0sWzEsMiwxLDMsMCwtMSwtMV0sWzE4LDIsMiw1LDAsLTEsLTFdLFszNSwyLDIsMCwzLC0xLC0xXSxbMzQsMiwxLDEsMSwtMSwtMV0sWzE1LDIsMSwyLDAsMTQsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Starbelle",
+   "code": "1.eyJ0IjoiU3RhcmJlbGxlIDYgwrcgU3RhcmdhemVyIDIgwrcgRGVmZW5kZXIgMiIsImwiOjgsInUiOltbNDUsMiwxLDMsMiwtMSwtMV0sWzM4LDIsMSwwLDAsLTEsLTFdLFsyMiwyLDAsMywwLC0xLC0xXSxbMSwyLDAsMSwwLC0xLC0xXSxbMTgsMiwyLDMsMCwtMSwtMV0sWzMzLDIsMSwxLDAsLTEsLTFdLFsxNiwyLDIsNSwwLDEsLTFdLFszMiwyLDEsMiwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Dragonslayer",
-   "code": "1.eyJ0IjoiRHJhZ29uc2xheWVyIDQgwrcgU2hhZGV3ZWF2ZXIgMiDCtyBEZWFkZXllIDIiLCJsIjo4LCJ1IjpbWzM1LDIsMiw2LDEsLTEsLTFdLFszNywyLDAsMiwwLC0xLC0xXSxbMTQsMiwwLDQsMCwtMSwtMV0sWzMwLDIsMSwzLDAsLTEsLTFdLFs0OSwyLDIsMCwxLC0xLC0xXSxbNDcsMiwxLDAsMCwtMSwtMV0sWzEwLDIsMSw2LDAsLTEsLTFdLFszMiwyLDAsMywwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiRHJhZ29uc2xheWVyIDQgwrcgU2hhZGV3ZWF2ZXIgMyDCtyBTUEVDVFJFIDIiLCJsIjo4LCJ1IjpbWzM1LDIsMSwwLDEsLTEsLTFdLFszNywyLDAsNiwwLC0xLC0xXSxbMTQsMiwwLDIsMCwtMSwtMV0sWzQ3LDIsMiwwLDEsLTEsLTFdLFsyNiwyLDIsNiwwLDIsLTFdLFsxMCwyLDAsNCwwLC0xLC0xXSxbMzIsMiwwLDAsMCwtMSwtMV0sWzE3LDIsMCwzLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Dragonslayer",
+   "code": "1.eyJ0IjoiRHJhZ29uc2xheWVyIDQgwrcgU3RhcmdhemVyIDQgwrcgRGF3bmJyaW5nZXIgMiIsImwiOjgsInUiOltbMzUsMiwyLDAsMSwtMSwtMV0sWzM3LDIsMCwwLDAsLTEsLTFdLFsxNCwyLDAsMywwLC0xLC0xXSxbNDksMiwyLDQsMSwtMSwtMV0sWzMzLDIsMiw2LDAsLTEsLTFdLFszMCwyLDIsMywwLDEyLC0xXSxbMTYsMiwyLDIsMCwtMSwtMV0sWzI3LDIsMSwxLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "Frostrider",
-   "code": "1.eyJ0IjoiRnJvc3RyaWRlciA2IMK3IERlZmVuZGVyIDIgwrcgV2VhcG9uIE1hc3RlciAyIiwibCI6OCwidSI6W1s1MSwyLDIsMCwxLC0xLC0xXSxbMzYsMiwyLDAsMCwtMSwwXSxbMjgsMiwyLDYsMCwtMSw0XSxbMjAsMiwwLDQsMCwtMSwtMV0sWzExLDIsMiw2LDEsLTEsLTFdLFs0LDIsMCwxLDAsLTEsLTFdLFs1MywyLDAsMywwLC0xLC0xXSxbMzIsMiwwLDIsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+   "code": "1.eyJ0IjoiRnJvc3RyaWRlciA2IMK3IERyYWdvbnNsYXllciAyIMK3IERlYWRleWUgMiIsImwiOjgsInUiOltbMzYsMiwxLDMsMCwtMSwxXSxbNTEsMiwxLDMsMCwtMSwtMV0sWzI4LDIsMiwwLDAsLTEsNF0sWzIwLDIsMCw2LDAsLTEsLTFdLFsxMSwyLDIsMCwxLC0xLC0xXSxbMzUsMiwyLDYsMSwtMSwtMV0sWzMyLDIsMCwwLDAsLTEsLTFdLFsxNCwyLDEsMSwwLDMsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Frostrider",
+   "code": "1.eyJ0IjoiRnJvc3RyaWRlciA2IMK3IERhd25icmluZ2VyIDIgwrcgU3RhcmdhemVyIDIiLCJsIjo4LCJ1IjpbWzM2LDIsMiw2LDAsLTEsMV0sWzUxLDIsMiw2LDEsLTEsLTFdLFsyOCwyLDIsMiwwLC0xLDRdLFsyMCwyLDAsNiwwLC0xLC0xXSxbMTEsMiwyLDIsMSwtMSwtMV0sWzQyLDIsMCwwLDAsLTEsLTFdLFszMywyLDIsMSwwLC0xLC0xXSxbMTYsMiwyLDMsMCwzLC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Titan",
-   "code": "1.eyJ0IjoiVGl0YW4gNiDCtyBTdGFyZ2F6ZXIgMiDCtyBNaXN0YmVuZGVyIDEiLCJsIjo4LCJ1IjpbWzQzLDIsMCwzLDAsLTEsLTFdLFszMSwyLDAsMiwwLC0xLC0xXSxbNDAsMiwyLDMsMCwtMSwtMV0sWzIxLDIsMiwyLDAsLTEsLTFdLFsyLDIsMCw0LDAsLTEsLTFdLFs5LDIsMiw0LDAsLTEsLTFdLFs0OSwyLDIsMCwxLC0xLC0xXSxbMzMsMiwyLDYsMSwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+   "code": "1.eyJ0IjoiVGl0YW4gNiDCtyBTaGFkZXdlYXZlciAyIMK3IE1hZ2UgMiIsImwiOjgsInUiOltbNDMsMiwwLDAsMCwtMSwtMV0sWzMxLDIsMCw2LDAsLTEsLTFdLFs0MCwyLDIsNiwxLC0xLC0xXSxbMjEsMiwxLDIsMCwtMSwtMV0sWzIsMiwwLDIsMCwtMSwtMV0sWzM1LDIsMSwwLDEsLTEsLTFdLFsxMCwyLDEsMywwLC0xLC0xXSxbMjYsMiwyLDAsMCw0LC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Titan",
+   "code": "1.eyJ0IjoiVGl0YW4gNiDCtyBTUEVDVFJFIDIgwrcgTWFnZSAyIiwibCI6OCwidSI6W1s0MywyLDAsMCwwLC0xLC0xXSxbMzEsMiwwLDIsMCwtMSwtMV0sWzQwLDIsMiwzLDEsLTEsLTFdLFsyMSwyLDIsMCwxLC0xLC0xXSxbMiwyLDAsNiwwLC0xLC0xXSxbMzIsMiwwLDEsMCwtMSwtMV0sWzI0LDIsMCw0LDAsLTEsLTFdLFs5LDIsMCwzLDAsMTEsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "FAIRY TAIL",
-   "code": "1.eyJ0IjoiRkFJUlkgVEFJTCA2IMK3IERlYWRleWUgMiDCtyBTdGFyZ2F6ZXIgMiIsImwiOjgsInUiOltbNTAsMiwwLDMsMCwtMSwtMV0sWzM5LDIsMiwzLDAsLTEsLTFdLFszNCwyLDAsMiwwLC0xLC0xXSxbMjMsMiwwLDQsMCwtMSwtMV0sWzEyLDIsMSwzLDAsLTEsLTFdLFs3LDIsMiwyLDAsLTEsLTFdLFs0OSwyLDIsMCwxLC0xLC0xXSxbMzUsMiwyLDYsMSwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+   "code": "1.eyJ0IjoiRkFJUlkgVEFJTCA2IMK3IERyYWdvbnNsYXllciAyIMK3IE1hZ2UgMiIsImwiOjgsInUiOltbNTAsMiwwLDUsMCwtMSwtMV0sWzM0LDIsMiwzLDAsLTEsLTFdLFszOSwyLDIsNiwwLC0xLC0xXSxbMjMsMiwwLDAsMCwtMSwtMV0sWzEyLDIsMiwyLDEsLTEsLTFdLFszNSwyLDIsMCwxLC0xLC0xXSxbNywyLDIsNCwwLDExLC0xXSxbMzAsMiwyLDEsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "FAIRY TAIL",
+   "code": "1.eyJ0IjoiRkFJUlkgVEFJTCA2IMK3IERhd25icmluZ2VyIDIgwrcgTWFnZSAyIiwibCI6OCwidSI6W1s1MCwyLDAsMCwwLC0xLC0xXSxbMzQsMiwyLDQsMCwtMSwtMV0sWzM5LDIsMiwyLDEsLTEsLTFdLFsyMywyLDAsMywwLC0xLC0xXSxbMTIsMiwyLDYsMSwtMSwtMV0sWzMzLDIsMiwzLDAsLTEsLTFdLFs3LDIsMiwwLDAsMTEsLTFdLFsyNywyLDEsMSwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Echomancer",
-   "code": "1.eyJ0IjoiRWNob21hbmNlciA2IMK3IFN0YXJnYXplciAyIMK3IFBoYXNld2FycGVyIDIiLCJsIjo4LCJ1IjpbWzUzLDIsMCwzLDAsLTEsLTFdLFs0MSwyLDIsMywwLC0xLC0xXSxbMjUsMiwwLDIsMCwtMSwtMV0sWzE2LDIsMSwzLDAsLTEsLTFdLFs4LDIsMiwyLDAsLTEsLTFdLFs2LDIsMiw0LDAsLTEsLTFdLFs0OSwyLDIsMCwxLC0xLC0xXSxbNTEsMiwyLDYsMSwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+   "code": "1.eyJ0IjoiRWNob21hbmNlciA2IMK3IERhd25icmluZ2VyIDIgwrcgU3RhcmdhemVyIDIiLCJsIjo4LCJ1IjpbWzUzLDIsMCwwLDAsLTEsLTFdLFs0MSwyLDAsMiwwLC0xLC0xXSxbMjUsMiwwLDMsMCwtMSwtMV0sWzE2LDIsMiwzLDAsLTEsLTFdLFs4LDIsMiwyLDAsLTEsLTFdLFszNSwyLDIsMCwxLC0xLC0xXSxbMzMsMiwyLDYsMSwtMSwtMV0sWzEzLDIsMSwyLDAsNiwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Echomancer",
+   "code": "1.eyJ0IjoiRWNob21hbmNlciA2IMK3IEZBSVJZIFRBSUwgMiDCtyBTdGFyZ2F6ZXIgMiIsImwiOjgsInUiOltbNTMsMiwxLDUsMCwtMSwtMV0sWzQxLDIsMCwwLDAsLTEsLTFdLFsyNSwyLDAsMiwwLC0xLC0xXSxbMTYsMiwyLDQsMSwtMSwtMV0sWzgsMiwyLDMsMCwtMSwtMV0sWzEyLDIsMiw2LDEsNiwtMV0sWzM4LDIsMCw0LDAsLTEsLTFdLFsyMywyLDAsNiwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Dawnbringer",
-   "code": "1.eyJ0IjoiRGF3bmJyaW5nZXIgNiDCtyBTdGFyZ2F6ZXIgMiDCtyBEZWZlbmRlciAyIiwibCI6OCwidSI6W1s0MiwyLDAsMiwwLC0xLC0xXSxbNTIsMiwwLDQsMCwtMSwtMV0sWzMzLDIsMiw2LDEsLTEsLTFdLFsyNywyLDAsMSwwLC0xLC0xXSxbMTMsMiwwLDUsMCwtMSwtMV0sWzAsMiwyLDMsMCwtMSwtMV0sWzQ5LDIsMiwwLDEsLTEsLTFdLFszMiwyLDAsMywwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiRGF3bmJyaW5nZXIgNiDCtyBTUEVDVFJFIDIgwrcgU3RhcmdhemVyIDIiLCJsIjo4LCJ1IjpbWzQyLDIsMCw2LDAsLTEsLTFdLFs1MiwyLDEsMywwLC0xLC0xXSxbMzMsMiwyLDMsMSwtMSwtMV0sWzI3LDIsMCw0LDAsLTEsLTFdLFsxMywyLDAsMywwLC0xLC0xXSxbMTYsMiwyLDYsMSw3LC0xXSxbMzIsMiwwLDAsMCwtMSwtMV0sWzI0LDIsMCwyLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Dawnbringer",
+   "code": "1.eyJ0IjoiRGF3bmJyaW5nZXIgNiDCtyBEcmFnb25zbGF5ZXIgMiDCtyBTdGFyZ2F6ZXIgMiIsImwiOjgsInUiOltbNDIsMiwwLDAsMCwtMSwtMV0sWzUyLDIsMCw2LDAsLTEsLTFdLFszMywyLDIsNiwxLC0xLC0xXSxbMjcsMiwwLDQsMCwtMSwtMV0sWzEzLDIsMSwxLDAsLTEsLTFdLFszNSwyLDIsMCwxLC0xLC0xXSxbMzAsMiwyLDMsMCw3LC0xXSxbMjAsMiwwLDMsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "Shadeweaver",
-   "code": "1.eyJ0IjoiU2hhZGV3ZWF2ZXIgMyDCtyBEYXduYnJpbmdlciAyIMK3IERlYWRleWUgMiIsImwiOjgsInUiOltbNDcsMiwxLDAsMCwtMSwtMV0sWzEwLDIsMSw2LDAsLTEsLTFdLFsyNiwyLDIsNCwwLC0xLC0xXSxbMzUsMiwyLDYsMSwtMSwtMV0sWzQ5LDIsMiwwLDEsLTEsLTFdLFs1MiwyLDAsMywwLC0xLC0xXSxbMzMsMiwyLDIsMCwtMSwtMV0sWzUxLDIsMiwzLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiU2hhZGV3ZWF2ZXIgMyDCtyBGQUlSWSBUQUlMIDIgwrcgRGF3bmJyaW5nZXIgMiIsImwiOjgsInUiOltbNDcsMiwyLDYsMSwtMSwtMV0sWzEwLDIsMSwzLDAsLTEsLTFdLFsyNiwyLDIsMCwwLDEyLC0xXSxbNDIsMiwwLDAsMCwtMSwtMV0sWzMzLDIsMSwwLDEsLTEsLTFdLFszOSwyLDEsNiwwLC0xLC0xXSxbMTIsMiwyLDMsMCwtMSwtMV0sWzIwLDIsMCw2LDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "Mistbender",
-   "code": "1.eyJ0IjoiTWlzdGJlbmRlciAzIMK3IFNQRUNUUkUgMiDCtyBEYXduYnJpbmdlciAyIiwibCI6OCwidSI6W1s0OSwyLDIsMCwxLC0xLC0xXSxbMTksMiwwLDQsMCwtMSwtMV0sWzUsMiwwLDUsMCwtMSwtMV0sWzMzLDIsMiwzLDAsLTEsLTFdLFs1MiwyLDAsMiwwLC0xLC0xXSxbMzIsMiwwLDMsMCwtMSwtMV0sWzM1LDIsMiw2LDEsLTEsLTFdLFsyNCwyLDAsMSwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiTWlzdGJlbmRlciAzIMK3IFNQRUNUUkUgMiDCtyBEYXduYnJpbmdlciAyIiwibCI6OCwidSI6W1s0OSwyLDIsMywxLC0xLC0xXSxbMTksMiwxLDIsMCwtMSwtMV0sWzUsMiwwLDAsMCw3LC0xXSxbMzUsMiwyLDYsMSwtMSwtMV0sWzMzLDIsMiw0LDAsLTEsLTFdLFszMiwyLDAsNCwwLC0xLC0xXSxbMjQsMiwwLDIsMCwtMSwtMV0sWzIwLDIsMCw1LDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Mistbender",
+   "code": "1.eyJ0IjoiTWlzdGJlbmRlciAzIMK3IFN0YXJiZWxsZSAyIMK3IEZBSVJZIFRBSUwgMiIsImwiOjgsInUiOltbNDksMiwxLDAsMywtMSwtMV0sWzE5LDIsMSwyLDAsLTEsLTFdLFs1LDIsMSwzLDAsMSwtMV0sWzEyLDIsMiwwLDEsLTEsLTFdLFszOCwyLDAsNiwwLC0xLC0xXSxbNDIsMiwwLDQsMCwtMSwtMV0sWzM0LDIsMCwwLDAsLTEsLTFdLFsyNywyLDEsMSwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Mage",
-   "code": "1.eyJ0IjoiTWFnZSA2IMK3IEZBSVJZIFRBSUwgMiDCtyBTdGFyZ2F6ZXIgMiIsImwiOjgsInUiOltbNTQsMiwyLDMsMCwtMSwtMV0sWzM5LDIsMiwwLDEsLTEsLTFdLFs0MCwyLDIsMiw0LC0xLC0xXSxbMjYsMiwxLDAsMCwtMSwtMV0sWzE4LDIsMiw0LDAsLTEsLTFdLFs2LDIsMiwxLDAsLTEsLTFdLFs0OSwyLDIsNiwxLC0xLC0xXSxbMTIsMiwxLDMsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+   "code": "1.eyJ0IjoiTWFnZSA2IMK3IFNQRUNUUkUgMiDCtyBGQUlSWSBUQUlMIDIiLCJsIjo4LCJ1IjpbWzU0LDIsMiw2LDEsLTEsLTFdLFs0MCwyLDEsMyw0LC0xLC0xXSxbMzksMiwxLDAsMSwtMSwtMV0sWzI2LDIsMiwwLDAsLTEsLTFdLFsxOCwyLDAsMiwwLC0xLC0xXSxbMzIsMiwwLDAsMCwtMSwtMV0sWzEwLDIsMCw2LDAsLTEsLTFdLFs2LDIsMSwyLDAsNSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Mage",
+   "code": "1.eyJ0IjoiTWFnZSA2IMK3IFNQRUNUUkUgMiDCtyBTdGFyYmVsbGUgMiIsImwiOjgsInUiOltbNTQsMiwyLDYsMywtMSwtMV0sWzQwLDIsMSw0LDQsLTEsLTFdLFszOSwyLDIsMiwxLC0xLC0xXSxbMjYsMiwyLDAsMCwtMSwtMV0sWzE4LDIsMSwwLDAsLTEsLTFdLFszOCwyLDAsNiwwLC0xLC0xXSxbMjQsMiwwLDAsMCwtMSwtMV0sWzYsMiwyLDQsMCw1LC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Deadeye",
-   "code": "1.eyJ0IjoiRGVhZGV5ZSA2IMK3IFN0YXJiZWxsZSAyIMK3IERyYWdvbnNsYXllciAyIiwibCI6OCwidSI6W1szNSwyLDIsMCwzLC0xLC0xXSxbNDcsMiwyLDYsMSwtMSwtMV0sWzIxLDIsMiwzLDAsLTEsLTFdLFsxMSwyLDIsMiwwLC0xLC0xXSxbNywyLDIsNCwwLC0xLC0xXSxbMTUsMiwyLDEsMCwtMSwtMV0sWzQ1LDIsMCwzLDAsLTEsLTFdLFszNywyLDAsMiwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiRGVhZGV5ZSA2IMK3IFN0YXJiZWxsZSAyIMK3IERyYWdvbnNsYXllciAyIiwibCI6OCwidSI6W1szNSwyLDEsMCwzLC0xLC0xXSxbNDcsMiwwLDIsMSwtMSwtMV0sWzIxLDIsMiwxLDAsLTEsLTFdLFsxMSwyLDEsNiwwLC0xLC0xXSxbNywyLDIsNCwwLC0xLC0xXSxbMTUsMiwwLDUsMCwyLC0xXSxbMjYsMiwyLDAsMCwtMSwtMV0sWzM4LDIsMCwwLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Deadeye",
+   "code": "1.eyJ0IjoiRGVhZGV5ZSA2IMK3IFN0YXJiZWxsZSAyIMK3IERyYWdvbnNsYXllciAyIiwibCI6OCwidSI6W1szNSwyLDEsMCwzLC0xLC0xXSxbNDcsMiwyLDAsMCwtMSwtMV0sWzIxLDIsMiwzLDUsLTEsLTFdLFsxMSwyLDIsNCwwLC0xLC0xXSxbNywyLDIsNiwwLC0xLC0xXSxbMTUsMiwwLDIsMCwyLC0xXSxbMTAsMiwwLDUsMCwtMSwtMV0sWzIyLDIsMCwwLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "Stargazer",
-   "code": "1.eyJ0IjoiU3RhcmdhemVyIDYgwrcgU1BFQ1RSRSAyIMK3IERhd25icmluZ2VyIDIiLCJsIjo4LCJ1IjpbWzQ5LDIsMiwwLDEsLTEsLTFdLFszMywyLDIsMywwLC0xLC0xXSxbMTYsMiwyLDYsMSwtMSwtMV0sWzEyLDIsMSwzLDAsLTEsLTFdLFszMCwyLDEsMiwwLC0xLC0xXSxbMjksMiwxLDQsMCwtMSwtMV0sWzUyLDIsMCwyLDAsLTEsLTFdLFszMiwyLDAsMywwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiU3RhcmdhemVyIDYgwrcgU1BFQ1RSRSAyIMK3IERhd25icmluZ2VyIDIiLCJsIjo4LCJ1IjpbWzQ5LDIsMiw2LDEsLTEsLTFdLFszMywyLDIsMywxLC0xLC0xXSxbMTYsMiwyLDAsMCwtMSwtMV0sWzEyLDIsMiw0LDAsLTEsLTFdLFszMCwyLDAsNSwwLC0xLC0xXSxbNDIsMiwwLDYsMCwtMSwtMV0sWzMyLDIsMCwwLDAsLTEsLTFdLFsyOSwyLDAsMywwLDE0LC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Stargazer",
+   "code": "1.eyJ0IjoiU3RhcmdhemVyIDYgwrcgRHJhZ29uc2xheWVyIDIgwrcgRkFJUlkgVEFJTCAyIiwibCI6OCwidSI6W1s0OSwyLDIsMCwxLC0xLC0xXSxbMzMsMiwyLDMsMCwtMSwtMV0sWzE2LDIsMiw2LDAsLTEsLTFdLFsxMiwyLDIsMSwwLC0xLC0xXSxbMzAsMiwwLDMsMCwtMSwtMV0sWzM1LDIsMiw0LDEsLTEsLTFdLFszNCwyLDAsNSwwLC0xLC0xXSxbMjcsMiwxLDAsMCwxMywtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "Defender",
-   "code": "1.eyJ0IjoiRGVmZW5kZXIgNiDCtyBEYXduYnJpbmdlciAyIMK3IFN0YXJnYXplciAyIiwibCI6OCwidSI6W1szMiwyLDAsMywwLC0xLC0xXSxbNTIsMiwwLDIsMCwtMSwtMV0sWzIwLDIsMCw0LDAsLTEsLTFdLFsyMiwyLDAsMSwwLC0xLC0xXSxbMTAsMiwxLDAsMCwtMSwtMV0sWzIsMiwwLDUsMCwtMSwtMV0sWzQ5LDIsMiwwLDEsLTEsLTFdLFszMywyLDIsNiwxLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiRGVmZW5kZXIgNiDCtyBTUEVDVFJFIDIgwrcgVGl0YW4gMiIsImwiOjgsInUiOltbMzIsMiwwLDQsMCwtMSwtMV0sWzUyLDIsMCw2LDAsLTEsLTFdLFsyMCwyLDAsMywwLC0xLC0xXSxbMjIsMiwxLDIsMCwtMSwtMV0sWzEwLDIsMSw2LDAsLTEsLTFdLFszNSwyLDIsMCwxLC0xLC0xXSxbMiwyLDAsMSwwLDAsLTFdLFsyMSwyLDIsNiwxLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Defender",
+   "code": "1.eyJ0IjoiRGVmZW5kZXIgNiDCtyBTUEVDVFJFIDIgwrcgRGF3bmJyaW5nZXIgMiIsImwiOjgsInUiOltbMzIsMiwwLDQsMCwtMSwtMV0sWzUyLDIsMCw2LDAsLTEsLTFdLFsyMCwyLDAsMSwwLC0xLC0xXSxbMjIsMiwwLDMsMCwtMSwtMV0sWzEwLDIsMCwwLDAsLTEsLTFdLFszMywyLDIsMCwxLC0xLC0xXSxbMTYsMiwyLDYsMSwtMSwtMV0sWzIsMiwxLDMsMCwwLC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Dauntless",
-   "code": "1.eyJ0IjoiRGF1bnRsZXNzIDYgwrcgRGF3bmJyaW5nZXIgMiDCtyBTdGFyZ2F6ZXIgMiIsImwiOjgsInUiOltbNDMsMiwwLDMsMCwtMSwtMV0sWzM4LDIsMCwyLDAsLTEsLTFdLFsyNCwyLDAsNCwwLC0xLC0xXSxbMjUsMiwwLDEsMCwtMSwtMV0sWzEzLDIsMCw1LDAsLTEsLTFdLFs1LDIsMCwwLDAsLTEsLTFdLFs0OSwyLDIsMCwxLC0xLC0xXSxbMzMsMiwyLDYsMSwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+   "code": "1.eyJ0IjoiRGF1bnRsZXNzIDYgwrcgVGl0YW4gMiDCtyBEYXduYnJpbmdlciAyIiwibCI6OCwidSI6W1s0MywyLDAsMCwwLC0xLC0xXSxbMzgsMiwwLDQsMCwtMSwtMV0sWzI0LDIsMCwyLDAsLTEsLTFdLFsyNSwyLDAsMywwLC0xLC0xXSxbMTMsMiwxLDYsMCwtMSwtMV0sWzM1LDIsMiwwLDEsLTEsLTFdLFs1LDIsMSwyLDAsNywtMV0sWzIxLDIsMCwxLDEsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Dauntless",
+   "code": "1.eyJ0IjoiRGF1bnRsZXNzIDYgwrcgU1BFQ1RSRSAyIMK3IEVjaG9tYW5jZXIgMiIsImwiOjgsInUiOltbNDMsMiwwLDAsMCwtMSwtMV0sWzM4LDIsMCw2LDAsLTEsLTFdLFsyNCwyLDEsNSwwLC0xLC0xXSxbMjUsMiwwLDQsMCwtMSwtMV0sWzEzLDIsMCwzLDAsLTEsLTFdLFszMywyLDIsMCwxLC0xLC0xXSxbMTYsMiwyLDQsMSwtMSwtMV0sWzUsMiwwLDIsMCwwLC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Swiftblade",
-   "code": "1.eyJ0IjoiU3dpZnRibGFkZSA2IMK3IERhd25icmluZ2VyIDIgwrcgU3RhcmdhemVyIDIiLCJsIjo4LCJ1IjpbWzQ1LDIsMCwzLDAsLTEsLTFdLFszNywyLDAsMiwwLC0xLC0xXSxbMzQsMiwwLDQsMCwtMSwtMV0sWzI3LDIsMCwxLDAsLTEsLTFdLFsxNywyLDAsNSwwLC0xLC0xXSxbNCwyLDAsMCwwLC0xLC0xXSxbNDksMiwyLDAsMSwtMSwtMV0sWzMzLDIsMiw2LDEsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiU3dpZnRibGFkZSA2IMK3IFNQRUNUUkUgMiDCtyBEcmFnb25zbGF5ZXIgMiIsImwiOjgsInUiOltbNDUsMiwwLDAsMCwtMSwtMV0sWzM3LDIsMCw2LDAsLTEsLTFdLFszNCwyLDIsNiwxLC0xLC0xXSxbMjcsMiwwLDIsMCwtMSwtMV0sWzE3LDIsMCw0LDAsLTEsLTFdLFszNSwyLDIsMCwxLC0xLC0xXSxbMjQsMiwwLDMsMCwtMSwtMV0sWzEzLDIsMCwxLDAsMTYsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Swiftblade",
+   "code": "1.eyJ0IjoiU3dpZnRibGFkZSA2IMK3IFNQRUNUUkUgMiDCtyBGQUlSWSBUQUlMIDIiLCJsIjo4LCJ1IjpbWzQ1LDIsMCwyLDAsLTEsLTFdLFszNywyLDAsNiwwLC0xLC0xXSxbMzQsMiwyLDIsMSwtMSwtMV0sWzI3LDIsMCwwLDAsLTEsLTFdLFsxNywyLDAsMywwLC0xLC0xXSxbMzMsMiwyLDAsMCwtMSwtMV0sWzEyLDIsMiw0LDEsLTEsLTFdLFs0LDIsMCwxLDAsMCwtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "Weapon Master",
-   "code": "1.eyJ0IjoiV2VhcG9uIE1hc3RlciA2IMK3IERhd25icmluZ2VyIDIgwrcgU3RhcmdhemVyIDIiLCJsIjo4LCJ1IjpbWzUzLDIsMCwzLDAsLTEsLTFdLFszNiwyLDAsMiwwLC0xLC0xXSxbMzEsMiwwLDQsMCwtMSwtMV0sWzIzLDIsMCwxLDAsLTEsLTFdLFsxLDIsMCw1LDAsLTEsLTFdLFsxMywyLDAsMCwwLC0xLC0xXSxbNDksMiwyLDAsMSwtMSwtMV0sWzMzLDIsMiw2LDEsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiV2VhcG9uIE1hc3RlciA2IMK3IEZBSVJZIFRBSUwgMiDCtyBEYXduYnJpbmdlciAyIiwibCI6OCwidSI6W1s1MywyLDAsMCwwLC0xLC0xXSxbMzYsMiwwLDYsMCwtMSwtMV0sWzMxLDIsMCwzLDAsLTEsLTFdLFsyMywyLDAsMiwwLC0xLC0xXSxbMSwyLDEsMiwwLDE1LC0xXSxbMTMsMiwwLDQsMCwtMSwtMV0sWzMzLDIsMiwwLDEsLTEsLTFdLFsxMiwyLDIsNiwxLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Weapon Master",
+   "code": "1.eyJ0IjoiV2VhcG9uIE1hc3RlciA2IMK3IEVjaG9tYW5jZXIgMiDCtyBEYXduYnJpbmdlciAyIiwibCI6OCwidSI6W1s1MywyLDAsMCwwLC0xLC0xXSxbMzYsMiwwLDEsMCwtMSwtMV0sWzMxLDIsMCwzLDAsLTEsLTFdLFsyMywyLDEsMCwwLC0xLC0xXSxbMSwyLDIsNiwxLDcsLTFdLFszNSwyLDIsMCwxLC0xLC0xXSxbMTMsMiwxLDMsMCwtMSwtMV0sWzI1LDIsMCwyLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "Bruiser",
-   "code": "1.eyJ0IjoiQnJ1aXNlciA2IMK3IERhd25icmluZ2VyIDIgwrcgU3RhcmdhemVyIDIiLCJsIjo4LCJ1IjpbWzUwLDIsMCwzLDAsLTEsLTFdLFs0MiwyLDAsMiwwLC0xLC0xXSxbMjgsMiwwLDQsMCwtMSwtMV0sWzE5LDIsMCwxLDAsLTEsLTFdLFsxNCwyLDAsNSwwLC0xLC0xXSxbMywyLDAsMCwwLC0xLC0xXSxbNDksMiwyLDAsMSwtMSwtMV0sWzMzLDIsMiw2LDEsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiQnJ1aXNlciA2IMK3IERyYWdvbnNsYXllciAyIMK3IEZBSVJZIFRBSUwgMiIsImwiOjgsInUiOltbNTAsMiwwLDAsMCwtMSwtMV0sWzQyLDIsMCw2LDAsLTEsLTFdLFsyOCwyLDAsMSwwLC0xLC0xXSxbMTksMiwxLDUsMCwtMSwtMV0sWzE0LDIsMCw0LDAsLTEsLTFdLFszNSwyLDIsMCwxLC0xLC0xXSxbMzMsMiwyLDQsMCwtMSwtMV0sWzEyLDIsMiw2LDEsMTgsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Bruiser",
+   "code": "1.eyJ0IjoiQnJ1aXNlciA2IMK3IFNQRUNUUkUgMiDCtyBGcm9zdHJpZGVyIDIiLCJsIjo4LCJ1IjpbWzUwLDIsMSwxLDAsLTEsLTFdLFs0MiwyLDAsNCwwLC0xLC0xXSxbMjgsMiwwLDAsMCwtMSwtMV0sWzE5LDIsMCwyLDAsLTEsLTFdLFsxNCwyLDEsNiwwLC0xLC0xXSxbMywyLDEsMCwwLDcsLTFdLFszMiwyLDAsMywwLC0xLC0xXSxbMjAsMiwwLDYsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "Phasewarper",
-   "code": "1.eyJ0IjoiU2hhZGV3ZWF2ZXIgMyDCtyBQaGFzZXdhcnBlciAzIMK3IERhd25icmluZ2VyIDIiLCJsIjo4LCJ1IjpbWzUxLDIsMiw2LDEsLTEsLTFdLFsyNiwyLDIsMiwwLC0xLC0xXSxbOCwyLDIsNCwwLC0xLC0xXSxbNDksMiwyLDAsMSwtMSwtMV0sWzMzLDIsMiwzLDAsLTEsLTFdLFs1MiwyLDAsMywwLC0xLC0xXSxbMTAsMiwxLDYsMCwtMSwtMV0sWzQ3LDIsMSwwLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiUGhhc2V3YXJwZXIgMyDCtyBTUEVDVFJFIDIgwrcgRHJhZ29uc2xheWVyIDIiLCJsIjo4LCJ1IjpbWzUxLDIsMCw2LDEsLTEsLTFdLFsyNiwyLDIsMCwwLC0xLC0xXSxbOCwyLDIsNiwwLDEyLC0xXSxbMzUsMiwxLDAsMSwtMSwtMV0sWzMyLDIsMCwyLDAsLTEsLTFdLFsxMCwyLDEsMywwLC0xLC0xXSxbMzcsMiwwLDAsMCwtMSwtMV0sWzE3LDIsMCw0LDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Phasewarper",
+   "code": "1.eyJ0IjoiUGhhc2V3YXJwZXIgMyDCtyBGQUlSWSBUQUlMIDIgwrcgRGF3bmJyaW5nZXIgMiIsImwiOjgsInUiOltbNTEsMiwwLDIsMCwtMSwtMV0sWzI2LDIsMiwwLDAsLTEsLTFdLFs4LDIsMiw2LDAsMTQsLTFdLFszMywyLDIsMywxLC0xLC0xXSxbMTIsMiwyLDQsMSwtMSwtMV0sWzM5LDIsMCwwLDAsLTEsLTFdLFs0MiwyLDEsMCwwLC0xLC0xXSxbMTAsMiwwLDYsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "Scavenger",
-   "code": "1.eyJ0IjoiRGF3bmJyaW5nZXIgNCDCtyBTY2F2ZW5nZXIgMyDCtyBTdGFyZ2F6ZXIgMiIsImwiOjgsInUiOltbNDEsMiwyLDMsMCwtMSwtMV0sWzksMiwyLDIsMCwtMSwtMV0sWzAsMiwyLDQsMCwtMSwtMV0sWzQ5LDIsMiwwLDEsLTEsLTFdLFszMywyLDIsNiwxLC0xLC0xXSxbMzIsMiwwLDMsMCwtMSwtMV0sWzUyLDIsMCw0LDAsLTEsLTFdLFs0MiwyLDAsMiwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiU3RhcmdhemVyIDQgwrcgU2NhdmVuZ2VyIDMgwrcgRHJhZ29uc2xheWVyIDIiLCJsIjo4LCJ1IjpbWzQxLDIsMCwwLDAsLTEsLTFdLFs5LDIsMCw2LDAsLTEsLTFdLFswLDIsMiw2LDAsMTIsLTFdLFs0OSwyLDIsMCwxLC0xLC0xXSxbMzMsMiwyLDMsMCwtMSwtMV0sWzM1LDIsMiwxLDEsLTEsLTFdLFsxNiwyLDIsMiwwLC0xLC0xXSxbMzAsMiwyLDQsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Scavenger",
+   "code": "1.eyJ0IjoiU2hhZGV3ZWF2ZXIgMyDCtyBTY2F2ZW5nZXIgMyDCtyBTUEVDVFJFIDIiLCJsIjo4LCJ1IjpbWzQxLDIsMCw2LDAsLTEsLTFdLFs5LDIsMSwzLDAsLTEsLTFdLFswLDIsMiwzLDAsMCwtMV0sWzQ3LDIsMiw2LDEsLTEsLTFdLFszMiwyLDAsMCwwLC0xLC0xXSxbMTAsMiwwLDMsMCwtMSwtMV0sWzI2LDIsMiwwLDAsLTEsLTFdLFs0MCwyLDEsNiwxLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
   }
  ],
  "9": [
   {
    "focus": "Highest power",
-   "code": "1.eyJ0IjoiU2hhZGV3ZWF2ZXIgMyDCtyBEZWZlbmRlciAyIMK3IFNQRUNUUkUgMiIsImwiOjksInUiOltbNDksMiwyLDAsMSwtMSwtMV0sWzMzLDIsMiwzLDAsLTEsLTFdLFs1MiwyLDAsMiwwLC0xLC0xXSxbMzIsMiwwLDMsMCwtMSwtMV0sWzM1LDIsMiw2LDEsLTEsLTFdLFs0NywyLDEsMCwwLC0xLC0xXSxbMjYsMiwyLDQsMCwtMSwtMV0sWzU0LDIsMiwyLDAsLTEsLTFdLFsxMCwyLDEsNiwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiRGVmZW5kZXIgNCDCtyBTaGFkZXdlYXZlciAzIMK3IFNQRUNUUkUgMiIsImwiOjksInUiOltbMzUsMiwxLDAsMSwtMSwtMV0sWzMyLDIsMCwzLDAsLTEsLTFdLFs1MiwyLDAsNiwwLC0xLC0xXSxbNDcsMiwyLDYsMSwtMSwtMV0sWzI2LDIsMiwwLDAsLTEsLTFdLFsxMCwyLDAsMSwwLC0xLC0xXSxbMzMsMiwxLDYsMCwtMSwtMV0sWzI5LDIsMiwzLDAsMTQsLTFdLFszNywyLDAsMCwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "SPECTRE",
-   "code": "1.eyJ0IjoiU1BFQ1RSRSA2IMK3IERhd25icmluZ2VyIDIgwrcgU3RhcmdhemVyIDIiLCJsIjo5LCJ1IjpbWzMyLDIsMCwzLDAsLTEsLTFdLFs1NCwyLDIsNiwxLC0xLC0xXSxbMjQsMiwwLDEsMCwtMSwtMV0sWzE3LDIsMCw1LDAsLTEsLTFdLFszLDIsMCwwLDAsLTEsLTFdLFsyOSwyLDEsMywwLC0xLC0xXSxbNDksMiwyLDAsMSwtMSwtMV0sWzUyLDIsMCw0LDAsLTEsLTFdLFs0MiwyLDAsMiwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiU1BFQ1RSRSA2IMK3IFNoYWRld2VhdmVyIDMgwrcgTWFnZSAyIiwibCI6OSwidSI6W1szMiwyLDAsMCwwLC0xLC0xXSxbNTQsMiwxLDAsMSwtMSwtMV0sWzI0LDIsMCw2LDAsLTEsLTFdLFsxNywyLDAsMywwLC0xLC0xXSxbMywyLDAsMiwwLC0xLC0xXSxbMzUsMiwxLDIsMSwtMSwtMV0sWzQ3LDIsMiwwLDAsLTEsLTFdLFsyNiwyLDIsNiwwLDAsLTFdLFsxMCwyLDAsNCwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "SPECTRE",
+   "code": "1.eyJ0IjoiU1BFQ1RSRSA2IMK3IERhd25icmluZ2VyIDIgwrcgTWFnZSAyIiwibCI6OSwidSI6W1szMiwyLDAsNCwwLC0xLC0xXSxbNTQsMiwyLDYsMSwtMSwtMV0sWzI0LDIsMCwzLDAsLTEsLTFdLFsxNywyLDAsMCwwLC0xLC0xXSxbMywyLDEsMSwwLC0xLC0xXSxbNTIsMiwwLDYsMCwtMSwtMV0sWzI5LDIsMiwyLDAsMTUsLTFdLFszMywyLDIsMCwxLC0xLC0xXSxbNDAsMiwyLDMsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "Starbelle",
-   "code": "1.eyJ0IjoiU3RhcmJlbGxlIDYgwrcgRGF3bmJyaW5nZXIgMiDCtyBTdGFyZ2F6ZXIgMiIsImwiOjksInUiOltbNDUsMiwwLDMsMCwtMSwtMV0sWzM4LDIsMCw0LDAsLTEsLTFdLFsyMiwyLDAsMSwwLC0xLC0xXSxbMSwyLDAsNSwwLC0xLC0xXSxbMTgsMiwyLDMsMCwtMSwtMV0sWzE1LDIsMiwyLDAsLTEsLTFdLFs0OSwyLDIsMCwzLC0xLC0xXSxbMzMsMiwyLDYsMSwtMSwtMV0sWzUyLDIsMCwyLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiU3RhcmJlbGxlIDYgwrcgU2hhZGV3ZWF2ZXIgMyDCtyBNYWdlIDIiLCJsIjo5LCJ1IjpbWzQ1LDIsMCwwLDAsLTEsLTFdLFszOCwyLDAsNiwwLC0xLC0xXSxbMjIsMiwwLDMsMCwtMSwtMV0sWzEsMiwxLDMsMCwtMSwtMV0sWzE4LDIsMiw2LDAsLTEsLTFdLFszNSwyLDEsMCwzLC0xLC0xXSxbNDcsMiwyLDMsMSwtMSwtMV0sWzI2LDIsMiwwLDAsMSwtMV0sWzEwLDIsMCwxLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Starbelle",
+   "code": "1.eyJ0IjoiU3RhcmJlbGxlIDYgwrcgRGF3bmJyaW5nZXIgMiDCtyBTdGFyZ2F6ZXIgMiIsImwiOjksInUiOltbNDUsMiwwLDAsMCwtMSwtMV0sWzM4LDIsMCw2LDAsLTEsLTFdLFsyMiwyLDAsMywwLC0xLC0xXSxbMSwyLDEsMiwwLC0xLC0xXSxbMTgsMiwyLDIsMCwtMSwtMV0sWzQ5LDIsMiwwLDMsLTEsLTFdLFszMywyLDIsNiwxLC0xLC0xXSxbMTUsMiwyLDQsMCwxNCwtMV0sWzEzLDIsMCwyLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "Dragonslayer",
-   "code": "1.eyJ0IjoiRHJhZ29uc2xheWVyIDQgwrcgU3RhcmdhemVyIDQgwrcgU1BFQ1RSRSAyIiwibCI6OSwidSI6W1szNSwyLDIsNiwxLC0xLC0xXSxbMzcsMiwwLDQsMCwtMSwtMV0sWzE0LDIsMCwxLDAsLTEsLTFdLFszMCwyLDEsMywwLC0xLC0xXSxbNDksMiwyLDAsMSwtMSwtMV0sWzMyLDIsMCwzLDAsLTEsLTFdLFs1MiwyLDAsMiwwLC0xLC0xXSxbMzMsMiwyLDMsMCwtMSwtMV0sWzI5LDIsMSwyLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiRHJhZ29uc2xheWVyIDQgwrcgU2hhZGV3ZWF2ZXIgMyDCtyBTUEVDVFJFIDIiLCJsIjo5LCJ1IjpbWzM1LDIsMSwwLDEsLTEsLTFdLFszNywyLDEsNCwwLC0xLC0xXSxbMTQsMiwwLDMsMCwtMSwtMV0sWzQ3LDIsMiwwLDAsLTEsLTFdLFsyNiwyLDIsNiwwLDAsLTFdLFs0OSwyLDEsMSwxLC0xLC0xXSxbMzAsMiwyLDMsMCwtMSwtMV0sWzEwLDIsMCw1LDAsLTEsLTFdLFszMiwyLDAsMCwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Dragonslayer",
+   "code": "1.eyJ0IjoiRHJhZ29uc2xheWVyIDQgwrcgU3RhcmJlbGxlIDIgwrcgRGF3bmJyaW5nZXIgMiIsImwiOjksInUiOltbMzUsMiwxLDAsMywtMSwtMV0sWzM3LDIsMCwzLDAsLTEsLTFdLFsxNCwyLDEsMywwLC0xLC0xXSxbNDUsMiwwLDAsMCwtMSwtMV0sWzUyLDIsMCwyLDAsLTEsLTFdLFsyMiwyLDAsNiwwLC0xLC0xXSxbMzMsMiwyLDYsMSwtMSwtMV0sWzMwLDIsMiwwLDAsMTgsLTFdLFsyMSwyLDIsMiwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Frostrider",
-   "code": "1.eyJ0IjoiRnJvc3RyaWRlciA2IMK3IERhd25icmluZ2VyIDIgwrcgU3RhcmdhemVyIDIiLCJsIjo5LCJ1IjpbWzUxLDIsMiw2LDEsLTEsLTFdLFszNiwyLDIsNiwwLC0xLDBdLFsyOCwyLDEsMywwLC0xLDRdLFsyMCwyLDAsMiwwLC0xLC0xXSxbMTEsMiwxLDMsMCwtMSwtMV0sWzQsMiwwLDQsMCwtMSwtMV0sWzQ5LDIsMiwwLDEsLTEsLTFdLFszMywyLDIsMywwLC0xLC0xXSxbNTIsMiwwLDMsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+   "code": "1.eyJ0IjoiRnJvc3RyaWRlciA2IMK3IERyYWdvbnNsYXllciAyIMK3IERhd25icmluZ2VyIDIiLCJsIjo5LCJ1IjpbWzM2LDIsMCwxLDAsLTEsMV0sWzUxLDIsMCwxLDAsLTEsLTFdLFsyOCwyLDIsMCwwLC0xLDRdLFsyMCwyLDAsNCwwLC0xLC0xXSxbMTEsMiwyLDAsMSwtMSwtMV0sWzM1LDIsMSwxLDEsLTEsLTFdLFs1MiwyLDAsNiwwLC0xLC0xXSxbNDIsMiwxLDIsMCwtMSwtMV0sWzM3LDIsMSwwLDAsMywtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Frostrider",
+   "code": "1.eyJ0IjoiRnJvc3RyaWRlciA2IMK3IFNoYWRld2VhdmVyIDMgwrcgRGVhZGV5ZSAyIiwibCI6OSwidSI6W1szNiwyLDAsMiwwLC0xLDFdLFs1MSwyLDAsMiwxLC0xLC0xXSxbMjgsMiwxLDAsMCwtMSw0XSxbMjAsMiwxLDEsMCwtMSwtMV0sWzExLDIsMSwwLDEsLTEsLTFdLFs0NywyLDIsMCwwLC0xLC0xXSxbMjYsMiwyLDYsMCwzLC0xXSxbMTAsMiwxLDQsMCwtMSwtMV0sWzMxLDIsMCwwLDQsLTEsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "Titan",
-   "code": "1.eyJ0IjoiVGl0YW4gNiDCtyBEYXduYnJpbmdlciAyIMK3IFN0YXJnYXplciAyIiwibCI6OSwidSI6W1s0MywyLDAsMywwLC0xLC0xXSxbMzEsMiwwLDQsMCwtMSwtMV0sWzQwLDIsMiwzLDAsLTEsLTFdLFsyMSwyLDIsMiwwLC0xLC0xXSxbMiwyLDAsMSwwLC0xLC0xXSxbOSwyLDIsNCwwLC0xLC0xXSxbNDksMiwyLDAsMSwtMSwtMV0sWzMzLDIsMiw2LDEsLTEsLTFdLFs1MiwyLDAsMiwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiVGl0YW4gNiDCtyBTUEVDVFJFIDIgwrcgTWFnZSAyIiwibCI6OSwidSI6W1s0MywyLDAsMCw0LC0xLC0xXSxbMzEsMiwwLDQsMCwtMSwtMV0sWzQwLDIsMiwyLDAsLTEsLTFdLFsyMSwyLDIsMCwxLC0xLC0xXSxbMiwyLDAsMywwLC0xLC0xXSxbMzUsMiwyLDYsMSwtMSwtMV0sWzMyLDIsMCw2LDAsLTEsLTFdLFs1NCwyLDIsMywwLC0xLC0xXSxbMjQsMiwwLDIsMCw0LC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Titan",
+   "code": "1.eyJ0IjoiVGl0YW4gNiDCtyBTaGFkZXdlYXZlciAzIMK3IE1hZ2UgMiIsImwiOjksInUiOltbNDMsMiwwLDAsNCwtMSwtMV0sWzMxLDIsMSwzLDAsLTEsLTFdLFs0MCwyLDEsMCwxLC0xLC0xXSxbMjEsMiwxLDYsMSwtMSwtMV0sWzIsMiwxLDQsMCwtMSwtMV0sWzQ3LDIsMiwwLDAsLTEsLTFdLFsyNiwyLDIsNiwwLDQsLTFdLFsxMCwyLDAsNCwwLC0xLC0xXSxbMzgsMiwwLDYsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "FAIRY TAIL",
-   "code": "1.eyJ0IjoiRkFJUlkgVEFJTCA2IMK3IERyYWdvbnNsYXllciAyIMK3IERlYWRleWUgMiIsImwiOjksInUiOltbNTAsMiwwLDMsMCwtMSwtMV0sWzM5LDIsMiwzLDAsLTEsLTFdLFszNCwyLDAsNCwwLC0xLC0xXSxbMjMsMiwwLDEsMCwtMSwtMV0sWzEyLDIsMSwzLDAsLTEsLTFdLFs3LDIsMiwyLDAsLTEsLTFdLFs0OSwyLDIsMCwxLC0xLC0xXSxbMzUsMiwyLDYsMSwtMSwtMV0sWzM3LDIsMCwyLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiRkFJUlkgVEFJTCA2IMK3IERyYWdvbnNsYXllciAyIMK3IE1hZ2UgMiIsImwiOjksInUiOltbNTAsMiwwLDMsMCwtMSwtMV0sWzM0LDIsMiwxLDAsLTEsLTFdLFszOSwyLDIsNCwwLC0xLC0xXSxbMjMsMiwwLDAsMCwtMSwtMV0sWzEyLDIsMiw2LDEsLTEsLTFdLFs0OSwyLDEsMywwLC0xLC0xXSxbMzUsMiwyLDMsMSwtMSwtMV0sWzcsMiwyLDIsMCwxMSwtMV0sWzM3LDIsMCwyLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "FAIRY TAIL",
+   "code": "1.eyJ0IjoiRkFJUlkgVEFJTCA2IMK3IERhd25icmluZ2VyIDIgwrcgTWFnZSAyIiwibCI6OSwidSI6W1s1MCwyLDAsNiwwLC0xLC0xXSxbMzQsMiwyLDIsMCwtMSwtMV0sWzM5LDIsMiwxLDEsLTEsLTFdLFsyMywyLDAsMiwwLC0xLC0xXSxbMTIsMiwyLDYsMSwtMSwtMV0sWzMzLDIsMiw0LDAsLTEsLTFdLFs0MiwyLDAsNCwwLC0xLC0xXSxbNywyLDIsMywwLDExLC0xXSxbNDUsMiwwLDAsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "Echomancer",
-   "code": "1.eyJ0IjoiRWNob21hbmNlciA2IMK3IEZyb3N0cmlkZXIgMiDCtyBTdGFyZ2F6ZXIgMiIsImwiOjksInUiOltbNTMsMiwwLDMsMCwtMSwtMV0sWzQxLDIsMiwzLDAsLTEsLTFdLFsyNSwyLDAsMiwwLC0xLC0xXSxbMTYsMiwxLDMsMCwtMSwtMV0sWzgsMiwyLDIsMCwtMSwtMV0sWzYsMiwyLDQsMCwtMSwtMV0sWzQ5LDIsMiwwLDEsLTEsLTFdLFs1MSwyLDIsNiwxLC0xLC0xXSxbMzYsMiwyLDYsMCwtMSw3XV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiRWNob21hbmNlciA2IMK3IFN0YXJnYXplciA0IMK3IERhd25icmluZ2VyIDIiLCJsIjo5LCJ1IjpbWzUzLDIsMCwwLDAsLTEsLTFdLFs0MSwyLDAsMSwwLC0xLC0xXSxbMjUsMiwwLDMsMCwtMSwtMV0sWzE2LDIsMiwwLDAsLTEsLTFdLFs4LDIsMiwzLDAsLTEsLTFdLFs0OSwyLDIsMiwxLC0xLC0xXSxbMzMsMiwyLDYsMSwtMSwtMV0sWzEyLDIsMiw0LDAsLTEsLTFdLFsxMywyLDAsMiwwLDYsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Echomancer",
+   "code": "1.eyJ0IjoiRWNob21hbmNlciA2IMK3IFNoYWRld2VhdmVyIDMgwrcgRGVhZGV5ZSAyIiwibCI6OSwidSI6W1s1MywyLDAsMCwwLC0xLC0xXSxbNDEsMiwwLDYsMCwtMSwtMV0sWzI1LDIsMSw1LDAsLTEsLTFdLFsxNiwyLDEsMSwwLC0xLC0xXSxbOCwyLDAsNCwwLC0xLC0xXSxbMzUsMiwxLDAsMSwtMSwtMV0sWzQ3LDIsMSwzLDEsLTEsLTFdLFsyNiwyLDIsMCwwLDYsLTFdLFsxMCwyLDEsNiwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Dawnbringer",
-   "code": "1.eyJ0IjoiRGF3bmJyaW5nZXIgNiDCtyBTUEVDVFJFIDIgwrcgU3RhcmdhemVyIDIiLCJsIjo5LCJ1IjpbWzQyLDIsMCwyLDAsLTEsLTFdLFs1MiwyLDAsNCwwLC0xLC0xXSxbMzMsMiwyLDYsMSwtMSwtMV0sWzI3LDIsMCw1LDAsLTEsLTFdLFsxMywyLDAsMCwwLC0xLC0xXSxbMCwyLDIsMywwLC0xLC0xXSxbNDksMiwyLDAsMSwtMSwtMV0sWzMyLDIsMCwzLDAsLTEsLTFdLFsyNCwyLDAsMSwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiRGF3bmJyaW5nZXIgNiDCtyBTUEVDVFJFIDIgwrcgU3RhcmdhemVyIDIiLCJsIjo5LCJ1IjpbWzQyLDIsMCw2LDAsLTEsLTFdLFs1MiwyLDAsMywwLC0xLC0xXSxbMzMsMiwyLDMsMCwtMSwtMV0sWzI3LDIsMSw2LDAsLTEsLTFdLFsxMywyLDAsNCwwLC0xLC0xXSxbNDksMiwyLDYsMSwtMSwtMV0sWzMyLDIsMSwwLDAsLTEsLTFdLFszNSwyLDIsNCwxLC0xLC0xXSxbMjQsMiwwLDIsMCw3LC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Dawnbringer",
+   "code": "1.eyJ0IjoiRGF3bmJyaW5nZXIgNiDCtyBTdGFyYmVsbGUgMiDCtyBGQUlSWSBUQUlMIDIiLCJsIjo5LCJ1IjpbWzQyLDIsMSw2LDAsLTEsLTFdLFs1MiwyLDAsMywwLC0xLC0xXSxbMzMsMiwyLDQsMywtMSwtMV0sWzI3LDIsMCwyLDAsLTEsLTFdLFsxMywyLDAsNCwwLC0xLC0xXSxbMTIsMiwyLDYsMSw3LC0xXSxbNTAsMiwwLDAsMCwtMSwtMV0sWzM4LDIsMCw2LDAsLTEsLTFdLFsyMiwyLDAsNSwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Shadeweaver",
+   "code": "1.eyJ0IjoiU2hhZGV3ZWF2ZXIgMyDCtyBTUEVDVFJFIDIgwrcgU3RhcmJlbGxlIDIiLCJsIjo5LCJ1IjpbWzQ3LDIsMiw2LDMsLTEsLTFdLFsxMCwyLDAsMiwwLDExLC0xXSxbMjYsMiwyLDAsMCwtMSwtMV0sWzM1LDIsMSwwLDEsLTEsLTFdLFszMiwyLDAsMywwLC0xLC0xXSxbMzcsMiwwLDQsMCwtMSwtMV0sWzQ1LDIsMCwwLDAsLTEsLTFdLFszOCwyLDAsNiwwLC0xLC0xXSxbMjQsMiwwLDEsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Shadeweaver",
+   "code": "1.eyJ0IjoiU2hhZGV3ZWF2ZXIgMyDCtyBTdGFyYmVsbGUgMiDCtyBEYXduYnJpbmdlciAyIiwibCI6OSwidSI6W1s0NywyLDIsMCwwLC0xLC0xXSxbMTAsMiwwLDIsMCwtMSwtMV0sWzI2LDIsMiw2LDAsMTUsLTFdLFs0OSwyLDEsMCwzLC0xLC0xXSxbMzMsMiwxLDYsMSwtMSwtMV0sWzQyLDIsMCwwLDAsLTEsLTFdLFsyMiwyLDAsNSwwLC0xLC0xXSxbMzgsMiwwLDYsMCwtMSwtMV0sWzQwLDIsMSw0LDQsLTEsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "Mistbender",
-   "code": "1.eyJ0IjoiTWlzdGJlbmRlciAzIMK3IFNQRUNUUkUgMiDCtyBTdGFyYmVsbGUgMiIsImwiOjksInUiOltbNDksMiwyLDAsMywtMSwtMV0sWzE5LDIsMCw1LDAsLTEsLTFdLFs1LDIsMCw2LDAsLTEsLTFdLFszMywyLDIsNiwxLC0xLC0xXSxbNTIsMiwwLDQsMCwtMSwtMV0sWzMyLDIsMCwyLDAsLTEsLTFdLFszOCwyLDAsMSwwLC0xLC0xXSxbNDUsMiwwLDMsMCwtMSwtMV0sWzE3LDIsMCwwLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiTWlzdGJlbmRlciAzIMK3IFNQRUNUUkUgMiDCtyBEcmFnb25zbGF5ZXIgMiIsImwiOjksInUiOltbNDksMiwyLDYsMSwtMSwtMV0sWzE5LDIsMCwyLDAsLTEsLTFdLFs1LDIsMCwxLDAsMTIsLTFdLFszNSwyLDIsMCwxLC0xLC0xXSxbMzMsMiwyLDMsMCwtMSwtMV0sWzUyLDIsMCw2LDAsLTEsLTFdLFszMiwyLDAsMCwwLC0xLC0xXSxbMjQsMiwwLDQsMCwtMSwtMV0sWzM3LDIsMCwzLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Mistbender",
+   "code": "1.eyJ0IjoiU3RhcmdhemVyIDQgwrcgTWlzdGJlbmRlciAzIMK3IFN0YXJiZWxsZSAyIiwibCI6OSwidSI6W1s0OSwyLDIsMCwzLC0xLC0xXSxbMTksMiwwLDIsMCwtMSwtMV0sWzUsMiwxLDMsMCwxMywtMV0sWzMzLDIsMiwzLDAsLTEsLTFdLFszOCwyLDAsNiwwLC0xLC0xXSxbNDUsMiwwLDAsMCwtMSwtMV0sWzQyLDIsMCwzLDAsLTEsLTFdLFszNCwyLDIsNiwwLC0xLC0xXSxbMTIsMiwyLDIsMSwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "Mage",
-   "code": "1.eyJ0IjoiTWFnZSA2IMK3IFNQRUNUUkUgMiDCtyBTaGFkZXdlYXZlciAyIiwibCI6OSwidSI6W1s1NCwyLDIsNiwxLC0xLC0xXSxbMzksMiwyLDMsMCwtMSwtMV0sWzQwLDIsMiwyLDAsLTEsLTFdLFsyNiwyLDEsNiwwLC0xLC0xXSxbMTgsMiwyLDQsMCwtMSwtMV0sWzYsMiwyLDEsMCwtMSwtMV0sWzMyLDIsMCwzLDAsLTEsLTFdLFsxMCwyLDEsMCwwLC0xLC0xXSxbNDksMiwyLDAsMSwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+   "code": "1.eyJ0IjoiTWFnZSA2IMK3IFNoYWRld2VhdmVyIDMgwrcgU1BFQ1RSRSAyIiwibCI6OSwidSI6W1s1NCwyLDEsMCwxLC0xLC0xXSxbNDAsMiwxLDYsNCwtMSwtMV0sWzM5LDIsMCw2LDAsLTEsLTFdLFsyNiwyLDIsNiwwLC0xLC0xXSxbMTgsMiwyLDQsMCwtMSwtMV0sWzQ3LDIsMiwwLDAsLTEsLTFdLFszMiwyLDAsMCwwLC0xLC0xXSxbMTAsMiwxLDMsMCwxMSwtMV0sWzM1LDIsMCwzLDEsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Mage",
+   "code": "1.eyJ0IjoiTWFnZSA2IMK3IFNQRUNUUkUgMiDCtyBTdGFyYmVsbGUgMiIsImwiOjksInUiOltbNTQsMiwyLDAsMywtMSwtMV0sWzQwLDIsMiwyLDAsLTEsLTFdLFszOSwyLDIsMSwwLC0xLC0xXSxbMjYsMiwyLDYsMCwtMSwtMV0sWzE4LDIsMCw0LDAsLTEsLTFdLFs0OSwyLDIsMywxLC0xLC0xXSxbMTIsMiwyLDQsMCwxMSwtMV0sWzI0LDIsMCwwLDAsLTEsLTFdLFszOCwyLDAsMywwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Deadeye",
-   "code": "1.eyJ0IjoiRGVhZGV5ZSA2IMK3IFN0YXJiZWxsZSAyIMK3IFNoYWRld2VhdmVyIDIiLCJsIjo5LCJ1IjpbWzM1LDIsMiwwLDMsLTEsLTFdLFs0NywyLDEsMCwwLC0xLC0xXSxbMjEsMiwyLDYsNSwtMSwtMV0sWzExLDIsMiwzLDAsLTEsLTFdLFs3LDIsMiwyLDAsLTEsLTFdLFsxNSwyLDIsNCwwLC0xLC0xXSxbMTAsMiwxLDYsMCwtMSwtMV0sWzUyLDIsMCwyLDAsLTEsLTFdLFs0NSwyLDAsMywwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiRGVhZGV5ZSA2IMK3IFN0YXJiZWxsZSAyIMK3IERyYWdvbnNsYXllciAyIiwibCI6OSwidSI6W1szNSwyLDEsMCwzLC0xLC0xXSxbNDcsMiwwLDIsMSwtMSwtMV0sWzIxLDIsMSwzLDAsLTEsLTFdLFsxMSwyLDIsNCwwLC0xLC0xXSxbNywyLDIsNiwwLC0xLC0xXSxbMTUsMiwyLDMsMCw1LC0xXSxbNDUsMiwwLDAsMCwtMSwtMV0sWzI2LDIsMiwwLDAsLTEsLTFdLFszNywyLDAsNiwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Deadeye",
+   "code": "1.eyJ0IjoiRGVhZGV5ZSA2IMK3IERyYWdvbnNsYXllciAyIMK3IERhd25icmluZ2VyIDIiLCJsIjo5LCJ1IjpbWzM1LDIsMSwwLDEsLTEsLTFdLFs0NywyLDIsMCwwLC0xLC0xXSxbMjEsMiwyLDYsNSwtMSwtMV0sWzExLDIsMiwzLDAsLTEsLTFdLFs3LDIsMiwxLDAsLTEsLTFdLFs1MiwyLDAsMywwLC0xLC0xXSxbMTAsMiwwLDYsMCwtMSwtMV0sWzE1LDIsMSw0LDAsMiwtMV0sWzQyLDIsMCwwLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "Stargazer",
-   "code": "1.eyJ0IjoiU3RhcmdhemVyIDYgwrcgU1BFQ1RSRSAyIMK3IERyYWdvbnNsYXllciAyIiwibCI6OSwidSI6W1s0OSwyLDIsMCwxLC0xLC0xXSxbMzMsMiwyLDIsMCwtMSwtMV0sWzE2LDIsMiw2LDEsLTEsLTFdLFsxMiwyLDEsMywwLC0xLC0xXSxbMzAsMiwxLDIsMCwtMSwtMV0sWzI5LDIsMSw0LDAsLTEsLTFdLFs1MiwyLDAsMiwwLC0xLC0xXSxbMzIsMiwwLDMsMCwtMSwtMV0sWzM1LDIsMiwzLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiU3RhcmdhemVyIDYgwrcgU1BFQ1RSRSAyIMK3IERyYWdvbnNsYXllciAyIiwibCI6OSwidSI6W1s0OSwyLDIsNiwxLC0xLC0xXSxbMzMsMiwyLDMsMCwtMSwtMV0sWzE2LDIsMiwyLDAsLTEsLTFdLFsxMiwyLDIsNCwwLC0xLC0xXSxbMzAsMiwwLDUsMCwtMSwtMV0sWzUyLDIsMCwzLDAsLTEsLTFdLFszMiwyLDAsMCwwLC0xLC0xXSxbMzUsMiwxLDEsMSwtMSwtMV0sWzI5LDIsMiwwLDAsNSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Stargazer",
+   "code": "1.eyJ0IjoiU3RhcmdhemVyIDYgwrcgU1BFQ1RSRSAyIMK3IEZBSVJZIFRBSUwgMiIsImwiOjksInUiOltbNDksMiwyLDEsMSwtMSwtMV0sWzMzLDIsMiw2LDEsLTEsLTFdLFsxNiwyLDIsNCwwLC0xLC0xXSxbMTIsMiwyLDMsMCwtMSwtMV0sWzMwLDIsMCw1LDAsLTEsLTFdLFs0MiwyLDEsMCwwLC0xLC0xXSxbMzksMiwwLDAsMCwtMSwtMV0sWzU0LDIsMiwwLDAsLTEsLTFdLFsyOSwyLDAsNiwwLDYsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "Defender",
-   "code": "1.eyJ0IjoiRGVmZW5kZXIgNiDCtyBEYXduYnJpbmdlciAyIMK3IFNoYWRld2VhdmVyIDIiLCJsIjo5LCJ1IjpbWzMyLDIsMCwzLDAsLTEsLTFdLFs1MiwyLDAsMiwwLC0xLC0xXSxbMjAsMiwwLDQsMCwtMSwtMV0sWzIyLDIsMCwxLDAsLTEsLTFdLFsxMCwyLDEsNiwwLC0xLC0xXSxbMiwyLDAsNSw0LC0xLC0xXSxbNDksMiwyLDAsMSwtMSwtMV0sWzMzLDIsMiw2LDEsLTEsLTFdLFs0NywyLDEsMCwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiRGVmZW5kZXIgNiDCtyBTaGFkZXdlYXZlciAzIMK3IFNQRUNUUkUgMiIsImwiOjksInUiOltbMzIsMiwwLDAsMCwtMSwtMV0sWzUyLDIsMCw2LDAsLTEsLTFdLFsyMCwyLDEsMCwwLC0xLC0xXSxbMjIsMiwwLDIsMCwtMSwtMV0sWzEwLDIsMSwzLDAsLTEsLTFdLFszNSwyLDAsMywxLC0xLC0xXSxbNDcsMiwyLDYsMSwtMSwtMV0sWzI2LDIsMiwwLDAsLTEsLTFdLFsyLDIsMCw0LDAsMCwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Defender",
+   "code": "1.eyJ0IjoiRGVmZW5kZXIgNiDCtyBTUEVDVFJFIDIgwrcgU3RhcmJlbGxlIDIiLCJsIjo5LCJ1IjpbWzMyLDIsMCw1LDAsLTEsLTFdLFs1MiwyLDAsNiwwLC0xLC0xXSxbMjAsMiwxLDUsMCwtMSwtMV0sWzIyLDIsMCw0LDAsLTEsLTFdLFsxMCwyLDAsMywwLC0xLC0xXSxbNDksMiwxLDMsMywtMSwtMV0sWzMzLDIsMiw2LDEsLTEsLTFdLFsyLDIsMSwwLDAsMCwtMV0sWzM4LDIsMCwwLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "Dauntless",
-   "code": "1.eyJ0IjoiRGF1bnRsZXNzIDYgwrcgRWNob21hbmNlciAyIMK3IERhd25icmluZ2VyIDIiLCJsIjo5LCJ1IjpbWzQzLDIsMCwyLDAsLTEsLTFdLFszOCwyLDAsNCwwLC0xLC0xXSxbMjQsMiwwLDEsMCwtMSwtMV0sWzI1LDIsMCw1LDAsLTEsLTFdLFsxMywyLDAsMCwwLC0xLC0xXSxbNSwyLDAsNiwwLC0xLC0xXSxbNDksMiwyLDAsMSwtMSwtMV0sWzMzLDIsMiw2LDEsLTEsLTFdLFs1MywyLDAsMywwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiRGF1bnRsZXNzIDYgwrcgU1BFQ1RSRSAyIMK3IERhd25icmluZ2VyIDIiLCJsIjo5LCJ1IjpbWzQzLDIsMCwwLDAsLTEsLTFdLFszOCwyLDEsMiwwLC0xLC0xXSxbMjQsMiwxLDMsMCwtMSwtMV0sWzI1LDIsMCwyLDAsLTEsLTFdLFsxMywyLDAsNiwwLC0xLC0xXSxbNDksMiwyLDYsMSwtMSwtMV0sWzMzLDIsMiwzLDAsLTEsLTFdLFszNSwyLDIsMCwxLC0xLC0xXSxbNSwyLDAsNCwwLDAsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Dauntless",
+   "code": "1.eyJ0IjoiRGF1bnRsZXNzIDYgwrcgU1BFQ1RSRSAyIMK3IFRpdGFuIDIiLCJsIjo5LCJ1IjpbWzQzLDIsMCwzLDAsLTEsLTFdLFszOCwyLDAsMiwwLC0xLC0xXSxbMjQsMiwwLDQsMCwtMSwtMV0sWzI1LDIsMSw1LDAsLTEsLTFdLFsxMywyLDEsNiwwLC0xLC0xXSxbMzIsMiwxLDMsMCwtMSwtMV0sWzUyLDIsMCw2LDAsLTEsLTFdLFs1LDIsMCwxLDAsNiwtMV0sWzMxLDIsMCw1LDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "Swiftblade",
-   "code": "1.eyJ0IjoiU3dpZnRibGFkZSA2IMK3IERyYWdvbnNsYXllciAyIMK3IERhd25icmluZ2VyIDIiLCJsIjo5LCJ1IjpbWzQ1LDIsMCwzLDAsLTEsLTFdLFszNywyLDAsMiwwLC0xLC0xXSxbMzQsMiwwLDQsMCwtMSwtMV0sWzI3LDIsMCwxLDAsLTEsLTFdLFsxNywyLDAsNSwwLC0xLC0xXSxbNCwyLDAsMCwwLC0xLC0xXSxbNDksMiwyLDAsMSwtMSwtMV0sWzMzLDIsMiwzLDAsLTEsLTFdLFszNSwyLDIsNiwxLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiU3dpZnRibGFkZSA2IMK3IFNQRUNUUkUgMiDCtyBEcmFnb25zbGF5ZXIgMiIsImwiOjksInUiOltbNDUsMiwwLDAsMCwtMSwtMV0sWzM3LDIsMCwyLDAsLTEsLTFdLFszNCwyLDIsMSwxLC0xLC0xXSxbMjcsMiwxLDMsMCwtMSwtMV0sWzE3LDIsMCw1LDAsLTEsLTFdLFszNSwyLDEsMSwxLC0xLC0xXSxbMzIsMiwwLDEsMCwtMSwtMV0sWzUyLDIsMCw2LDAsLTEsLTFdLFs0LDIsMCwzLDAsNSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Swiftblade",
+   "code": "1.eyJ0IjoiU3dpZnRibGFkZSA2IMK3IFNQRUNUUkUgMiDCtyBTdGFyYmVsbGUgMiIsImwiOjksInUiOltbNDUsMiwwLDMsMCwtMSwtMV0sWzM3LDIsMCwxLDAsLTEsLTFdLFszNCwyLDIsNCwwLC0xLC0xXSxbMjcsMiwwLDQsMCwtMSwtMV0sWzE3LDIsMSw0LDAsLTEsLTFdLFs0OSwyLDIsNiwzLC0xLC0xXSxbMzMsMiwyLDMsMSwtMSwtMV0sWzM4LDIsMCwwLDAsLTEsLTFdLFsyNCwyLDAsNiwwLDE2LC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Weapon Master",
-   "code": "1.eyJ0IjoiV2VhcG9uIE1hc3RlciA2IMK3IEZyb3N0cmlkZXIgMiDCtyBEYXduYnJpbmdlciAyIiwibCI6OSwidSI6W1s1MywyLDAsMywwLC0xLC0xXSxbMzYsMiwyLDYsMCwtMSw4XSxbMzEsMiwwLDIsMCwtMSwtMV0sWzIzLDIsMCw0LDAsLTEsLTFdLFsxLDIsMCwxLDAsLTEsLTFdLFsxMywyLDAsNSwwLC0xLC0xXSxbNDksMiwyLDAsMSwtMSwtMV0sWzMzLDIsMiwzLDAsLTEsLTFdLFs1MSwyLDIsNiwxLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiV2VhcG9uIE1hc3RlciA2IMK3IFN0YXJiZWxsZSAyIMK3IEZBSVJZIFRBSUwgMiIsImwiOjksInUiOltbNTMsMiwwLDAsMCwtMSwtMV0sWzM2LDIsMCwxLDAsLTEsLTFdLFszMSwyLDAsMiwwLC0xLC0xXSxbMjMsMiwwLDMsMCwtMSwtMV0sWzEsMiwyLDQsMCwtMSwtMV0sWzQ5LDIsMSwwLDMsLTEsLTFdLFszMywyLDIsNiwxLC0xLC0xXSxbMTMsMiwxLDIsMCw1LC0xXSxbMzgsMiwwLDYsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Weapon Master",
+   "code": "1.eyJ0IjoiV2VhcG9uIE1hc3RlciA2IMK3IFNQRUNUUkUgMiDCtyBEYXduYnJpbmdlciAyIiwibCI6OSwidSI6W1s1MywyLDEsMiwwLC0xLC0xXSxbMzYsMiwwLDIsMCwtMSwtMV0sWzMxLDIsMCw0LDAsLTEsLTFdLFsyMywyLDAsMCwwLC0xLC0xXSxbMSwyLDIsMCwxLC0xLC0xXSxbMzUsMiwyLDYsMSwtMSwtMV0sWzEzLDIsMCwxLDAsMCwtMV0sWzUyLDIsMCwzLDAsLTEsLTFdLFszMiwyLDAsNiwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Bruiser",
-   "code": "1.eyJ0IjoiQnJ1aXNlciA2IMK3IFNQRUNUUkUgMiDCtyBEcmFnb25zbGF5ZXIgMiIsImwiOjksInUiOltbNTAsMiwwLDIsMCwtMSwtMV0sWzQyLDIsMCw0LDAsLTEsLTFdLFsyOCwyLDAsNSwwLC0xLC0xXSxbMTksMiwwLDAsMCwtMSwtMV0sWzE0LDIsMCw2LDAsLTEsLTFdLFszLDIsMSwzLDAsLTEsLTFdLFszMiwyLDAsMywwLC0xLC0xXSxbNTIsMiwwLDEsMCwtMSwtMV0sWzM1LDIsMiwwLDEsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiQnJ1aXNlciA2IMK3IFNQRUNUUkUgMiDCtyBEcmFnb25zbGF5ZXIgMiIsImwiOjksInUiOltbNTAsMiwxLDIsMCwtMSwtMV0sWzQyLDIsMCwyLDAsLTEsLTFdLFsyOCwyLDAsMSwwLC0xLC0xXSxbMTksMiwwLDUsMCwtMSwtMV0sWzE0LDIsMCw2LDAsLTEsLTFdLFszNSwyLDIsMCwxLC0xLC0xXSxbNTIsMiwxLDMsMCwtMSwtMV0sWzMyLDIsMCwzLDAsLTEsLTFdLFszLDIsMCwwLDAsNSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Bruiser",
+   "code": "1.eyJ0IjoiQnJ1aXNlciA2IMK3IFN0YXJnYXplciA0IMK3IEZBSVJZIFRBSUwgMiIsImwiOjksInUiOltbNTAsMiwwLDAsMCwtMSwtMV0sWzQyLDIsMCw0LDAsLTEsLTFdLFsyOCwyLDEsMywwLC0xLC0xXSxbMTksMiwwLDIsMCwtMSwtMV0sWzE0LDIsMCw2LDAsLTEsLTFdLFszMywyLDIsMywwLC0xLC0xXSxbNDksMiwyLDAsMSwtMSwtMV0sWzEyLDIsMiw2LDEsMTgsLTFdLFsxNiwyLDIsMiwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Phasewarper",
-   "code": "1.eyJ0IjoiU2hhZGV3ZWF2ZXIgMyDCtyBQaGFzZXdhcnBlciAzIMK3IERhd25icmluZ2VyIDIiLCJsIjo5LCJ1IjpbWzUxLDIsMiwzLDAsLTEsLTFdLFsyNiwyLDIsNCwwLC0xLC0xXSxbOCwyLDIsMSwwLC0xLC0xXSxbNDksMiwyLDAsMSwtMSwtMV0sWzMzLDIsMiwyLDAsLTEsLTFdLFs1MiwyLDAsMywwLC0xLC0xXSxbMTAsMiwxLDYsMCwtMSwtMV0sWzQ3LDIsMSwwLDAsLTEsLTFdLFszNSwyLDIsNiwxLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiU2hhZGV3ZWF2ZXIgMyDCtyBQaGFzZXdhcnBlciAzIMK3IFNQRUNUUkUgMiIsImwiOjksInUiOltbNTEsMiwwLDMsMCwtMSwtMV0sWzI2LDIsMiwwLDAsLTEsLTFdLFs4LDIsMiwyLDAsMTEsLTFdLFszNSwyLDEsMCwxLC0xLC0xXSxbNDcsMiwyLDYsMSwtMSwtMV0sWzMyLDIsMCwwLDAsLTEsLTFdLFsxMCwyLDAsNCwwLC0xLC0xXSxbMzcsMiwxLDYsMCwtMSwtMV0sWzE3LDIsMCwyLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Phasewarper",
+   "code": "1.eyJ0IjoiU3RhcmdhemVyIDQgwrcgUGhhc2V3YXJwZXIgMyDCtyBGQUlSWSBUQUlMIDIiLCJsIjo5LCJ1IjpbWzUxLDIsMSwwLDAsLTEsLTFdLFsyNiwyLDEsMywwLC0xLC0xXSxbOCwyLDIsNCwwLDE4LC0xXSxbNDksMiwyLDYsMSwtMSwtMV0sWzMzLDIsMiwzLDEsLTEsLTFdLFszOSwyLDIsNSwwLC0xLC0xXSxbMTIsMiwyLDEsMCwtMSwtMV0sWzE2LDIsMiwyLDAsLTEsLTFdLFs0MiwyLDAsMCwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Scavenger",
-   "code": "1.eyJ0IjoiRGF3bmJyaW5nZXIgNCDCtyBTY2F2ZW5nZXIgMyDCtyBTdGFyZ2F6ZXIgMiIsImwiOjksInUiOltbNDEsMiwyLDIsMCwtMSwtMV0sWzksMiwyLDQsMCwtMSwtMV0sWzAsMiwyLDEsMCwtMSwtMV0sWzQ5LDIsMiwwLDEsLTEsLTFdLFszMywyLDIsMywwLC0xLC0xXSxbMzIsMiwwLDMsMCwtMSwtMV0sWzUyLDIsMCw0LDAsLTEsLTFdLFs0MiwyLDAsMiwwLC0xLC0xXSxbMzUsMiwyLDYsMSwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+   "code": "1.eyJ0IjoiRGVmZW5kZXIgNCDCtyBTaGFkZXdlYXZlciAzIMK3IFNjYXZlbmdlciAzIiwibCI6OSwidSI6W1s0MSwyLDAsMywwLC0xLC0xXSxbOSwyLDEsMCwwLC0xLC0xXSxbMCwyLDAsMCwwLDE0LC0xXSxbMzUsMiwxLDYsMSwtMSwtMV0sWzUyLDIsMCw2LDAsLTEsLTFdLFszMiwyLDEsNCwwLC0xLC0xXSxbNDcsMiwyLDYsMSwtMSwtMV0sWzI2LDIsMiwwLDAsLTEsLTFdLFsxMCwyLDAsNCwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Scavenger",
+   "code": "1.eyJ0IjoiU3RhcmdhemVyIDQgwrcgU2NhdmVuZ2VyIDMgwrcgU3RhcmJlbGxlIDIiLCJsIjo5LCJ1IjpbWzQxLDIsMCwzLDAsLTEsLTFdLFs5LDIsMCwyLDAsLTEsLTFdLFswLDIsMSw0LDAsMTUsLTFdLFs0OSwyLDIsMCwzLC0xLC0xXSxbMzMsMiwyLDYsMSwtMSwtMV0sWzQ1LDIsMCwwLDAsLTEsLTFdLFszOCwyLDAsNiwwLC0xLC0xXSxbMTYsMiwyLDMsMCwtMSwtMV0sWzEyLDIsMiwyLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
   }
  ],
  "10": [
   {
    "focus": "Highest power",
-   "code": "1.eyJ0IjoiRGVmZW5kZXIgNCDCtyBTaGFkZXdlYXZlciAzIMK3IFNQRUNUUkUgMiIsImwiOjEwLCJ1IjpbWzQ5LDIsMiwwLDEsLTEsLTFdLFszMywyLDIsMywwLC0xLC0xXSxbNTIsMiwwLDIsMCwtMSwtMV0sWzMyLDIsMCwzLDAsLTEsLTFdLFszNSwyLDIsNiwxLC0xLC0xXSxbNDcsMiwxLDAsMCwtMSwtMV0sWzI2LDIsMiw0LDAsLTEsLTFdLFs1NCwyLDIsMiwwLC0xLC0xXSxbMTAsMiwxLDYsMCwtMSwtMV0sWzIwLDIsMCw0LDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiRGVmZW5kZXIgNiDCtyBTaGFkZXdlYXZlciAzIMK3IERhd25icmluZ2VyIDIiLCJsIjoxMCwidSI6W1szNSwyLDEsMCwxLC0xLC0xXSxbNDksMiwyLDMsMSwtMSwtMV0sWzMzLDIsMiwxLDAsLTEsLTFdLFs1MiwyLDAsNiwwLC0xLC0xXSxbMzIsMiwwLDAsMCwtMSwtMV0sWzQ3LDIsMiwwLDAsLTEsLTFdLFsxMCwyLDAsNCwwLC0xLC0xXSxbMjYsMiwyLDYsMCwxNCwtMV0sWzIwLDIsMCwyLDAsLTEsLTFdLFsyMiwyLDAsMywwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "SPECTRE",
-   "code": "1.eyJ0IjoiU1BFQ1RSRSA2IMK3IFN0YXJnYXplciA0IMK3IERhd25icmluZ2VyIDIiLCJsIjoxMCwidSI6W1szMiwyLDAsMywwLC0xLC0xXSxbNTQsMiwyLDIsMCwtMSwtMV0sWzI0LDIsMCw0LDAsLTEsLTFdLFsxNywyLDAsMSwwLC0xLC0xXSxbMywyLDAsNSwwLC0xLC0xXSxbMjksMiwxLDMsMCwtMSwtMV0sWzQ5LDIsMiwwLDEsLTEsLTFdLFs1MiwyLDAsMiwwLC0xLC0xXSxbMzMsMiwyLDMsMCwtMSwtMV0sWzE2LDIsMiw2LDEsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiU1BFQ1RSRSA2IMK3IFNoYWRld2VhdmVyIDMgwrcgRHJhZ29uc2xheWVyIDIiLCJsIjoxMCwidSI6W1szMiwyLDAsMCwwLC0xLC0xXSxbNTQsMiwxLDYsMSwtMSwtMV0sWzI0LDIsMCw0LDAsLTEsLTFdLFsxNywyLDAsMSwwLC0xLC0xXSxbMywyLDEsMywwLC0xLC0xXSxbMzUsMiwxLDAsMSwtMSwtMV0sWzQ3LDIsMiwwLDAsLTEsLTFdLFsyNiwyLDIsNiwwLDAsLTFdLFsxMCwyLDAsMiwwLC0xLC0xXSxbMzcsMiwwLDYsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "SPECTRE",
+   "code": "1.eyJ0IjoiU1BFQ1RSRSA2IMK3IFN0YXJnYXplciA0IMK3IERhd25icmluZ2VyIDIiLCJsIjoxMCwidSI6W1szMiwyLDAsMiwwLC0xLC0xXSxbNTQsMiwyLDQsMCwtMSwtMV0sWzI0LDIsMCwzLDAsLTEsLTFdLFsxNywyLDAsMCwwLC0xLC0xXSxbMywyLDAsNiwwLC0xLC0xXSxbNDksMiwyLDAsMSwtMSwtMV0sWzMzLDIsMiw2LDEsLTEsLTFdLFs1MiwyLDAsNCwwLC0xLC0xXSxbMjksMiwyLDMsMCwxMSwtMV0sWzE2LDIsMiwyLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "Starbelle",
-   "code": "1.eyJ0IjoiU3RhcmJlbGxlIDYgwrcgRGF3bmJyaW5nZXIgMiDCtyBEZWFkZXllIDIiLCJsIjoxMCwidSI6W1s0NSwyLDAsMywwLC0xLC0xXSxbMzgsMiwwLDQsMCwtMSwtMV0sWzIyLDIsMCwxLDAsLTEsLTFdLFsxLDIsMCw1LDAsLTEsLTFdLFsxOCwyLDIsMiwwLC0xLC0xXSxbMTUsMiwyLDQsMCwtMSwtMV0sWzQ5LDIsMiwwLDMsLTEsLTFdLFszMywyLDIsMywwLC0xLC0xXSxbNTIsMiwwLDIsMCwtMSwtMV0sWzM1LDIsMiw2LDEsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiU3RhcmJlbGxlIDYgwrcgRGVhZGV5ZSA0IMK3IFNoYWRld2VhdmVyIDMiLCJsIjoxMCwidSI6W1s0NSwyLDAsMCwwLC0xLC0xXSxbMzgsMiwwLDYsMCwtMSwtMV0sWzIyLDIsMCwyLDAsLTEsLTFdLFsxLDIsMSw2LDAsLTEsLTFdLFsxOCwyLDIsMiwwLDEyLC0xXSxbMzUsMiwxLDAsMywtMSwtMV0sWzQ3LDIsMiw2LDEsLTEsLTFdLFsyNiwyLDIsMCwwLC0xLC0xXSxbMTAsMiwwLDMsMCwtMSwtMV0sWzE1LDIsMiwzLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Starbelle",
+   "code": "1.eyJ0IjoiU3RhcmJlbGxlIDYgwrcgU1BFQ1RSRSAyIMK3IERhd25icmluZ2VyIDIiLCJsIjoxMCwidSI6W1s0NSwyLDAsMCwwLC0xLC0xXSxbMzgsMiwwLDMsMCwtMSwtMV0sWzIyLDIsMSwyLDAsLTEsLTFdLFsxLDIsMSwzLDAsLTEsLTFdLFsxOCwyLDIsNCwwLC0xLC0xXSxbNDksMiwyLDYsMywtMSwtMV0sWzMzLDIsMiwxLDEsLTEsLTFdLFszMiwyLDAsNiwwLC0xLC0xXSxbNTQsMiwyLDIsMCwtMSwtMV0sWzEzLDIsMSwxLDAsMSwtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "Dragonslayer",
-   "code": "1.eyJ0IjoiRHJhZ29uc2xheWVyIDQgwrcgU2hhZGV3ZWF2ZXIgMyDCtyBTUEVDVFJFIDIiLCJsIjoxMCwidSI6W1szNSwyLDIsNiwxLC0xLC0xXSxbMzcsMiwwLDIsMCwtMSwtMV0sWzE0LDIsMCw0LDAsLTEsLTFdLFszMCwyLDEsMywwLC0xLC0xXSxbNDksMiwyLDAsMSwtMSwtMV0sWzQ3LDIsMSwwLDAsLTEsLTFdLFsxMCwyLDEsNiwwLC0xLC0xXSxbMzIsMiwwLDMsMCwtMSwtMV0sWzI2LDIsMiwyLDAsLTEsLTFdLFs1NCwyLDIsMywwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiRHJhZ29uc2xheWVyIDQgwrcgU1BFQ1RSRSAyIMK3IFN0YXJiZWxsZSAyIiwibCI6MTAsInUiOltbMzUsMiwyLDAsMywtMSwtMV0sWzM3LDIsMCwwLDAsLTEsLTFdLFsxNCwyLDEsMywwLC0xLC0xXSxbNDksMiwyLDYsMSwtMSwtMV0sWzMzLDIsMiwzLDAsLTEsLTFdLFs1MiwyLDAsMywwLC0xLC0xXSxbMzIsMiwxLDAsMCwtMSwtMV0sWzQ1LDIsMSwxLDAsLTEsLTFdLFszOCwyLDAsMiwwLC0xLC0xXSxbMjQsMiwwLDEsMCwyLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Dragonslayer",
+   "code": "1.eyJ0IjoiRHJhZ29uc2xheWVyIDQgwrcgU2hhZGV3ZWF2ZXIgMyDCtyBTUEVDVFJFIDIiLCJsIjoxMCwidSI6W1szNSwyLDEsMCwxLC0xLC0xXSxbMzcsMiwxLDYsMCwtMSwtMV0sWzE0LDIsMCw0LDAsLTEsLTFdLFs0NywyLDIsMCwxLC0xLC0xXSxbMjYsMiwyLDYsMCwyLC0xXSxbMTAsMiwxLDEsMCwtMSwtMV0sWzUyLDIsMCwwLDAsLTEsLTFdLFs0MiwyLDAsNiwwLC0xLC0xXSxbNTQsMiwwLDEsMCwtMSwtMV0sWzE3LDIsMCwzLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "Frostrider",
-   "code": "1.eyJ0IjoiRnJvc3RyaWRlciA2IMK3IERhd25icmluZ2VyIDIgwrcgU3RhcmdhemVyIDIiLCJsIjoxMCwidSI6W1s1MSwyLDIsNiwxLC0xLC0xXSxbMzYsMiwyLDYsMCwtMSwwXSxbMjgsMiwxLDMsMCwtMSw0XSxbMjAsMiwwLDQsMCwtMSwtMV0sWzExLDIsMSwzLDAsLTEsLTFdLFs0LDIsMCwxLDAsLTEsLTFdLFs0OSwyLDIsMCwxLC0xLC0xXSxbMzMsMiwyLDMsMCwtMSwtMV0sWzUyLDIsMCwyLDAsLTEsLTFdLFs1MywyLDAsMywwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiRnJvc3RyaWRlciA2IMK3IERhd25icmluZ2VyIDIgwrcgRGVhZGV5ZSAyIiwibCI6MTAsInUiOltbMzYsMiwxLDMsMCwtMSwxXSxbNTEsMiwxLDMsMCwtMSwtMV0sWzI4LDIsMiwwLDAsLTEsNF0sWzIwLDIsMCwwLDAsLTEsLTFdLFsxMSwyLDIsMCwxLC0xLC0xXSxbMzUsMiwyLDIsMSwtMSwtMV0sWzMyLDIsMSwxLDAsLTEsLTFdLFs0OSwyLDIsNiwwLC0xLC0xXSxbMzMsMiwyLDMsMCwzLC0xXSxbNDIsMiwwLDYsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Frostrider",
+   "code": "1.eyJ0IjoiRnJvc3RyaWRlciA2IMK3IFNoYWRld2VhdmVyIDMgwrcgRGVhZGV5ZSAyIiwibCI6MTAsInUiOltbMzYsMiwwLDAsMCwtMSwxXSxbNTEsMiwwLDAsMSwtMSwtMV0sWzI4LDIsMSwwLDAsLTEsNF0sWzIwLDIsMSw0LDAsLTEsLTFdLFsxMSwyLDEsMCwxLC0xLC0xXSxbNDcsMiwyLDAsMCwtMSwtMV0sWzI2LDIsMiw2LDAsMywtMV0sWzUzLDIsMSw2LDAsLTEsLTFdLFsxMCwyLDAsMiwwLC0xLC0xXSxbNDIsMiwwLDEsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "Titan",
-   "code": "1.eyJ0IjoiVGl0YW4gNiDCtyBEYXduYnJpbmdlciAyIMK3IERlYWRleWUgMiIsImwiOjEwLCJ1IjpbWzQzLDIsMCwzLDAsLTEsLTFdLFszMSwyLDAsNCwwLC0xLC0xXSxbNDAsMiwyLDIsMCwtMSwtMV0sWzIxLDIsMiw0LDAsLTEsLTFdLFsyLDIsMCwxLDAsLTEsLTFdLFs5LDIsMiwxLDAsLTEsLTFdLFs0OSwyLDIsMCwxLC0xLC0xXSxbMzMsMiwyLDMsMCwtMSwtMV0sWzUyLDIsMCwyLDAsLTEsLTFdLFszNSwyLDIsNiwxLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiVGl0YW4gNiDCtyBEYXduYnJpbmdlciAyIMK3IERlYWRleWUgMiIsImwiOjEwLCJ1IjpbWzQzLDIsMSwwLDAsLTEsLTFdLFszMSwyLDAsMiwwLC0xLC0xXSxbNDAsMiwyLDIsMCwtMSwtMV0sWzIxLDIsMiw0LDAsLTEsLTFdLFsyLDIsMCw0LDAsLTEsLTFdLFs0OSwyLDIsNiwxLC0xLC0xXSxbMzMsMiwyLDMsMCw0LC0xXSxbNTIsMiwxLDEsMCwtMSwtMV0sWzM1LDIsMiwwLDEsLTEsLTFdLFszOCwyLDAsMywwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Titan",
+   "code": "1.eyJ0IjoiVGl0YW4gNiDCtyBTaGFkZXdlYXZlciAzIMK3IERlZmVuZGVyIDIiLCJsIjoxMCwidSI6W1s0MywyLDAsMCw0LC0xLC0xXSxbMzEsMiwwLDMsMCwtMSwtMV0sWzQwLDIsMSwwLDEsLTEsLTFdLFsyMSwyLDEsNiwxLC0xLC0xXSxbMiwyLDAsNCwwLC0xLC0xXSxbNDcsMiwyLDAsMCwtMSwtMV0sWzI2LDIsMiw2LDAsNCwtMV0sWzMyLDIsMSwxLDAsLTEsLTFdLFsyNCwyLDAsNiwwLC0xLC0xXSxbMTAsMiwxLDMsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "FAIRY TAIL",
-   "code": "1.eyJ0IjoiRkFJUlkgVEFJTCA2IMK3IFNQRUNUUkUgMiDCtyBNYWdlIDIiLCJsIjoxMCwidSI6W1s1MCwyLDAsMiwwLC0xLC0xXSxbMzksMiwyLDIsMCwtMSwtMV0sWzM0LDIsMCwxLDAsLTEsLTFdLFsyMywyLDAsNSwwLC0xLC0xXSxbMTIsMiwyLDAsMSwtMSwtMV0sWzcsMiwyLDQsMCwtMSwtMV0sWzQ5LDIsMiw2LDEsLTEsLTFdLFs1NCwyLDIsMywwLC0xLC0xXSxbMzIsMiwwLDMsMCwtMSwtMV0sWzUyLDIsMCw0LDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiRkFJUlkgVEFJTCA2IMK3IFNQRUNUUkUgMiDCtyBEcmFnb25zbGF5ZXIgMiIsImwiOjEwLCJ1IjpbWzUwLDIsMCwzLDAsLTEsLTFdLFszNCwyLDIsMCwwLC0xLC0xXSxbMzksMiwyLDEsMCwtMSwtMV0sWzIzLDIsMCwwLDAsLTEsLTFdLFsxMiwyLDIsMiwxLC0xLC0xXSxbNDksMiwyLDMsMCwtMSwtMV0sWzM1LDIsMiw2LDEsLTEsLTFdLFs3LDIsMSwwLDAsMCwtMV0sWzM3LDIsMCw2LDAsLTEsLTFdLFs1NCwyLDIsNCwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "FAIRY TAIL",
+   "code": "1.eyJ0IjoiRkFJUlkgVEFJTCA2IMK3IFNQRUNUUkUgMiDCtyBEYXduYnJpbmdlciAyIiwibCI6MTAsInUiOltbNTAsMiwwLDYsMCwtMSwtMV0sWzM0LDIsMiw2LDAsLTEsLTFdLFszOSwyLDIsMywxLC0xLC0xXSxbMjMsMiwwLDIsMCwtMSwtMV0sWzEyLDIsMiw0LDEsLTEsLTFdLFszMywyLDEsMCwwLC0xLC0xXSxbNTIsMiwwLDUsMCwtMSwtMV0sWzMyLDIsMCwwLDAsLTEsLTFdLFs1NCwyLDIsMSwwLC0xLC0xXSxbNywyLDIsMiwwLDE2LC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Echomancer",
-   "code": "1.eyJ0IjoiRWNob21hbmNlciA2IMK3IFN0YXJnYXplciA0IMK3IERhd25icmluZ2VyIDIiLCJsIjoxMCwidSI6W1s1MywyLDAsMywwLC0xLC0xXSxbNDEsMiwyLDIsMCwtMSwtMV0sWzI1LDIsMCwyLDAsLTEsLTFdLFsxNiwyLDIsMCwxLC0xLC0xXSxbOCwyLDIsNCwwLC0xLC0xXSxbNiwyLDIsMSwwLC0xLC0xXSxbNDksMiwyLDYsMSwtMSwtMV0sWzMzLDIsMiwzLDAsLTEsLTFdLFsxMiwyLDEsMywwLC0xLC0xXSxbMTMsMiwwLDQsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+   "code": "1.eyJ0IjoiRWNob21hbmNlciA2IMK3IFN0YXJnYXplciA0IMK3IERhd25icmluZ2VyIDIiLCJsIjoxMCwidSI6W1s1MywyLDAsMCwwLC0xLC0xXSxbNDEsMiwwLDIsMCwtMSwtMV0sWzI1LDIsMSw1LDAsLTEsLTFdLFsxNiwyLDIsMywwLC0xLC0xXSxbOCwyLDIsNCwwLC0xLC0xXSxbNDksMiwyLDAsMSwtMSwtMV0sWzMzLDIsMiw2LDEsLTEsLTFdLFsxMiwyLDIsMiwwLDYsLTFdLFs1MiwyLDAsNiwwLC0xLC0xXSxbMzIsMiwwLDMsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Echomancer",
+   "code": "1.eyJ0IjoiRWNob21hbmNlciA2IMK3IERhd25icmluZ2VyIDIgwrcgU2hhZGV3ZWF2ZXIgMiIsImwiOjEwLCJ1IjpbWzUzLDIsMCw2LDAsLTEsLTFdLFs0MSwyLDAsNCwwLC0xLC0xXSxbMjUsMiwxLDMsMCwtMSwtMV0sWzE2LDIsMiwzLDAsLTEsLTFdLFs4LDIsMiw0LDAsLTEsLTFdLFszNSwyLDIsMCwxLC0xLC0xXSxbNDcsMiwyLDYsMSwtMSwtMV0sWzI2LDIsMSwwLDAsLTEsLTFdLFszMywyLDIsMiwwLC0xLC0xXSxbMTMsMiwxLDEsMCw2LC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Dawnbringer",
-   "code": "1.eyJ0IjoiRGF3bmJyaW5nZXIgNiDCtyBTUEVDVFJFIDIgwrcgU3RhcmdhemVyIDIiLCJsIjoxMCwidSI6W1s0MiwyLDAsNCwwLC0xLC0xXSxbNTIsMiwwLDEsMCwtMSwtMV0sWzMzLDIsMiw2LDEsLTEsLTFdLFsyNywyLDAsMCwwLC0xLC0xXSxbMTMsMiwwLDYsMCwtMSwtMV0sWzAsMiwyLDMsMCwtMSwtMV0sWzQ5LDIsMiwwLDEsLTEsLTFdLFszMiwyLDAsMiwwLC0xLC0xXSxbMjQsMiwwLDUsMCwtMSwtMV0sWzQ1LDIsMCwzLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiRGF3bmJyaW5nZXIgNiDCtyBTUEVDVFJFIDIgwrcgRHJhZ29uc2xheWVyIDIiLCJsIjoxMCwidSI6W1s0MiwyLDAsMCwwLC0xLC0xXSxbNTIsMiwwLDIsMCwtMSwtMV0sWzMzLDIsMiwxLDAsLTEsLTFdLFsyNywyLDAsMywwLC0xLC0xXSxbMTMsMiwwLDQsMCwtMSwtMV0sWzQ5LDIsMiw0LDEsLTEsLTFdLFszMiwyLDAsMSwwLC0xLC0xXSxbMzUsMiwyLDAsMSwtMSwtMV0sWzI0LDIsMCw2LDAsNywtMV0sWzM3LDIsMSwxLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Dawnbringer",
+   "code": "1.eyJ0IjoiRGF3bmJyaW5nZXIgNiDCtyBTdGFyYmVsbGUgMiDCtyBFY2hvbWFuY2VyIDIiLCJsIjoxMCwidSI6W1s0MiwyLDAsMywwLC0xLC0xXSxbNTIsMiwwLDIsMCwtMSwtMV0sWzMzLDIsMiwwLDMsLTEsLTFdLFsyNywyLDAsMSwwLC0xLC0xXSxbMTMsMiwxLDYsMCwtMSwtMV0sWzE2LDIsMiw0LDEsNywtMV0sWzQ1LDIsMCwwLDAsLTEsLTFdLFszOCwyLDAsNCwwLC0xLC0xXSxbNTMsMiwwLDYsMCwtMSwtMV0sWzIyLDIsMSwwLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Shadeweaver",
+   "code": "1.eyJ0IjoiU2hhZGV3ZWF2ZXIgMyDCtyBTUEVDVFJFIDIgwrcgRHJhZ29uc2xheWVyIDIiLCJsIjoxMCwidSI6W1s0NywyLDIsMCwwLC0xLC0xXSxbMTAsMiwxLDMsMCwtMSwtMV0sWzI2LDIsMiw2LDAsLTEsLTFdLFszNSwyLDEsMCwxLC0xLC0xXSxbMzIsMiwwLDMsMCwtMSwtMV0sWzU0LDIsMiwyLDAsLTEsLTFdLFs0OSwyLDAsMCwxLC0xLC0xXSxbMzMsMiwyLDMsMCwtMSwtMV0sWzM3LDIsMCwxLDAsLTEsLTFdLFsyNywyLDAsNSwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Shadeweaver",
+   "code": "1.eyJ0IjoiRkFJUlkgVEFJTCA0IMK3IERhd25icmluZ2VyIDQgwrcgU2hhZGV3ZWF2ZXIgMyIsImwiOjEwLCJ1IjpbWzQ3LDIsMiwwLDAsLTEsLTFdLFsxMCwyLDEsMywwLC0xLC0xXSxbMjYsMiwyLDYsMCw3LC0xXSxbNTIsMiwwLDMsMCwtMSwtMV0sWzM5LDIsMSwwLDEsLTEsLTFdLFs1MCwyLDAsMCwwLC0xLC0xXSxbMzMsMiwyLDMsMCwtMSwtMV0sWzEyLDIsMSw2LDEsLTEsLTFdLFszNCwyLDIsMiwwLC0xLC0xXSxbNDIsMiwwLDYsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "Mistbender",
-   "code": "1.eyJ0IjoiTWlzdGJlbmRlciAzIMK3IFNQRUNUUkUgMiDCtyBEYXduYnJpbmdlciAyIiwibCI6MTAsInUiOltbNDksMiwyLDAsMSwtMSwtMV0sWzE5LDIsMCw0LDAsLTEsLTFdLFs1LDIsMCwxLDAsLTEsLTFdLFszMywyLDIsMywwLC0xLC0xXSxbNTIsMiwwLDIsMCwtMSwtMV0sWzMyLDIsMCwzLDAsLTEsLTFdLFszNSwyLDIsNiwxLC0xLC0xXSxbNDcsMiwxLDAsMCwtMSwtMV0sWzI2LDIsMSw2LDAsLTEsLTFdLFs1NCwyLDIsMiwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiTWlzdGJlbmRlciAzIMK3IFNQRUNUUkUgMiDCtyBEcmFnb25zbGF5ZXIgMiIsImwiOjEwLCJ1IjpbWzQ5LDIsMiw0LDEsLTEsLTFdLFsxOSwyLDEsNCwwLC0xLC0xXSxbNSwyLDAsNCwwLDIsLTFdLFszNSwyLDEsMCwxLC0xLC0xXSxbMzMsMiwxLDYsMCwtMSwtMV0sWzUyLDIsMCw2LDAsLTEsLTFdLFszMiwyLDAsNSwwLC0xLC0xXSxbNDcsMiwyLDAsMCwtMSwtMV0sWzI2LDIsMiw2LDAsLTEsLTFdLFsyNCwyLDAsMiwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Mistbender",
+   "code": "1.eyJ0IjoiRGF1bnRsZXNzIDQgwrcgTWlzdGJlbmRlciAzIMK3IFNQRUNUUkUgMiIsImwiOjEwLCJ1IjpbWzQ5LDIsMiw2LDMsLTEsLTFdLFsxOSwyLDEsMCwwLC0xLC0xXSxbNSwyLDAsNCwwLDQsLTFdLFszMywyLDEsNiwxLC0xLC0xXSxbMzgsMiwwLDIsMCwtMSwtMV0sWzQ1LDIsMCwwLDAsLTEsLTFdLFs0MiwyLDAsMywwLC0xLC0xXSxbNDMsMiwwLDYsMCwtMSwtMV0sWzI0LDIsMSw1LDAsLTEsLTFdLFsxNywyLDAsNSwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Mage",
-   "code": "1.eyJ0IjoiTWFnZSA2IMK3IFNQRUNUUkUgMiDCtyBEYXduYnJpbmdlciAyIiwibCI6MTAsInUiOltbNTQsMiwyLDAsMSwtMSwtMV0sWzM5LDIsMiwyLDAsLTEsLTFdLFs0MCwyLDIsNCw0LC0xLC0xXSxbMjYsMiwxLDAsMCwtMSwtMV0sWzE4LDIsMiwxLDAsLTEsLTFdLFs2LDIsMiw1LDAsLTEsLTFdLFs0OSwyLDIsNiwxLC0xLC0xXSxbMzMsMiwyLDMsMCwtMSwtMV0sWzMyLDIsMCwzLDAsLTEsLTFdLFs1MiwyLDAsMiwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiTWFnZSA2IMK3IFNoYWRld2VhdmVyIDMgwrcgU1BFQ1RSRSAyIiwibCI6MTAsInUiOltbNTQsMiwxLDAsMywtMSwtMV0sWzQwLDIsMiwzLDQsLTEsLTFdLFszOSwyLDEsMywwLC0xLC0xXSxbMjYsMiwyLDYsMCwtMSwtMV0sWzE4LDIsMCw2LDAsLTEsLTFdLFs0NywyLDIsMCwwLC0xLC0xXSxbMzIsMiwwLDUsMCwtMSwtMV0sWzEwLDIsMCwzLDAsMTEsLTFdLFszNSwyLDEsNiwxLC0xLC0xXSxbNDUsMiwwLDAsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Mage",
+   "code": "1.eyJ0IjoiTWFnZSA2IMK3IFNQRUNUUkUgMiDCtyBTdGFyYmVsbGUgMiIsImwiOjEwLCJ1IjpbWzU0LDIsMSwwLDMsLTEsLTFdLFs0MCwyLDIsMyw0LC0xLC0xXSxbMzksMiwxLDIsMCwtMSwtMV0sWzI2LDIsMiw2LDAsLTEsLTFdLFsxOCwyLDAsMywwLC0xLC0xXSxbNDcsMiwyLDAsMCwtMSwtMV0sWzQ5LDIsMiwxLDEsLTEsLTFdLFsxMiwyLDIsNCwwLDExLC0xXSxbMzgsMiwwLDYsMCwtMSwtMV0sWzI0LDIsMCwwLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "Deadeye",
-   "code": "1.eyJ0IjoiRGVhZGV5ZSA2IMK3IERhd25icmluZ2VyIDIgwrcgU2hhZGV3ZWF2ZXIgMiIsImwiOjEwLCJ1IjpbWzM1LDIsMiw2LDEsLTEsLTFdLFs0NywyLDEsMCwwLC0xLC0xXSxbMjEsMiwyLDIsMCwtMSwtMV0sWzExLDIsMiw0LDAsLTEsLTFdLFs3LDIsMiwxLDAsLTEsLTFdLFsxNSwyLDIsNSwwLC0xLC0xXSxbMTAsMiwxLDYsMCwtMSwtMV0sWzUyLDIsMCwzLDAsLTEsLTFdLFs0OSwyLDIsMCwxLC0xLC0xXSxbMzMsMiwyLDMsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+   "code": "1.eyJ0IjoiRGVhZGV5ZSA2IMK3IFNoYWRld2VhdmVyIDMgwrcgU3RhcmJlbGxlIDIiLCJsIjoxMCwidSI6W1szNSwyLDEsMCwzLC0xLC0xXSxbNDcsMiwyLDIsMSwtMSwtMV0sWzIxLDIsMiwxLDAsLTEsLTFdLFsxMSwyLDIsMywwLC0xLC0xXSxbNywyLDIsNiwwLC0xLC0xXSxbMTUsMiwyLDQsMCw3LC0xXSxbNDUsMiwwLDAsMCwtMSwtMV0sWzI2LDIsMiwwLDAsLTEsLTFdLFsxMCwyLDAsNiwwLC0xLC0xXSxbNTIsMiwwLDIsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+  },
+  {
+   "focus": "Deadeye",
+   "code": "1.eyJ0IjoiRGVhZGV5ZSA2IMK3IFN0YXJiZWxsZSAyIMK3IERyYWdvbnNsYXllciAyIiwibCI6MTAsInUiOltbMzUsMiwxLDAsMywtMSwtMV0sWzQ3LDIsMiwwLDEsLTEsLTFdLFsyMSwyLDIsMSwwLC0xLC0xXSxbMTEsMiwxLDMsMCwtMSwtMV0sWzcsMiwyLDQsMCwtMSwtMV0sWzE1LDIsMCw0LDAsMiwtMV0sWzM4LDIsMCw2LDAsLTEsLTFdLFs0MywyLDAsMCwwLC0xLC0xXSxbMjYsMiwyLDYsMCwtMSwtMV0sWzM5LDIsMCwxLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
   },
   {
    "focus": "Stargazer",
-   "code": "1.eyJ0IjoiU3RhcmdhemVyIDYgwrcgU1BFQ1RSRSAyIMK3IERyYWdvbnNsYXllciAyIiwibCI6MTAsInUiOltbNDksMiwyLDAsMSwtMSwtMV0sWzMzLDIsMiwzLDAsLTEsLTFdLFsxNiwyLDEsMywwLC0xLC0xXSxbMTIsMiwxLDIsMCwtMSwtMV0sWzMwLDIsMSw0LDAsLTEsLTFdLFsyOSwyLDEsMSwwLC0xLC0xXSxbNTIsMiwwLDQsMCwtMSwtMV0sWzMyLDIsMCwyLDAsLTEsLTFdLFszNSwyLDIsNiwxLC0xLC0xXSxbNTMsMiwwLDMsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+   "code": "1.eyJ0IjoiU3RhcmdhemVyIDYgwrcgU1BFQ1RSRSAyIMK3IERyYWdvbnNsYXllciAyIiwibCI6MTAsInUiOltbNDksMiwyLDQsMSwtMSwtMV0sWzMzLDIsMiwzLDAsLTEsLTFdLFsxNiwyLDIsMiwwLC0xLC0xXSxbMTIsMiwyLDYsMCwtMSwtMV0sWzMwLDIsMiw1LDAsLTEsLTFdLFs1MiwyLDAsMywwLC0xLC0xXSxbMzIsMiwwLDAsMCwtMSwtMV0sWzM1LDIsMSwwLDEsLTEsLTFdLFsyOSwyLDIsMSwwLDYsLTFdLFs1MCwyLDAsNiwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Stargazer",
+   "code": "1.eyJ0IjoiU3RhcmdhemVyIDYgwrcgU1BFQ1RSRSAyIMK3IFN0YXJiZWxsZSAyIiwibCI6MTAsInUiOltbNDksMiwyLDAsMywtMSwtMV0sWzMzLDIsMiw2LDEsLTEsLTFdLFsxNiwyLDIsMiwwLC0xLC0xXSxbMTIsMiwyLDQsMCwtMSwtMV0sWzMwLDIsMiwxLDAsMCwtMV0sWzUyLDIsMCw2LDAsLTEsLTFdLFsyMiwyLDAsMywwLC0xLC0xXSxbNDUsMiwwLDAsMCwtMSwtMV0sWzM0LDIsMiw1LDAsLTEsLTFdLFsyOSwyLDIsMywwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Defender",
-   "code": "1.eyJ0IjoiRGVmZW5kZXIgNiDCtyBEYXduYnJpbmdlciAyIMK3IFNoYWRld2VhdmVyIDIiLCJsIjoxMCwidSI6W1szMiwyLDAsMywwLC0xLC0xXSxbNTIsMiwwLDIsMCwtMSwtMV0sWzIwLDIsMCw0LDAsLTEsLTFdLFsyMiwyLDAsMSwwLC0xLC0xXSxbMTAsMiwxLDYsMCwtMSwtMV0sWzIsMiwwLDUsMCwtMSwtMV0sWzQ5LDIsMiwwLDEsLTEsLTFdLFszMywyLDIsMywwLC0xLC0xXSxbNDcsMiwxLDAsMCwtMSwtMV0sWzM1LDIsMiw2LDEsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiRGVmZW5kZXIgNiDCtyBTaGFkZXdlYXZlciAzIMK3IFNQRUNUUkUgMiIsImwiOjEwLCJ1IjpbWzMyLDIsMCw0LDAsLTEsLTFdLFs1MiwyLDAsNiwwLC0xLC0xXSxbMjAsMiwxLDMsMCwtMSwtMV0sWzIyLDIsMCwwLDAsLTEsLTFdLFsxMCwyLDAsMiwwLC0xLC0xXSxbMzUsMiwxLDAsMSwtMSwtMV0sWzQ3LDIsMiw2LDEsLTEsLTFdLFsyNiwyLDIsMCwwLC0xLC0xXSxbNTQsMiwxLDYsMCwtMSwtMV0sWzIsMiwwLDMsMCw3LC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Defender",
+   "code": "1.eyJ0IjoiRGVmZW5kZXIgNiDCtyBTUEVDVFJFIDIgwrcgU3RhcmJlbGxlIDIiLCJsIjoxMCwidSI6W1szMiwyLDAsNCwwLC0xLC0xXSxbNTIsMiwwLDMsMCwtMSwtMV0sWzIwLDIsMCwyLDAsLTEsLTFdLFsyMiwyLDEsMCwwLC0xLC0xXSxbMTAsMiwxLDYsMCw0LC0xXSxbNDksMiwyLDAsMywtMSwtMV0sWzMzLDIsMSwxLDEsLTEsLTFdLFsyLDIsMCw2LDAsLTEsLTFdLFs0NSwyLDAsMCwwLC0xLC0xXSxbMTcsMiwwLDEsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "Dauntless",
-   "code": "1.eyJ0IjoiRGF1bnRsZXNzIDYgwrcgU1BFQ1RSRSAyIMK3IFN0YXJiZWxsZSAyIiwibCI6MTAsInUiOltbNDMsMiwwLDMsMCwtMSwtMV0sWzM4LDIsMCw0LDAsLTEsLTFdLFsyNCwyLDAsMSwwLC0xLC0xXSxbMjUsMiwwLDUsMCwtMSwtMV0sWzEzLDIsMCw2LDAsLTEsLTFdLFs1LDIsMSwzLDAsLTEsLTFdLFs0OSwyLDIsMCwzLC0xLC0xXSxbMzMsMiwyLDYsMSwtMSwtMV0sWzMyLDIsMCwyLDAsLTEsLTFdLFsyMiwyLDAsMCwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiRGF1bnRsZXNzIDYgwrcgU1BFQ1RSRSAyIMK3IFN0YXJiZWxsZSAyIiwibCI6MTAsInUiOltbNDMsMiwwLDEsMCwtMSwtMV0sWzM4LDIsMCwwLDAsLTEsLTFdLFsyNCwyLDEsNCwwLC0xLC0xXSxbMjUsMiwwLDQsMCwtMSwtMV0sWzEzLDIsMCw1LDAsLTEsLTFdLFs0OSwyLDIsNCwzLC0xLC0xXSxbMzMsMiwyLDYsMSwtMSwtMV0sWzMyLDIsMCw2LDAsLTEsLTFdLFsyMiwyLDAsMywwLC0xLC0xXSxbNSwyLDEsMywwLDYsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Dauntless",
+   "code": "1.eyJ0IjoiRGF1bnRsZXNzIDYgwrcgU1BFQ1RSRSAyIMK3IERhd25icmluZ2VyIDIiLCJsIjoxMCwidSI6W1s0MywyLDAsMCwwLC0xLC0xXSxbMzgsMiwwLDQsMCwtMSwtMV0sWzI0LDIsMSw0LDAsLTEsLTFdLFsyNSwyLDAsMiwwLC0xLC0xXSxbMTMsMiwwLDYsMCwtMSwtMV0sWzM1LDIsMSwwLDEsLTEsLTFdLFs0NywyLDEsMSwxLC0xLC0xXSxbMjYsMiwyLDAsMCwtMSwtMV0sWzU0LDIsMCwxLDAsLTEsLTFdLFs1LDIsMSw2LDAsNywtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "Swiftblade",
-   "code": "1.eyJ0IjoiU3dpZnRibGFkZSA2IMK3IFNQRUNUUkUgMiDCtyBTdGFyYmVsbGUgMiIsImwiOjEwLCJ1IjpbWzQ1LDIsMCwzLDAsLTEsLTFdLFszNywyLDAsNCwwLC0xLC0xXSxbMzQsMiwwLDEsMCwtMSwtMV0sWzI3LDIsMCw1LDAsLTEsLTFdLFsxNywyLDAsNiwwLC0xLC0xXSxbNCwyLDEsMywwLC0xLC0xXSxbNDksMiwyLDAsMywtMSwtMV0sWzMzLDIsMiw2LDEsLTEsLTFdLFszMiwyLDAsMiwwLC0xLC0xXSxbMjIsMiwwLDAsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+   "code": "1.eyJ0IjoiU3dpZnRibGFkZSA2IMK3IFNQRUNUUkUgMiDCtyBEcmFnb25zbGF5ZXIgMiIsImwiOjEwLCJ1IjpbWzQ1LDIsMCwwLDAsLTEsLTFdLFszNywyLDAsMiwwLC0xLC0xXSxbMzQsMiwxLDUsMCwtMSwtMV0sWzI3LDIsMCw0LDAsLTEsLTFdLFsxNywyLDAsMSwwLC0xLC0xXSxbMzUsMiwyLDAsMSwtMSwtMV0sWzMyLDIsMCw2LDAsLTEsLTFdLFs1MiwyLDAsMywwLC0xLC0xXSxbNDksMiwyLDMsMCwtMSwtMV0sWzEyLDIsMiw2LDEsMTYsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Swiftblade",
+   "code": "1.eyJ0IjoiU3dpZnRibGFkZSA2IMK3IEZBSVJZIFRBSUwgNCDCtyBTUEVDVFJFIDIiLCJsIjoxMCwidSI6W1s0NSwyLDAsMiwwLC0xLC0xXSxbMzcsMiwwLDQsMCwtMSwtMV0sWzM0LDIsMiwxLDEsLTEsLTFdLFsyNywyLDAsMCwwLC0xLC0xXSxbMTcsMiwwLDMsMCwtMSwtMV0sWzMzLDIsMiwzLDAsLTEsLTFdLFsxMiwyLDIsNiwxLDE2LC0xXSxbNTAsMiwwLDYsMCwtMSwtMV0sWzM5LDIsMiw0LDAsLTEsLTFdLFs1NCwyLDIsMiwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
   },
   {
    "focus": "Weapon Master",
-   "code": "1.eyJ0IjoiV2VhcG9uIE1hc3RlciA2IMK3IFN0YXJiZWxsZSAyIMK3IEZyb3N0cmlkZXIgMiIsImwiOjEwLCJ1IjpbWzUzLDIsMCwzLDAsLTEsLTFdLFszNiwyLDIsNiwwLC0xLDhdLFszMSwyLDAsNCwwLC0xLC0xXSxbMjMsMiwwLDEsMCwtMSwtMV0sWzEsMiwwLDUsMCwtMSwtMV0sWzEzLDIsMCwwLDAsLTEsLTFdLFs0OSwyLDIsMCwzLC0xLC0xXSxbMzMsMiwyLDMsMCwtMSwtMV0sWzUxLDIsMiw2LDEsLTEsLTFdLFszOCwyLDAsMiwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+   "code": "1.eyJ0IjoiV2VhcG9uIE1hc3RlciA2IMK3IFN0YXJiZWxsZSAyIMK3IEZBSVJZIFRBSUwgMiIsImwiOjEwLCJ1IjpbWzUzLDIsMCwwLDAsLTEsLTFdLFszNiwyLDAsMywwLC0xLC0xXSxbMzEsMiwwLDIsMCwtMSwtMV0sWzIzLDIsMCw0LDAsLTEsLTFdLFsxLDIsMCwxLDAsLTEsLTFdLFs0OSwyLDIsNiwzLC0xLC0xXSxbMzMsMiwyLDMsMCwtMSwtMV0sWzEzLDIsMSwzLDAsNSwtMV0sWzM4LDIsMCw2LDAsLTEsLTFdLFszNSwyLDIsMCwxLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Weapon Master",
+   "code": "1.eyJ0IjoiV2VhcG9uIE1hc3RlciA2IMK3IFNQRUNUUkUgMiDCtyBGQUlSWSBUQUlMIDIiLCJsIjoxMCwidSI6W1s1MywyLDEsMCwwLC0xLC0xXSxbMzYsMiwxLDQsMCwtMSwtMV0sWzMxLDIsMSw1LDAsLTEsLTFdLFsyMywyLDEsMiwwLC0xLC0xXSxbMSwyLDIsMCwxLC0xLC0xXSxbMTMsMiwxLDMsMCw2LC0xXSxbNTIsMiwwLDYsMCwtMSwtMV0sWzMyLDIsMCwwLDAsLTEsLTFdLFsyNCwyLDAsNCwwLC0xLC0xXSxbNTAsMiwxLDEsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "Bruiser",
-   "code": "1.eyJ0IjoiQnJ1aXNlciA2IMK3IFNQRUNUUkUgMiDCtyBGQUlSWSBUQUlMIDIiLCJsIjoxMCwidSI6W1s1MCwyLDAsMiwwLC0xLC0xXSxbNDIsMiwwLDQsMCwtMSwtMV0sWzI4LDIsMCw1LDAsLTEsLTFdLFsxOSwyLDAsMCwwLC0xLC0xXSxbMTQsMiwwLDYsMCwtMSwtMV0sWzMsMiwxLDMsMCwtMSwtMV0sWzMyLDIsMCwzLDAsLTEsLTFdLFs1MiwyLDAsMSwwLC0xLC0xXSxbNDksMiwyLDAsMSwtMSwtMV0sWzEyLDIsMiw2LDEsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiQnJ1aXNlciA2IMK3IFNoYWRld2VhdmVyIDMgwrcgRHJhZ29uc2xheWVyIDIiLCJsIjoxMCwidSI6W1s1MCwyLDEsNSwwLC0xLC0xXSxbNDIsMiwwLDAsMCwtMSwtMV0sWzI4LDIsMCw0LDAsLTEsLTFdLFsxOSwyLDEsMywwLC0xLC0xXSxbMTQsMiwwLDEsMCwtMSwtMV0sWzM1LDIsMSwwLDEsLTEsLTFdLFs0NywyLDEsMiwxLC0xLC0xXSxbNTIsMiwwLDIsMCwtMSwtMV0sWzEwLDIsMSw2LDAsLTEsLTFdLFsyNiwyLDIsMCwwLDE4LC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Bruiser",
+   "code": "1.eyJ0IjoiQnJ1aXNlciA2IMK3IFNQRUNUUkUgMiDCtyBGcm9zdHJpZGVyIDIiLCJsIjoxMCwidSI6W1s1MCwyLDEsMywwLC0xLC0xXSxbNDIsMiwwLDAsMCwtMSwtMV0sWzI4LDIsMCwyLDAsLTEsLTFdLFsxOSwyLDAsNSwwLC0xLC0xXSxbMTQsMiwwLDMsMCwtMSwtMV0sWzMzLDIsMiw0LDEsLTEsLTFdLFs0OSwyLDEsNSwxLC0xLC0xXSxbMzIsMiwwLDYsMCwtMSwtMV0sWzMsMiwwLDQsMCw1LC0xXSxbMjAsMiwwLDEsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "Phasewarper",
-   "code": "1.eyJ0IjoiUGhhc2V3YXJwZXIgMyDCtyBTUEVDVFJFIDIgwrcgRGF3bmJyaW5nZXIgMiIsImwiOjEwLCJ1IjpbWzUxLDIsMiwzLDAsLTEsLTFdLFsyNiwyLDEsNiwwLC0xLC0xXSxbOCwyLDIsMSwwLC0xLC0xXSxbNDksMiwyLDAsMSwtMSwtMV0sWzMzLDIsMiwyLDAsLTEsLTFdLFs0NywyLDEsMCwwLC0xLC0xXSxbNTIsMiwwLDIsMCwtMSwtMV0sWzMyLDIsMCwzLDAsLTEsLTFdLFs1NCwyLDIsNCwwLC0xLC0xXSxbMzUsMiwyLDYsMSwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
+   "code": "1.eyJ0IjoiU2hhZGV3ZWF2ZXIgMyDCtyBQaGFzZXdhcnBlciAzIMK3IFNQRUNUUkUgMiIsImwiOjEwLCJ1IjpbWzUxLDIsMCwyLDAsLTEsLTFdLFsyNiwyLDIsMCwwLDYsLTFdLFs4LDIsMSwzLDAsLTEsLTFdLFszNSwyLDIsMywxLC0xLC0xXSxbNDcsMiwyLDYsMSwtMSwtMV0sWzMyLDIsMCwwLDAsLTEsLTFdLFsxMCwyLDAsNCwwLC0xLC0xXSxbNTQsMiwxLDYsMCwtMSwtMV0sWzM3LDIsMCw2LDAsLTEsLTFdLFszNCwyLDEsMiwwLC0xLC0xXV0sImIiOltdLCJmIjowfQ"
+  },
+  {
+   "focus": "Phasewarper",
+   "code": "1.eyJ0IjoiU3RhcmdhemVyIDQgwrcgUGhhc2V3YXJwZXIgMyDCtyBGcm9zdHJpZGVyIDIiLCJsIjoxMCwidSI6W1s1MSwyLDIsMywwLC0xLC0xXSxbMjYsMiwyLDAsMCwtMSwtMV0sWzgsMiwxLDIsMCwzLC0xXSxbNDksMiwyLDIsMSwtMSwtMV0sWzMzLDIsMiw0LDEsLTEsLTFdLFs1MiwyLDAsMCwwLC0xLC0xXSxbMTAsMiwwLDIsMCwtMSwtMV0sWzE2LDIsMiw2LDAsLTEsLTFdLFsxMiwyLDIsMSwwLC0xLC0xXSxbMzksMiwxLDAsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
   },
   {
    "focus": "Scavenger",
-   "code": "1.eyJ0IjoiRGF3bmJyaW5nZXIgNCDCtyBTY2F2ZW5nZXIgMyDCtyBTaGFkZXdlYXZlciAyIiwibCI6MTAsInUiOltbNDEsMiwyLDIsMCwtMSwtMV0sWzksMiwyLDQsMCwtMSwtMV0sWzAsMiwyLDEsMCwtMSwtMV0sWzQ5LDIsMiwwLDEsLTEsLTFdLFszMywyLDIsMywwLC0xLC0xXSxbMzUsMiwyLDYsMSwtMSwtMV0sWzQ3LDIsMSwwLDAsLTEsLTFdLFsxMCwyLDEsNiwwLC0xLC0xXSxbNTIsMiwwLDIsMCwtMSwtMV0sWzQyLDIsMCwzLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+   "code": "1.eyJ0IjoiRGVmZW5kZXIgNCDCtyBTaGFkZXdlYXZlciAzIMK3IFNjYXZlbmdlciAzIiwibCI6MTAsInUiOltbNDEsMiwxLDYsMCwtMSwtMV0sWzksMiwwLDMsMCwtMSwtMV0sWzAsMiwyLDMsMCwxNCwtMV0sWzM1LDIsMSwwLDEsLTEsLTFdLFs1MiwyLDEsMSwwLC0xLC0xXSxbMzIsMiwwLDAsMCwtMSwtMV0sWzQ3LDIsMiwwLDEsLTEsLTFdLFsyNiwyLDIsNiwwLC0xLC0xXSxbNTQsMiwyLDQsMCwtMSwtMV0sWzEwLDIsMCwyLDAsLTEsLTFdXSwiYiI6W10sImYiOjB9"
+  },
+  {
+   "focus": "Scavenger",
+   "code": "1.eyJ0IjoiU3RhcmdhemVyIDQgwrcgU2NhdmVuZ2VyIDMgwrcgU3RhcmJlbGxlIDIiLCJsIjoxMCwidSI6W1s0MSwyLDAsNCwwLC0xLC0xXSxbOSwyLDAsMiwwLC0xLC0xXSxbMCwyLDIsNCwwLDE2LC0xXSxbNDksMiwyLDAsMywtMSwtMV0sWzMzLDIsMiwyLDEsLTEsLTFdLFs0NSwyLDAsMCwwLC0xLC0xXSxbMzgsMiwwLDYsMCwtMSwtMV0sWzQzLDIsMCw1LDAsLTEsLTFdLFsxNiwyLDIsMywwLC0xLC0xXSxbMTIsMiwyLDYsMCwtMSwtMV1dLCJiIjpbXSwiZiI6MH0"
   }
  ]
 }

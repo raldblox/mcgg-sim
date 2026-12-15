@@ -1,5 +1,5 @@
 import data from "../data/s8/field.json";
-import type { FieldBoard } from "./meta";
+import { tournament, type FieldBoard } from "./meta";
 import { decodeLineup } from "./share";
 
 // Precomputed field (npm run field) so the app doesn't run the optimizer 20 times on load.
@@ -21,4 +21,17 @@ export function fieldFor(level: number): FieldBoard[] {
     .filter((b): b is FieldBoard => !!b);
   cache.set(lv, boards);
   return boards;
+}
+
+const topCache = new Map<number, FieldBoard[]>();
+
+/** The strongest boards in the field (by round robin), used as sparring partners. */
+export function topOpponents(level: number, n = 6): FieldBoard[] {
+  const lv = Math.max(FIELD_LEVELS[0], Math.min(FIELD_LEVELS[FIELD_LEVELS.length - 1], level));
+  let top = topCache.get(lv);
+  if (!top) {
+    top = tournament(fieldFor(lv));
+    topCache.set(lv, top);
+  }
+  return top.slice(0, n);
 }

@@ -64,3 +64,15 @@ export function slotChance(level: number, cost: number, heroesOfCost: number): n
 export function maxShopCost(level: number): number {
   return Math.max(...[1, 2, 3, 4, 5].filter((c) => shopOdds(level, c) > 0));
 }
+
+/**
+ * How many 4- and 5-Gold heroes a board can realistically hold at this capacity, from the shop
+ * odds above (a hero type at ~1% odds is out of reach; each tier of odds allows about one more).
+ * Used by the optimizer so suggested boards are ones you can actually assemble.
+ */
+export function rarityCaps(capacity: number): Record<number, number> {
+  const c = Math.max(3, Math.min(11, capacity));
+  const four = [0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6][c];
+  const five = [0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 3][c];
+  return { 4: four, 5: five };
+}

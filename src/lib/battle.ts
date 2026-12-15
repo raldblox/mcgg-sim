@@ -47,7 +47,9 @@ export type FighterState = {
   extras: ReturnType<typeof skillExtras>;
   def: number;
   pen: number;
-  dmgMult: number;
+  dmgMult: number; // damage % (and average crit, unless crits are rolled)
+  critChance: number;
+  critMult: number;
   basicMult: number;
   dr: number;
   ls: number;
@@ -73,9 +75,24 @@ export type BattleResult = {
   /** Damage the loser's commander takes: base (stage V) + star levels of the winner's survivors. */
   commanderDamage: number;
   timeline: { t: number; uid: string; side: Side; name: string }[];
+  /** Positions and HP every 0.2 s, for the replay (only when `record` is set). */
+  frames?: Frame[];
 };
 
-function build(l: Lineup, side: Side): FighterState[] {
+export type Frame = { t: number; u: { uid: string; x: number; y: number; hp: number; sh: number; alive: boolean; cast: boolean }[] };
+
+export type SimOptions = {
+  /** Roll crits and break targeting ties randomly (re-battles differ). Without it, crits use their average. */
+  seed?: number;
+  record?: boolean;
+};
+
+function rng(seed: number) {
+  let s = seed >>> 0 || 1;
+  return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+}
+
+function build(l: Lineup, side: Side, rolled: boolean): FighterState[] {
   return combatProfiles(l).map((p) => {
     const { unit: u, s, st } = p;
     const crit = Math.min(100, s.critC) / 100;
@@ -91,7 +108,9 @@ function build(l: Lineup, side: Side): FighterState[] {
       mana: 0, manaCap: st.mana, firstCast: true, mana0: st.mana0,
       skillPct: st.skillPct, extras: skillExtras(u.heroId, u.star),
       def: B.baseDef + s.def, pen: s.pen,
-      dmgMult: (1 + s.dmg / 100) * (1 + crit * ((ASSUMPTIONS.baseCritDamage + s.critD) / 100)),
+      dmgMult: (1 + s.dmg / 100) * (rolled ? 1 : 1 + crit * ((ASSUMPTIONS.baseCritDamage + s.critD) / 100)),
+      critChance: crit,
+      critMult: 1 + (ASSUMPTIONS.baseCritDamage + s.critD) / 100,
       basicMult: 1 + s.basic / 100,
       dr: Math.min(80, s.dr) / 100,
       ls: s.ls / 100,
@@ -106,9 +125,12 @@ function build(l: Lineup, side: Side): FighterState[] {
 
 const dist = (a: FighterState, b: FighterState) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 
-export function simulate(mine: Lineup, theirs: Lineup): BattleResult {
-  const A = build(mine, 0);
-  const E = build(theirs, 1);
+export function simulate(mine: Lineup, theirs: Lineup, opts: SimOptions = {}): BattleResult {
+  const rand = opts.seed ? rng(opts.seed) : null;
+  const A = build(mine, 0, !!rand);
+  const E = build(theirs, 1, !!rand);
+  if (rand) for (const f of [...A, ...E]) f.nextAttack = rand() * 0.3;
+  const frames: Frame[] = [];
   const all = [...A, ...E];
   const timeline: BattleResult["timeline"] = [];
 
@@ -131,7 +153,8 @@ export function simulate(mine: Lineup, theirs: Lineup): BattleResult {
   const hit = (src: FighterState, tgt: FighterState, raw: number) => {
     if (!tgt.alive) return;
     const defEff = Math.max(0, tgt.def - src.pen);
-    let dmg = raw * src.dmgMult * (100 / (100 + defEff)) * (1 - tgt.dr) * accel();
+    const crit = rand && rand() < src.critChance ? src.critMult : 1;
+    let dmg = raw * crit * src.dmgMult * (100 / (100 + defEff)) * (1 - tgt.dr) * accel();
     src.dealt += dmg;
     tgt.taken += dmg;
     if (src.ls > 0) src.hp = Math.min(src.maxHp, src.hp + dmg * src.ls);
@@ -164,7 +187,9 @@ export function simulate(mine: Lineup, theirs: Lineup): BattleResult {
       if (t < f.stunUntil || t < f.busyUntil) continue;
       if (!f.target || !f.target.alive) {
         const foes = alive(f.side === 0 ? 1 : 0);
-        f.target = foes.reduce((best, e) => (dist(f, e) < dist(f, best) ? e : best), foes[0]);
+        const d0 = Math.min(...foes.map((e) => dist(f, e)));
+        const near = foes.filter((e) => dist(f, e) <= d0 + 0.01);
+        f.target = rand ? near[Math.floor(rand() * near.length)] : near[0];
       }
       const tgt = f.target;
       if (!tgt) continue;
@@ -201,7 +226,16 @@ export function simulate(mine: Lineup, theirs: Lineup): BattleResult {
         f.nextAttack = t + 1 / (f.as * accel());
       }
     }
+    if (opts.record && step % 2 === 0) {
+      frames.push({
+        t: Math.round(t * 10) / 10,
+        u: all.map((f) => ({ uid: f.uid, x: f.x, y: f.y, hp: Math.max(0, f.hp) / f.maxHp, sh: f.shield / f.maxHp, alive: f.alive, cast: t < f.busyUntil })),
+      });
+    }
     t += B.tick;
+  }
+  if (opts.record) {
+    frames.push({ t: Math.round(t * 10) / 10, u: all.map((f) => ({ uid: f.uid, x: f.x, y: f.y, hp: Math.max(0, f.hp) / f.maxHp, sh: f.shield / f.maxHp, alive: f.alive, cast: false })) });
   }
 
   const s0 = alive(0);
@@ -215,5 +249,20 @@ export function simulate(mine: Lineup, theirs: Lineup): BattleResult {
     survivors: [s0.length, s1.length],
     commanderDamage: winner === null ? 0 : 15 + survivorsOf.reduce((n, f) => n + f.star, 0),
     timeline,
+    frames: opts.record ? frames : undefined,
   };
+}
+
+/** Run many randomized fights from both sides; returns your win share and average fight time. */
+export function winOdds(mine: Lineup, theirs: Lineup, runs = 50, seed = 1): { win: number; draw: number; avgTime: number } {
+  let win = 0, draw = 0, time = 0;
+  for (let i = 0; i < runs; i++) {
+    const swap = i % 2 === 1;
+    const r = swap ? simulate(theirs, mine, { seed: seed + i * 7919 }) : simulate(mine, theirs, { seed: seed + i * 7919 });
+    const me = swap ? 1 : 0;
+    if (r.winner === me) win++;
+    else if (r.winner === null) draw++;
+    time += r.time;
+  }
+  return { win: win / runs, draw: draw / runs, avgTime: time / runs };
 }

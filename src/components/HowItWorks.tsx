@@ -58,8 +58,18 @@ export default function HowItWorks({ onClose }: { onClose: () => void }) {
           <p>
             Power grows with team damage × team durability (the square root of the product, so a board needs both),
             plus economy and utility from synergies like Echomancer and Scavenger. The grade compares power with a
-            par for your level, set at 85% of the best 2★ board the optimizer finds from heroes the shop can roll at
-            that level (level 10 par: {PAR_BY_LEVEL[10]}). S ≥ 115% of par, A ≥ 95%, B ≥ 75%, C ≥ 55%.
+            par for your capacity, set at 85% of the best 2★ board the optimizer finds from heroes the shop can roll at
+            that capacity (capacity 10 par: {PAR_BY_LEVEL[10]}). S ≥ 115% of par, A ≥ 95%, B ≥ 75%, C ≥ 55%.
+          </p>
+        </section>
+
+        <section>
+          <h3 className="mb-1 font-semibold text-text">5. Stars, crystals and positions</h3>
+          <p>
+            Lineups are built and compared at 2★; 3★ contenders are listed separately with how reachable 9 copies are.
+            Every suggested lineup carries one Magic Crystal (+1 synergy), so 5 heroes plus a crystal count as 6.
+            Shadeweaver wind boosts the Shadeweaver and the allies in front of it in its column. Heroes start in the
+            row their attack range suits, and Best positions tests other placements in simulated fights.
           </p>
         </section>
 

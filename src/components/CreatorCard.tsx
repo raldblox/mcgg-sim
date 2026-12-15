@@ -173,7 +173,7 @@ const CreatorCard = forwardRef<HTMLDivElement, { lineup: Lineup; score: Score; o
         <div style={{ marginTop: "auto", display: "flex", justifyContent: "space-between", alignItems: "flex-end", fontSize: story ? 30 : 24, color: "#9aa3b5" }}>
           <span style={{ color: "#e9ecf2", fontWeight: 800, fontSize: story ? 40 : 30 }}>{opts.handle}</span>
           <span>
-            Level {lineup.level}
+            Capacity {lineup.level}
             {lineup.commander && COMMANDER_BY_ID[lineup.commander.id] ? ` · ${COMMANDER_BY_ID[lineup.commander.id].name}` : ""}
             {" "}· made with Lineup Lab
           </span>

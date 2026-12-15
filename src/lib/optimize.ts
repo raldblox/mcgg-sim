@@ -1,4 +1,5 @@
 import { HEROES, HERO_BY_ID, defaultRow, type Hero } from "./heroes";
+import { fillCrystals } from "./crystal";
 import { SYNERGY_BY_NAME } from "./synergies";
 import {
   COLS, ROWS, countSynergies, scoreLineup, unitBase, unitTraits,
@@ -46,39 +47,57 @@ export function arrange(input: Unit[], carryUids?: string[]): Unit[] {
   carries.forEach((c) => (c.carry = true));
 
   const taken = new Set<string>();
+  const place = (u: Unit, row: number, col: number) => {
+    taken.add(`${row}:${col}`);
+    u.row = row;
+    u.col = col;
+  };
   const put = (u: Unit, row: number, order: number[]) => {
     for (let r = row; r < ROWS + row; r++) {
       const rr = ((r % ROWS) + ROWS) % ROWS;
       for (const c of order) {
-        const key = `${rr}:${c}`;
-        if (!taken.has(key)) {
-          taken.add(key);
-          u.row = rr;
-          u.col = c;
-          return;
-        }
+        if (!taken.has(`${rr}:${c}`)) return place(u, rr, c);
       }
     }
   };
+  const isShade = (u: Unit) => HERO_BY_ID[u.heroId].traits.includes("Shadeweaver") || u.crystal === "Shadeweaver";
+  const ranged = (u: Unit) => defaultRow(HERO_BY_ID[u.heroId]) !== 0;
+  const done = new Set<string>();
 
-  // Carries take back corners first.
-  carries.forEach((c, i) => put(c, 2, i === 0 ? [0, 6, 1, 5] : [6, 0, 5, 1]));
+  // Lanes: carries sit in the corner columns. Shadeweaver wind boosts the Shadeweaver and
+  // allies in front of it, so a ranged Shadeweaver goes at the back of the lane with the
+  // carry directly in front of it (or a carry that is itself a Shadeweaver goes at the back).
+  const laneCols = [0, 6, 1, 5];
+  const spareShades = fighters.filter((u) => !u.carry && isShade(u) && ranged(u))
+    .sort((a, b) => unitBase(b) - unitBase(a));
+  const lanes: number[] = [];
+  carries.forEach((c, i) => {
+    const col = laneCols[i];
+    lanes.push(col);
+    if (isShade(c)) {
+      place(c, 2, col);
+      const front = fighters
+        .filter((u) => !done.has(u.uid) && u !== c && !u.carry && ranged(u))
+        .sort((a, b) => unitBase(b) - unitBase(a))[0];
+      if (front) { place(front, 1, col); done.add(front.uid); }
+    } else if (spareShades.length) {
+      const sh = spareShades.shift()!;
+      place(sh, 2, col);
+      done.add(sh.uid);
+      place(c, 1, col);
+    } else {
+      place(c, 2, col);
+    }
+    done.add(c.uid);
+  });
+
+  // Front-liners fill the lane columns first (they get the wind and shield the carry), then the centre.
+  const frontOrder = [...lanes, ...COL_ORDER.filter((c) => !lanes.includes(c))];
   const rest = fighters
-    .filter((u) => !u.carry)
+    .filter((u) => !done.has(u.uid))
     .sort((a, b) => unitBase(b) - unitBase(a));
   for (const u of rest) {
-    const h = HERO_BY_ID[u.heroId];
-    if (h.traits.includes("Shadeweaver") && carries.length) {
-      // Share a column with a carry so the wind reaches it.
-      const free = carries.map((c) => c.col).find((c) => !taken.has(`1:${c}`));
-      if (free !== undefined) {
-        taken.add(`1:${free}`);
-        u.row = 1;
-        u.col = free;
-        continue;
-      }
-    }
-    if (u.row === 0) put(u, 0, COL_ORDER);
+    if (u.row === 0) put(u, 0, frontOrder);
     else if (u.row === 1) put(u, 1, COL_ORDER);
     else put(u, 2, BACK_ORDER.concat([0, 6]));
   }
@@ -100,6 +119,8 @@ export type OptimizeOptions = {
   includeSpecial: boolean; // Alpha, Chrono Wanderers
   maxCost: number;
   beam?: number;
+  crystals?: number; // Magic Crystals to place (+1 synergy each); default 0 here, callers pass 1
+  maxByCost?: Record<number, number>; // e.g. {4: 3, 5: 1}: realistic counts of expensive heroes (rarityCaps)
 };
 
 export type Suggestion = { lineup: Lineup; power: number };
@@ -120,7 +141,7 @@ function build(ids: string[], o: OptimizeOptions): Lineup {
     const fan = units.find((u) => u.carry) ?? units[0];
     if (fan) fan.lightstick = true;
   }
-  return l;
+  return o.crystals ? fillCrystals(l, o.crystals) : l;
 }
 
 /** Rewards progress toward the next tier, so the search doesn't miss slow-building synergies. */
@@ -152,6 +173,8 @@ export function optimize(o: OptimizeOptions): Suggestion[] {
       for (const h of pool) {
         if (ids.includes(h.id)) continue;
         const cand = [...ids, h.id];
+        if (o.maxByCost && h.cost in o.maxByCost &&
+            cand.filter((id) => HERO_BY_ID[id].cost === h.cost).length > o.maxByCost[h.cost]) continue;
         const key = [...cand].sort().join(",");
         if (seen.has(key)) continue;
         seen.add(key);

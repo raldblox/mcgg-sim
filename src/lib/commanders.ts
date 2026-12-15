@@ -70,16 +70,16 @@ export function commanderFit(l: Lineup): CommanderFit | null {
     let points = 0;
     if (needsLevel >= 9) {
       points += 2;
-      reasons.push(`Needs level ${needsLevel}: the extra gold pays for the levels.`);
+      reasons.push(`Needs capacity ${needsLevel}: the extra gold pays for the EXP.`);
     } else if (needsLevel >= 8) {
       points += 1;
-      reasons.push(`Needs level ${needsLevel}: the extra gold helps you level on time.`);
+      reasons.push(`Needs capacity ${needsLevel}: the extra gold helps you get there on time.`);
     } else if (heroes.length > 0) {
-      reasons.push(`Only needs level ${needsLevel}, so banked gold matters less.`);
+      reasons.push(`Only needs capacity ${needsLevel}, so banked gold matters less.`);
     }
     if (highCost >= 3) {
       points += 1;
-      reasons.push(`${highCost} heroes cost 4 Gold or more; they show up more at high levels.`);
+      reasons.push(`${highCost} heroes cost 4 Gold or more; they show up more at high capacity.`);
     }
     if (cheap3 >= 2) {
       points -= 1;

@@ -26,15 +26,15 @@ export default function AnalysisPanel({ lineup, onOpenBattle }: { lineup: Lineup
       </div>
       {lineup.units.length > lineup.level ? (
         <p className="text-xs text-amber-200">
-          {lineup.units.length} heroes on a level-{lineup.level} board. Remove {lineup.units.length - lineup.level} (or raise
-          the level) for a fair comparison with the field.
+          {lineup.units.length} heroes on a capacity-{lineup.level} board. Remove {lineup.units.length - lineup.level} (or raise
+          the capacity) for a fair comparison with the field.
         </p>
       ) : !a ? (
         <p className="text-xs text-muted">Put at least 3 heroes on the board to simulate fights against the field.</p>
       ) : (
         <div className={`space-y-2 text-xs transition-opacity ${stale ? "opacity-50" : ""}`}>
           <p className="text-muted">
-            Won {Math.round(a.winRate * 100)}% of {a.fights} simulated fights against the level-{Math.min(10, Math.max(6, lineup.level))} field.
+            Won {Math.round(a.winRate * 100)}% of {a.fights} simulated fights against the capacity-{Math.min(10, Math.max(3, lineup.level))} field.
           </p>
           {a.strengths.length > 0 && (
             <ul className="space-y-1">

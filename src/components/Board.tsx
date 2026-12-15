@@ -1,7 +1,7 @@
 "use client";
 
 import { HERO_BY_ID } from "@/lib/heroes";
-import { COLS, ROWS, unitTraits, type Unit } from "@/lib/score";
+import { COLS, ROWS, inShadeWind, shadeReach, type Unit } from "@/lib/score";
 import HeroToken from "./HeroToken";
 
 export default function Board({
@@ -26,9 +26,9 @@ export default function Board({
   const fighters = units.filter((u) => !u.mountOf);
   const mountOf = Object.fromEntries(units.filter((u) => u.mountOf).map((u) => [u.mountOf!, u]));
   const at = (r: number, c: number) => fighters.find((u) => u.row === r && u.col === c);
-  const shadeCols = new Set(
-    fighters.filter((u) => unitTraits(u).includes("Shadeweaver")).map((u) => u.col),
-  );
+  // Tiles in a Shadeweaver's wind: its column, from its row forward.
+  const reach = shadeReach(fighters);
+  const windy = (r: number, c: number) => inShadeWind({ uid: "", heroId: "", star: 1, row: r, col: c }, reach);
   const size = compact ? 34 : 42;
 
   return (
@@ -74,9 +74,9 @@ export default function Board({
                       : u
                         ? "border-line bg-panel-2 hover:border-muted"
                         : "border-line/60 bg-panel hover:border-line"
-                } ${shadeCols.has(c) ? "shadow-[inset_0_0_0_1px_rgba(99,102,241,0.35)]" : ""}`}
+                } ${windy(r, c) ? "shadow-[inset_0_0_0_1px_rgba(99,102,241,0.55)]" : ""}`}
               >
-                {shadeCols.has(c) && r === 0 && (
+                {windy(r, c) && r === 0 && (
                   <span className="pointer-events-none absolute -top-1 left-1/2 h-1 w-6 -translate-x-1/2 rounded bg-indigo-400/70" aria-hidden="true" />
                 )}
                 {u && h && (

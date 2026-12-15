@@ -24,7 +24,7 @@ export default function ExportModal({
     try {
       handle = localStorage.getItem("ll-handle") || handle;
     } catch {}
-    return { format: "story", handle, subtitle: `Level ${lineup.level}`, showScore: true, accent: ACCENTS[0] };
+    return { format: "story", handle, subtitle: `Capacity ${lineup.level}`, showScore: true, accent: ACCENTS[0] };
   });
   const [status, setStatus] = useState("");
   const cardRef = useRef<HTMLDivElement>(null);

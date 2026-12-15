@@ -1710,7 +1710,10 @@
      "600%"
     ]
    },
-   "cost": 5
+   "cost": 5,
+   "threeStarOnly": [
+    "Magic Bonus (3rd row)"
+   ]
   },
   "natsu": {
    "hp": [
@@ -1888,7 +1891,10 @@
      "800%"
     ]
    },
-   "cost": 5
+   "cost": 5,
+   "threeStarOnly": [
+    "Physical Bonus (second row)"
+   ]
   },
   "selena": {
    "hp": [

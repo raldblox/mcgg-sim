@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo } from "react";
-import { BATTLE, type BattleResult, type FighterState } from "@/lib/battle";
+import { useMemo, useState } from "react";
+import { BATTLE, simulate, winOdds, type BattleResult, type FighterState } from "@/lib/battle";
 import { fieldFor } from "@/lib/field";
 import { HERO_BY_ID } from "@/lib/heroes";
-import { duel, type FieldBoard } from "@/lib/meta";
+import type { FieldBoard } from "@/lib/meta";
 import { ASSUMPTIONS, type Lineup } from "@/lib/score";
+import Arena from "./Arena";
 import HeroToken from "./HeroToken";
 import LineupStrip from "./LineupStrip";
 
@@ -20,10 +21,19 @@ export default function BattleView({
 }) {
   const field = fieldFor(mine.level);
   const opp: FieldBoard | undefined = field.find((f) => f.id === opponentId) ?? field[0];
-  const res = useMemo(
-    () => (opp && mine.units.length ? duel(mine, { ...opp.lineup, level: mine.level }) : null),
-    [mine, opp],
-  );
+  // seed 0 = average crits (repeatable); Re-battle picks a new seed so crits and target ties are rolled.
+  const [seed, setSeed] = useState(0);
+  const [view, setView] = useState<0 | 1>(0);
+  const [odds, setOdds] = useState<ReturnType<typeof winOdds> | null>(null);
+  const theirs = opp ? { ...opp.lineup, level: mine.level } : null;
+  const res = useMemo(() => {
+    if (!theirs || !mine.units.length) return null;
+    const o = seed ? { seed, record: true } : { record: true };
+    const r1 = simulate(mine, theirs, o);
+    const r2 = simulate(theirs, mine, seed ? { seed: seed + 1, record: true } : { record: true });
+    return { results: [r1, r2] };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mine, opp?.id, seed]);
 
   if (!mine.units.length) {
     return <p className="rounded-2xl border border-line bg-panel p-6 text-center text-sm text-muted">Build a board first, then come back to fight.</p>;
@@ -40,13 +50,13 @@ export default function BattleView({
         <div className="flex flex-wrap items-end gap-3">
           <div className="min-w-0 flex-1">
             <h1 className="font-display text-xl font-black">Battle simulator</h1>
-            <p className="text-sm text-muted">Your board against a board from the level-{Math.min(10, Math.max(6, mine.level))} field, fought from both sides of the arena.</p>
+            <p className="text-sm text-muted">Your board against a board from the capacity-{Math.min(10, Math.max(3, mine.level))} field, fought from both sides of the arena.</p>
           </div>
           <label className="flex flex-col gap-1 text-sm">
             <span className="text-xs text-muted">Opponent</span>
             <select
               value={opp?.id ?? ""}
-              onChange={(e) => setOpponentId(e.target.value)}
+              onChange={(e) => { setOpponentId(e.target.value); setOdds(null); }}
               className="max-w-xs rounded-md border border-line bg-panel-2 px-2 py-2"
             >
               {field.map((f) => <option key={f.id} value={f.id}>{f.focus}: {f.lineup.title}</option>)}
@@ -64,7 +74,32 @@ export default function BattleView({
       {res && (
         <>
           <section className="rounded-2xl border border-line bg-panel p-4">
-            <p className={`font-display text-2xl font-black ${tone}`}>{verdict}</p>
+            <div className="flex flex-wrap items-center gap-2">
+              <p className={`mr-auto font-display text-2xl font-black ${tone}`}>{verdict}</p>
+              <button
+                onClick={() => setSeed(Math.floor(Math.random() * 1e9) + 1)}
+                className="rounded-md bg-violet px-3 py-1.5 text-sm font-semibold text-white"
+                title="Fight again with rolled crits and random target ties"
+              >
+                ⟳ Re-battle
+              </button>
+              <button
+                onClick={() => theirs && setOdds(winOdds(mine, theirs, 50, Math.floor(Math.random() * 1e6) + 1))}
+                className="rounded-md border border-line px-3 py-1.5 text-sm font-semibold"
+              >
+                Run 50 battles
+              </button>
+              {seed !== 0 && (
+                <button onClick={() => setSeed(0)} className="text-xs text-muted underline">Average crits</button>
+              )}
+            </div>
+            {odds && (
+              <p className="mt-2 rounded-lg bg-panel-2 px-3 py-2 text-sm">
+                Over 50 randomized battles (both sides): you win <b>{Math.round(odds.win * 100)}%</b>
+                {odds.draw > 0 && <>, draw {Math.round(odds.draw * 100)}%</>}, average fight {odds.avgTime.toFixed(1)} s.
+              </p>
+            )}
+            <p className="mt-1 text-xs text-muted">{seed ? "Rolled crits (this run)." : "Average crits: the same result every time."}</p>
             <div className="mt-2 grid gap-2 text-sm sm:grid-cols-2">
               {res.results.map((r, i) => {
                 const me = i === 0 ? 0 : 1;
@@ -80,7 +115,26 @@ export default function BattleView({
               })}
             </div>
           </section>
-          <FightDetail r={res.results[0]} />
+          <section className="rounded-2xl border border-line bg-panel p-4">
+            <div className="mb-2 flex items-center gap-2">
+              <h2 className="mr-auto font-display text-sm font-bold uppercase tracking-wider text-muted">Live arena</h2>
+              <div className="flex rounded-md bg-panel-2 p-0.5 text-xs">
+                {[0, 1].map((k) => (
+                  <button
+                    key={k}
+                    onClick={() => setView(k as 0 | 1)}
+                    className={`rounded px-2 py-1 ${view === k ? "bg-gold font-semibold text-gold-ink" : "text-muted"}`}
+                  >
+                    Fight {k + 1}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="mx-auto max-w-xl">
+              <Arena result={res.results[view]} mySide={view === 0 ? 0 : 1} />
+            </div>
+          </section>
+          <FightDetail r={res.results[view]} mySide={view === 0 ? 0 : 1} />
         </>
       )}
 
@@ -96,13 +150,13 @@ export default function BattleView({
   );
 }
 
-function FightDetail({ r }: { r: BattleResult }) {
-  const mine = r.fighters.filter((f) => f.side === 0).sort((a, b) => b.dealt - a.dealt);
-  const theirs = r.fighters.filter((f) => f.side === 1).sort((a, b) => b.dealt - a.dealt);
+function FightDetail({ r, mySide }: { r: BattleResult; mySide: 0 | 1 }) {
+  const mine = r.fighters.filter((f) => f.side === mySide).sort((a, b) => b.dealt - a.dealt);
+  const theirs = r.fighters.filter((f) => f.side !== mySide).sort((a, b) => b.dealt - a.dealt);
   const max = Math.max(1, ...r.fighters.map((f) => Math.max(f.dealt, f.taken)));
   return (
     <section className="rounded-2xl border border-line bg-panel p-4">
-      <h2 className="mb-2 font-display text-sm font-bold uppercase tracking-wider text-muted">Fight 1, hero by hero</h2>
+      <h2 className="mb-2 font-display text-sm font-bold uppercase tracking-wider text-muted">Hero by hero</h2>
       <div className="grid gap-4 lg:grid-cols-2">
         <UnitTable title="Your heroes" units={mine} max={max} />
         <UnitTable title="Their heroes" units={theirs} max={max} />
@@ -112,7 +166,7 @@ function FightDetail({ r }: { r: BattleResult }) {
           <h3 className="mb-1 text-xs uppercase tracking-wider text-muted">Who fell when</h3>
           <ol className="flex flex-wrap gap-1.5 text-xs">
             {r.timeline.map((e) => (
-              <li key={e.uid} className={`rounded-md px-2 py-1 ${e.side === 0 ? "bg-red-500/15 text-red-200" : "bg-emerald-500/15 text-emerald-200"}`}>
+              <li key={e.uid} className={`rounded-md px-2 py-1 ${e.side === mySide ? "bg-red-500/15 text-red-200" : "bg-emerald-500/15 text-emerald-200"}`}>
                 {e.t.toFixed(1)} s {e.name}
               </li>
             ))}

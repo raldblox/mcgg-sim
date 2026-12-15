@@ -7,6 +7,8 @@ import { HEROES, HERO_BY_ID } from "./heroes";
 type Raw = {
   hp: number[]; atk: number[]; as: number[]; range: number[]; mana0: number[]; mana: number[];
   skill: string; skillAttrs: Record<string, string[]>; cost: number;
+  /** Skill rows that only apply at 3★ even though the table lists them at every star (e.g. Nana's Kirin). */
+  threeStarOnly?: string[];
 };
 
 export type HeroStats = {
@@ -25,17 +27,19 @@ const RAW = (data as { heroes: Record<string, Raw> }).heroes;
 
 // Skill-attribute rows that are damage as a % of ATK. Others (speed buffs, lifesteal,
 // stun, shields, HP-based damage, damage increases) are effects, not hit damage.
-const NOT_DAMAGE = /atk bonus|speed|lifesteal|increase|reduction|shield|restor|chance|stun|duration|hp-based|strikes|immunity|bonus based/i;
+// Passive / per-hit / per-second rows are ongoing effects, not damage per cast.
+const NOT_DAMAGE = /basic|passive|per hit|per second|atk bonus|speed|lifesteal|increase|reduction|shield|restor|chance|stun|duration|hp-based|strikes|immunity|bonus based/i;
 const IS_DAMAGE = /bonus|dmg|damage/i;
 
 /** Skill damage per cast as % of ATK. Several damage rows are often separate or
  *  conditional parts of one skill, so the biggest row counts fully and the rest at half. */
 export const SKILL_EXTRA_ROWS = 0.5;
 
-function skillPct(attrs: Record<string, string[]>, star: number): number {
+function skillPct(attrs: Record<string, string[]>, star: number, threeStarOnly: string[] = []): number {
   const rows: number[] = [];
   for (const [label, vals] of Object.entries(attrs)) {
     if (!IS_DAMAGE.test(label) || NOT_DAMAGE.test(label)) continue;
+    if (star < 3 && threeStarOnly.includes(label)) continue;
     const v = vals[star - 1];
     if (typeof v === "string" && v.trim().endsWith("%")) rows.push(parseFloat(v) || 0);
   }
@@ -75,7 +79,7 @@ export function heroStats(heroId: string, star: number): HeroStats {
   const out: HeroStats = r
     ? {
         hp: r.hp[i], atk: r.atk[i], as: r.as[i], range: r.range[i], mana0: r.mana0[i], mana: r.mana[i],
-        skillPct: skillPct(r.skillAttrs, i + 1), skill: r.skill, estimated: false,
+        skillPct: skillPct(r.skillAttrs, i + 1, r.threeStarOnly), skill: r.skill, estimated: false,
       }
     : { ...estimate(HERO_BY_ID[heroId]?.cost ?? 1, i + 1), estimated: true };
   cache.set(key, out);

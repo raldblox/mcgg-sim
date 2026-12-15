@@ -121,6 +121,19 @@ Reference results (2★): SPECTRE+Mage+Balmond 700 (A at L10), Starbelle 6 board
 - UI is now three tabs: **Build** (board, Gallery-style hero table with search, sidebar: score, Strengths & weaknesses vs field, suggestions, synergies; blessings/commander under "options"), **Best lineups** (ranked field, optional "build around my heroes", Load / Battle / details), **Battle** (your board vs a field board, both sides, per-hero damage and death timeline). Boards over capacity are excluded from comparisons.
 - Known limits: no items, Go Go Cards, summons (Melissa's dolls, Chrono Wanderers), targeting beyond nearest enemy, or skill area beyond the splash rule. The field fills spare slots with individually strong 4–5 Gold units, so it is tougher than a real lobby where those are contested. Alpha and the Chrono Wanderers have estimated stats (not in the Gallery).
 
+## 5c. Owner rules and changes (2026-12-15, later)
+
+- **Say "capacity", not "level"** in the UI (the owner's term; code still uses `level`).
+- **Every lineup has a Magic Crystal (+1 synergy)** (`lib/crystal.ts`, `DEFAULT_CRYSTALS = 1`): 5 heroes + crystal = 6 of a synergy. The optimizer (`crystals` option), Fill, the field and the suggestions all place one; crystal-eligible synergies have a max tier ≥ 4 (in-game rule).
+- **Boards are built and judged at 2★.** 3★ is an option: `lib/stars.ts` lists "3★ contenders" (power gain × reachability by cost: 1–2 Gold realistic … 5 Gold very hard, 9 copies in the pool).
+- **Shadeweaver wind boosts the Shadeweaver and allies in front of it** in its column (`shadeReach`/`inShadeWind` in `score.ts`). Auto-arrange builds lanes: ranged Shadeweaver at the back, carry directly in front, a front-liner at the head.
+- **Default rows come from real ATK Range** (`heroRange` in `heroes.ts`): 1 → front, 2 → middle, 3+ → back.
+- **Positions are optimized by simulation** (`lib/position.ts`): hill climbing (swaps/moves, melee kept out of the back row) against the top 6 boards, both sides. "Best positions" button in Build; "Optimize positions" per board in Best lineups; applied to every field board in `npm run field`.
+- **Realistic costs:** `rarityCaps(capacity)` in `rules.ts` caps 4/5-Gold heroes (e.g. no 5-Gold below capacity 8, at most 3 at 10). Used by the field, calibration and Fill.
+- **Skill data fixes:** rows that only apply at 3★ but are listed at every star are marked `threeStarOnly` in `hero-stats.json` (Nana's Kirin, Popol's wolf pack). Basic/passive/per-hit/per-second rows don't count as per-cast damage. Before this, Nana's 2★ skill was double-counted (890% instead of 440%) and she appeared in every board.
+- **Field = a collection:** per synergy the best board + a variant without the first board's 3 strongest support heroes; near-duplicates dropped; capacities 3–10. Best lineups has Reroll (random support heroes held back), Regenerate, Build around my heroes.
+- **Battle:** Re-battle rolls crits and target ties (seeded); Run 50 battles gives win odds; the live arena replays recorded frames (`frames` in `BattleResult`).
+
 ## 6. Code map
 
 ```

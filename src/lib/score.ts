@@ -67,6 +67,23 @@ function soloDamage(atk: number, as: number, mana0: number, mana: number, skillP
   return atk * as * T + atk * (skillPct / 100) * casts;
 }
 
+/**
+ * Shadeweaver wind: it sweeps from each Shadeweaver's tile toward the enemy, so it boosts the
+ * Shadeweaver and the allies in front of it in the same column. Returns column -> back-most
+ * Shadeweaver row (allies with row <= that row in the column are in the wind).
+ */
+export function shadeReach(units: Unit[]): Map<number, number> {
+  const reach = new Map<number, number>();
+  for (const u of units) {
+    if (u.mountOf || !unitTraits(u).includes("Shadeweaver")) continue;
+    reach.set(u.col, Math.max(reach.get(u.col) ?? -1, u.row));
+  }
+  return reach;
+}
+
+export const inShadeWind = (u: Unit, reach: Map<number, number>) =>
+  reach.has(u.col) && u.row <= (reach.get(u.col) ?? -1);
+
 export function unitTraits(u: Unit): string[] {
   const h = HERO_BY_ID[u.heroId];
   const t = [...h.traits];
@@ -178,9 +195,8 @@ export function synergyState(l: Lineup): SynergyState {
 
   const fan = fighters.find((u) => u.lightstick);
   const mecha = mechaUnit(l);
-  const shadeCols = new Set(
-    fighters.filter((u) => unitTraits(u).includes("Shadeweaver")).map((u) => u.col),
-  );
+  const reach = shadeReach(fighters);
+  const shadeCols = new Set(reach.keys());
 
   const stats: Record<string, Stats> = {};
   for (const u of fighters) stats[u.uid] = zero();
@@ -202,7 +218,7 @@ export function synergyState(l: Lineup): SynergyState {
           case "members": hit = isMember; break;
           case "all": hit = true; break;
           case "fan": hit = u === fan && !isMember; break;
-          case "column": hit = shadeCols.has(u.col); break;
+          case "column": hit = inShadeWind(u, reach); break;
           case "mecha": hit = u === mecha; break;
           case "riders": hit = !!mounted; break;
         }
@@ -313,7 +329,7 @@ export function scoreLineup(l: Lineup): Score {
 
 /** Grade relative to what a strong board at this level usually reaches. */
 export function gradeFor(power: number, level: number): Score["grade"] {
-  const par = PAR_BY_LEVEL[Math.max(1, Math.min(11, level))] ?? 720;
+  const par = PAR_BY_LEVEL[Math.max(1, Math.min(11, level))] ?? 705;
   const r = power / par;
   if (r >= 1.15) return "S";
   if (r >= 0.95) return "A";
@@ -322,15 +338,15 @@ export function gradeFor(power: number, level: number): Score["grade"] {
   return "D";
 }
 
-// Par = 85% of the optimizer's best 2-star board at each level, from costs the shop offers there (npm run calibrate).
+// Par = 85% of the optimizer's best 2-star board per capacity: shop costs, rarity caps, 1 crystal (npm run calibrate).
 export const PAR_BY_LEVEL: Record<number, number> = {
-  1: 35, 2: 70, 3: 110, 4: 150, 5: 260, 6: 315, 7: 470, 8: 550, 9: 630, 10: 720, 11: 805,
+  1: 35, 2: 80, 3: 120, 4: 165, 5: 215, 6: 275, 7: 360, 8: 495, 9: 590, 10: 705, 11: 790,
 };
 
 function warnings(l: Lineup, active: ActiveSynergy[]): string[] {
   const w: string[] = [];
   const n = l.units.length;
-  if (n > l.level) w.push(`${n} heroes on a level-${l.level} board: you need ${n - l.level} more capacity.`);
+  if (n > l.level) w.push(`${n} heroes but capacity ${l.level}: you need ${n - l.level} more capacity.`);
   const guessed = [...new Set(l.units.filter((u) => heroStats(u.heroId, u.star).estimated).map((u) => HERO_BY_ID[u.heroId].name))];
   if (guessed.length) w.push(`Estimated stats (no in-game capture yet): ${guessed.join(", ")}.`);
   const has = (id: string) => l.units.some((u) => u.heroId === id);

@@ -1,7 +1,8 @@
 import { simulate, type BattleResult } from "./battle";
+import { CRYSTAL_SYNERGIES, DEFAULT_CRYSTALS, fillCrystals, withCrystal } from "./crystal";
 import { HEROES, HERO_BY_ID } from "./heroes";
 import { optimize } from "./optimize";
-import { maxShopCost } from "./rules";
+import { maxShopCost, rarityCaps } from "./rules";
 import { countSynergies, scoreLineup, unitBase, type Lineup } from "./score";
 import { autoArrange } from "./suggest";
 import { SYNERGIES, SYNERGY_BY_NAME } from "./synergies";
@@ -18,65 +19,153 @@ export function boardName(l: Lineup): string {
   return act.slice(0, 3).map((a) => `${a.name} ${a.tier!.n}`).join(" · ") || "No synergies";
 }
 
-/** The strongest board at this level that runs the given synergy as high as it can go. */
-export function archetype(
-  level: number,
-  synergy: string,
-  opts: { locked?: string[]; maxCost?: number; star?: 1 | 2 | 3 } = {},
-): Lineup | null {
+export type BuildOpts = {
+  locked?: string[];
+  banned?: string[];
+  maxCost?: number;
+  star?: 1 | 2 | 3;
+  crystals?: number;
+  /** Realistic 4/5-Gold counts for the capacity (default on). */
+  rarity?: boolean;
+};
+
+/** The strongest board at this capacity that runs the given synergy as high as it can go. */
+export function archetype(level: number, synergy: string, opts: BuildOpts = {}): Lineup | null {
   const maxCost = opts.maxCost ?? maxShopCost(level);
   const star = opts.star ?? 2;
+  const crystals = opts.crystals ?? DEFAULT_CRYSTALS;
+  const caps = opts.rarity === false ? undefined : rarityCaps(level);
+  const banned = new Set(opts.banned ?? []);
+  // A crystal on the focus synergy counts as one more member (only for synergies a crystal can offer).
+  const useCrystal = crystals > 0 && CRYSTAL_SYNERGIES.includes(synergy) ? 1 : 0;
   const syn = SYNERGY_BY_NAME[synergy];
   if (!syn) return null;
   const locked = [...new Set(opts.locked ?? [])];
-  const members = HEROES
-    .filter((h) => !h.special && h.cost <= maxCost && h.traits.includes(synergy))
+  const costCount = (ids: string[], c: number) => ids.filter((id) => HERO_BY_ID[id].cost === c).length;
+  const fits = (ids: string[], id: string) => {
+    const c = HERO_BY_ID[id].cost;
+    return !caps || !(c in caps) || costCount(ids, c) < caps[c];
+  };
+  // Members we may use, strongest first, respecting the rarity caps as we go.
+  const ranked = HEROES
+    .filter((h) => !h.special && h.cost <= maxCost && h.traits.includes(synergy) && !banned.has(h.id))
     .sort((a, b) =>
       unitBase({ uid: "x", heroId: b.id, star, row: 0, col: 0 }) -
       unitBase({ uid: "x", heroId: a.id, star, row: 0, col: 0 }));
+  const usable: string[] = [];
+  for (const h of ranked) if (fits([...locked, ...usable], h.id)) usable.push(h.id);
   const have = locked.filter((id) => HERO_BY_ID[id]?.traits.includes(synergy)).length;
   const room = level - locked.length + have;
-  const target = [...syn.tiers].reverse().find((t) => t.n <= Math.min(room, members.length));
+  const target = [...syn.tiers].reverse().find((t) => t.n <= Math.min(room + useCrystal, usable.length + have + useCrystal));
   if (!target || target.n < 2) return null;
+  const need = target.n - useCrystal;
   const lock = [...locked];
-  for (const m of members) {
-    if (lock.filter((id) => HERO_BY_ID[id].traits.includes(synergy)).length >= target.n) break;
-    if (!lock.includes(m.id)) lock.push(m.id);
+  for (const id of usable) {
+    if (lock.filter((x) => HERO_BY_ID[x].traits.includes(synergy)).length >= need) break;
+    if (!lock.includes(id)) lock.push(id);
   }
   const [top] = optimize({
-    level, locked: lock.slice(0, level), banned: [], bonus: {}, lightstickCounts: false,
-    star, includeSpecial: false, maxCost, beam: 10,
+    level, locked: lock.slice(0, level), banned: [...banned], bonus: {}, lightstickCounts: false,
+    star, includeSpecial: false, maxCost, beam: 10, maxByCost: caps,
   });
   if (!top) return null;
-  const l = autoArrange({ ...top.lineup, title: "" });
+  let l = top.lineup;
+  const count = countSynergies(l).find((a) => a.name === synergy)?.count ?? 0;
+  if (useCrystal && count < target.n) l = withCrystal(l, synergy) ?? l;
+  l = fillCrystals(l, crystals);
+  l = autoArrange({ ...l, title: "" });
   return { ...l, title: boardName(l) };
 }
 
-/** One board per synergy (plus the overall best), duplicates removed. */
-export function buildField(level: number, opts: { locked?: string[]; maxCost?: number } = {}): FieldBoard[] {
+const heroKey = (l: Lineup) => l.units.filter((u) => !u.mountOf).map((u) => u.heroId);
+
+/** True when two boards share all but at most one hero (near-duplicates). */
+function similar(a: Lineup, b: Lineup): boolean {
+  const A = new Set(heroKey(a));
+  const B = heroKey(b);
+  const shared = B.filter((id) => A.has(id)).length;
+  return shared >= Math.max(A.size, B.length) - 1;
+}
+
+// Deterministic RNG for rerolls.
+function rng(seed: number) {
+  let x = seed >>> 0 || 1;
+  return () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296);
+}
+
+/**
+ * A collection of different boards for a capacity: for each synergy, its best board plus a
+ * variant that avoids the first board's support heroes; near-duplicates are dropped.
+ * `seed` rerolls the collection: support heroes are randomly held back so other ones get used.
+ */
+export function buildField(level: number, opts: FieldOpts = {}): FieldBoard[] {
   const out: FieldBoard[] = [];
-  const seen = new Set<string>();
-  const push = (focus: string, l: Lineup | null) => {
-    if (!l) return;
-    const key = l.units.map((u) => u.heroId).sort().join(",");
-    if (seen.has(key)) return;
-    seen.add(key);
-    out.push({ id: `${level}-${focus}`, focus, lineup: l });
+  const gen = fieldSteps(level, opts, out);
+  while (!gen.next().done) { /* run every step */ }
+  return out;
+}
+
+export type FieldOpts = BuildOpts & { seed?: number; variants?: boolean };
+
+/** Same as buildField, but yields to the page between synergies and reports progress. */
+export async function buildFieldAsync(
+  level: number,
+  opts: FieldOpts = {},
+  onProgress?: (done: number, total: number) => void,
+  isCancelled?: () => boolean,
+): Promise<FieldBoard[] | null> {
+  const out: FieldBoard[] = [];
+  const gen = fieldSteps(level, opts, out);
+  const total = SYNERGIES.length;
+  let i = 0;
+  while (!gen.next().done) {
+    if (isCancelled?.()) return null;
+    onProgress?.(++i, total);
+    await new Promise((r) => setTimeout(r, 0));
+  }
+  return out;
+}
+
+function* fieldSteps(level: number, opts: FieldOpts, out: FieldBoard[]): Generator<void> {
+  const rand = opts.seed ? rng(opts.seed) : null;
+  const push = (focus: string, l: Lineup | null, tag = "") => {
+    if (!l || l.units.length < Math.min(level, 2)) return;
+    if (out.some((o) => similar(o.lineup, l))) return;
+    out.push({ id: `${level}-${focus}${tag}-${out.length}`, focus, lineup: { ...l, level } });
   };
   const maxCost = opts.maxCost ?? maxShopCost(level);
+  const caps = opts.rarity === false ? undefined : rarityCaps(level);
+  const crystals = opts.crystals ?? DEFAULT_CRYSTALS;
+  const rerollBans = (focus?: string) =>
+    rand
+      ? HEROES.filter((h) => !h.special && h.cost >= 2 && (!focus || !h.traits.includes(focus)) && rand() < 0.3).map((h) => h.id)
+      : [];
+
   const [best] = optimize({
-    level, locked: opts.locked ?? [], banned: [], bonus: {}, lightstickCounts: false,
-    star: 2, includeSpecial: false, maxCost, beam: 12,
+    level, locked: opts.locked ?? [], banned: [...(opts.banned ?? []), ...rerollBans()], bonus: {}, lightstickCounts: false,
+    star: 2, includeSpecial: false, maxCost, beam: 12, crystals, maxByCost: caps,
   });
   if (best) {
     const l = autoArrange(best.lineup);
     push("Highest power", { ...l, title: boardName(l) });
   }
+  yield;
   for (const s of SYNERGIES) {
     if (s.name === "Chrono Wanderer") continue;
-    push(s.name, archetype(level, s.name, opts));
+    const banned = [...(opts.banned ?? []), ...rerollBans(s.name)];
+    const first = archetype(level, s.name, { ...opts, banned });
+    push(s.name, first);
+    if (first && opts.variants !== false) {
+      // Variant: hold back the first board's three strongest support (non-focus) heroes.
+      const support = first.units
+        .filter((u) => !u.mountOf && !HERO_BY_ID[u.heroId].traits.includes(s.name) && !(opts.locked ?? []).includes(u.heroId))
+        .sort((a, b) => unitBase(b) - unitBase(a))
+        .slice(0, 3)
+        .map((u) => u.heroId);
+      push(s.name, archetype(level, s.name, { ...opts, banned: [...banned, ...support] }), "-alt");
+    }
+    yield;
   }
-  return out;
 }
 
 export type Record_ = { wins: number; draws: number; losses: number; games: number };

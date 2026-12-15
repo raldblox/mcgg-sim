@@ -31,7 +31,7 @@ export default function ScorePanel({
           {score.grade}
         </div>
         <div className="flex-1">
-          <p className="text-xs uppercase tracking-wider text-muted">Power · level {level}</p>
+          <p className="text-xs uppercase tracking-wider text-muted">Power · capacity {level}</p>
           <p className="font-display text-3xl font-black tabular-nums">{score.power}</p>
         </div>
       </div>

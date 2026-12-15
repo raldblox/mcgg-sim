@@ -73,7 +73,7 @@ export default function GalleryTable({
         className={`relative rounded-md p-0.5 transition ${used ? "ring-2 ring-gold" : "hover:bg-panel-2"} ${
           !matches(id) ? "opacity-15" : locked && !used ? "opacity-35" : ""
         }`}
-        title={`${h.name} · ${h.cost} Gold · ${h.traits.join(", ")}${odds !== null ? ` · ${odds}% shop odds at level ${level}` : ""}${
+        title={`${h.name} · ${h.cost} Gold · ${h.traits.join(", ")}${odds !== null ? ` · ${odds}% shop odds at capacity ${level}` : ""}${
           gain ? ` · +${gain} power` : ""
         }`}
         aria-label={`Add ${h.name}`}
@@ -101,7 +101,7 @@ export default function GalleryTable({
           className="w-48 rounded-md border border-line bg-panel-2 px-2 py-1 text-sm placeholder:text-muted"
         />
         <p className="text-[11px] text-muted">
-          In-game Gallery layout. Green = power gained. Faded = not in the shop at level {level}.
+          In-game Gallery layout. Green = power gained. Faded = not in the shop at capacity {level}.
         </p>
       </div>
       <div className="scroll-thin overflow-x-auto">
