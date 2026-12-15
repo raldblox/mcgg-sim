@@ -1,4 +1,8 @@
+import { HEROES } from "@/lib/heroes";
+import { MISSING_STATS, SKILL_EXTRA_ROWS } from "@/lib/heroStats";
 import { ASSUMPTIONS as A, PAR_BY_LEVEL } from "@/lib/score";
+
+const CAPTURED = HEROES.length - MISSING_STATS.length;
 import { SYNERGIES } from "@/lib/synergies";
 import Modal from "./Modal";
 
@@ -8,59 +12,61 @@ export default function HowItWorks({ onClose }: { onClose: () => void }) {
     <Modal title="How the score works" onClose={onClose}>
       <div className="space-y-4 text-sm leading-relaxed text-muted">
         <p className="rounded-lg bg-amber-500/10 p-3 text-amber-100">
-          This is a <b>synergy scorer, not a battle simulator</b>. The game doesn&apos;t publish hero HP for every
-          star level, its damage formula or how heroes pick targets, so no outside tool can predict who wins a fight.
-          Use the score to compare lineups, then test your top picks in a custom room.
+          This scores <b>team strength from real hero stats and synergies</b>; it is <b>not a battle simulator</b>. The
+          game doesn&apos;t publish its damage formula, how much mana attacks give, how heroes pick targets or how many
+          enemies a skill hits, so no outside tool can predict who wins a fight. Use the score to compare lineups,
+          then test your top picks in a custom room.
         </p>
 
         <section>
-          <h3 className="mb-1 font-semibold text-text">1. Every hero starts with a base value</h3>
+          <h3 className="mb-1 font-semibold text-text">1. Real hero stats from the game</h3>
           <p>
-            Cost weight ({Object.entries(A.costWeight).map(([k, v]) => `${k}g ${v}`).join(", ")}) × star weight
-            (1★ {A.starWeight[1]}, 2★ {A.starWeight[2]}, 3★ {A.starWeight[3]}).
+            HP, ATK, attack speed, range, mana and skill damage for each star level come from the in-game Hero
+            Details pages ({CAPTURED} of {HEROES.length} heroes captured). The rest use the median of heroes with the
+            same cost and are flagged as estimates: {MISSING_STATS.join(", ")}.
           </p>
         </section>
 
         <section>
-          <h3 className="mb-1 font-semibold text-text">2. Active synergy tiers turn into stat bonuses</h3>
+          <h3 className="mb-1 font-semibold text-text">2. Damage over one fight</h3>
           <p>
-            The published tier numbers (damage %, ATK %, attack speed, crit, penetration, DEF, shields, lifesteal,
-            mana) are applied to the heroes they affect: members, all allies, the Fan, a Shadeweaver&apos;s
-            column, the Mech Platform Titan or mounted riders.
+            Each hero deals basic attacks (ATK × attack speed) for a {A.fightSeconds}-second fight, plus skill casts.
+            Mana comes from attacks ({A.manaPerAttack} per attack, an assumption) and Stargazer mana per second; the
+            first cast uses Initial Mana Cap, later casts use Mana Cap. Skill damage is the skill&apos;s damage % of ATK;
+            when a skill lists several damage rows, the biggest counts fully and the others at{" "}
+            {SKILL_EXTRA_ROWS * 100}%, since they are often separate or conditional hits.
           </p>
           <p className="mt-1">
-            Estimates are used where the game gives no fixed number: {approx.join(", ")} (for example, Dragonslayer
-            assumes 2 Dragon Soul stacks). Defender&apos;s DEF counts 1.5× because it doubles for the first 20 seconds.
+            Synergy tiers then apply: damage %, ATK % (magic ATK counts fully for magic heroes, ¼ for others), attack
+            speed, crit (base crit damage +{A.baseCritDamage}%), penetration (+{A.penValue} = double), Bruiser
+            basic-attack bonus, Starbelle cheer (a % of the Fan&apos;s real ATK) and Frostrider mounts (a % of the
+            mount&apos;s ATK and {A.mountHpShare}% of its HP). Carries count ×{A.carryWeight} (they hold items); front,
+            middle and back rows attack for {A.offenseRowWeight.join(" / ")} of the fight.
           </p>
         </section>
 
         <section>
-          <h3 className="mb-1 font-semibold text-text">3. Offense and defense</h3>
+          <h3 className="mb-1 font-semibold text-text">3. Durability</h3>
           <p>
-            Offense multiplies damage %, ATK % (magic ATK counts fully for magic heroes, ¼ for others),
-            attack speed (×{A.attackSpeedValue}), crit (base crit damage +{A.baseCritDamage}%), penetration
-            (+{A.penValue} = double), mana (+{A.manaValue * 100}% per mana/s) and Bruiser bonuses. Carries count
-            {" "}{A.carryWeight}×; otherwise front, middle and back rows count {A.offenseRowWeight.join(" / ")}.
-          </p>
-          <p className="mt-1">
-            Defense multiplies Hybrid DEF (+100 = double), shields, damage reduction and heals. Front, middle and
-            back rows count {A.defenseRowWeight.join(" / ")}. A Frostrider mount adds its value to its rider.
+            Each hero&apos;s real HP, multiplied by Hybrid DEF (+100 = double), shields, damage reduction, heals and
+            lifesteal from synergies.
           </p>
         </section>
 
         <section>
           <h3 className="mb-1 font-semibold text-text">4. Power and grade</h3>
           <p>
-            Power = 10 × ({A.offShareOfPower} × offense + {A.defShareOfPower} × defense + {A.utilityValue} × utility).
-            The grade compares power with a par for your level, set at 85% of the best 2★ board the optimizer
-            finds (level 10 par: {PAR_BY_LEVEL[10]}). S ≥ 115% of par, A ≥ 95%, B ≥ 75%, C ≥ 55%.
+            Power grows with team damage × team durability (the square root of the product, so a board needs both),
+            plus economy and utility from synergies like Echomancer and Scavenger. The grade compares power with a
+            par for your level, set at 85% of the best 2★ board the optimizer finds from heroes the shop can roll at
+            that level (level 10 par: {PAR_BY_LEVEL[10]}). S ≥ 115% of par, A ≥ 95%, B ≥ 75%, C ≥ 55%.
           </p>
         </section>
 
         <section>
           <h3 className="mb-1 font-semibold text-text">What it doesn&apos;t cover</h3>
           <ul className="list-disc space-y-0.5 pl-5">
-            <li>Individual hero skills and stats beyond cost and star level</li>
+            <li>Skill effects that aren&apos;t damage (stuns, knock-ups, summons, healing allies), and how many enemies a skill hits</li>
             <li>Items and Go Go Cards. Commander skills are shown in the Commander panel with a rough fit check, but don&apos;t change power</li>
             <li>Targeting, movement, range and what your opponent is playing</li>
             <li>Contested heroes and how hard a lineup is to assemble</li>
@@ -68,7 +74,7 @@ export default function HowItWorks({ onClose }: { onClose: () => void }) {
         </section>
 
         <p className="border-t border-line pt-3 text-xs">
-          Season 8 data compiled from public community sources (mcggdb.com, December 2026). Fan-made and not
+          Hero stats and synergy numbers checked against the game client (patch 8.1, December 2026); some rules from public community sources (mcggdb.com). Fan-made and not
           affiliated with Moonton. Hero and synergy names belong to their owners.
         </p>
       </div>

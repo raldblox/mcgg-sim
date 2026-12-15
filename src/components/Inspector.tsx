@@ -1,6 +1,7 @@
 "use client";
 
 import { HERO_BY_ID } from "@/lib/heroes";
+import { heroStats } from "@/lib/heroStats";
 import { SYNERGIES } from "@/lib/synergies";
 import { unitTraits, type Unit, type UnitScore } from "@/lib/score";
 import HeroToken from "./HeroToken";
@@ -110,6 +111,8 @@ export default function Inspector({
         )}
       </div>
 
+      <StatLine heroId={unit.heroId} star={unit.star} />
+
       {score && (
         <p className="mt-3 rounded-lg bg-panel-2 px-3 py-2 text-xs text-muted">
           Synergies give {hero.name} <b className="text-text">×{score.offense.toFixed(2)}</b> offense and{" "}
@@ -121,6 +124,34 @@ export default function Inspector({
         Remove from board
       </button>
     </section>
+  );
+}
+
+function StatLine({ heroId, star }: { heroId: string; star: number }) {
+  const s = heroStats(heroId, star);
+  const cells: [string, string][] = [
+    ["HP", s.hp.toLocaleString()],
+    ["ATK", String(Math.round(s.atk))],
+    ["ATK Speed", String(s.as)],
+    ["Range", String(s.range)],
+    ["Mana", `${s.mana0} → ${s.mana}`],
+    ["Skill", s.skillPct ? `${Math.round(s.skillPct)}% ATK` : "utility"],
+  ];
+  return (
+    <div className="mt-3 rounded-lg bg-panel-2 px-3 py-2 text-xs">
+      <p className="mb-1 text-muted">
+        {star}★ stats {s.estimated ? "(estimated: not captured from the game yet)" : "from the game"}
+        {s.skill ? ` · ${s.skill}` : ""}
+      </p>
+      <dl className="grid grid-cols-3 gap-x-3 gap-y-1 sm:grid-cols-6">
+        {cells.map(([k, v]) => (
+          <div key={k}>
+            <dt className="text-muted">{k}</dt>
+            <dd className={`font-semibold tabular-nums ${s.estimated ? "text-amber-200" : "text-text"}`}>{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }
 

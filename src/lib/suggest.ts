@@ -1,6 +1,6 @@
 import { HEROES, HERO_BY_ID, defaultRow, type Hero } from "./heroes";
 import { arrange, newUid, optimize } from "./optimize";
-import { shopOdds } from "./rules";
+import { maxShopCost, shopOdds } from "./rules";
 import { countSynergies, scoreLineup, unitTraits, type Lineup, type Unit } from "./score";
 
 export type Move = {
@@ -141,7 +141,7 @@ export function autoArrange(l: Lineup): Lineup {
 /** Fill the empty slots with the strongest heroes, keeping everyone already on the board. */
 export function fillBoard(l: Lineup, opts: { maxCost?: number } = {}): Lineup | null {
   if (l.units.length >= l.level) return null;
-  const maxCost = opts.maxCost ?? Math.max(...[1, 2, 3, 4, 5].filter((c) => shopOdds(l.level, c) > 0));
+  const maxCost = opts.maxCost ?? maxShopCost(l.level);
   const [top] = optimize({
     level: l.level,
     locked: l.units.map((u) => u.heroId),

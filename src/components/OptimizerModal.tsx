@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { HERO_BY_ID } from "@/lib/heroes";
 import { optimize, type Suggestion } from "@/lib/optimize";
+import { maxShopCost } from "@/lib/rules";
 import { scoreLineup, type Lineup } from "@/lib/score";
 import { SYNERGY_BY_NAME } from "@/lib/synergies";
 import Modal from "./Modal";
@@ -20,7 +21,8 @@ export default function OptimizerModal({
   const [level, setLevel] = useState(lineup.level);
   const [keep, setKeep] = useState(lineup.units.length > 0);
   const [star, setStar] = useState<1 | 2 | 3>(2);
-  const [maxCost, setMaxCost] = useState(5);
+  // Default to what the shop can actually roll at this level.
+  const [maxCost, setMaxCost] = useState(maxShopCost(lineup.level));
   const [special, setSpecial] = useState(false);
   const [busy, setBusy] = useState(false);
   const [results, setResults] = useState<Suggestion[] | null>(null);
@@ -55,7 +57,7 @@ export default function OptimizerModal({
       <div className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
         <label className="flex flex-col gap-1">
           <span className="text-xs text-muted">Board size (level)</span>
-          <select value={level} onChange={(e) => setLevel(+e.target.value)} className="rounded-md border border-line bg-panel-2 px-2 py-2">
+          <select value={level} onChange={(e) => { setLevel(+e.target.value); setMaxCost(maxShopCost(+e.target.value)); }} className="rounded-md border border-line bg-panel-2 px-2 py-2">
             {Array.from({ length: 11 }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n}</option>)}
           </select>
         </label>

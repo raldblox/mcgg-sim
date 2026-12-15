@@ -59,3 +59,8 @@ export function slotChance(level: number, cost: number, heroesOfCost: number): n
   if (!heroesOfCost) return 0;
   return shopOdds(level, cost) / 100 / heroesOfCost;
 }
+
+/** Highest hero cost the shop can offer at this level. */
+export function maxShopCost(level: number): number {
+  return Math.max(...[1, 2, 3, 4, 5].filter((c) => shopOdds(level, c) > 0));
+}

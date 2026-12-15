@@ -1,4 +1,5 @@
 import { HERO_BY_ID, damageType, type Hero } from "./heroes";
+import { heroStats } from "./heroStats";
 import { SYNERGIES, type Mod, type Tier } from "./synergies";
 
 export const ROWS = 3;
@@ -36,26 +37,34 @@ export const emptyLineup = (): Lineup => ({
 
 // ---- Assumptions (shown in the app) --------------------------------------
 
+// Hero HP, ATK, attack speed, mana and skill damage % are real in-game numbers
+// (lib/heroStats.ts). These are the parts the game doesn't publish.
 export const ASSUMPTIONS = {
-  costWeight: { 1: 1, 2: 1.3, 3: 1.7, 4: 2.2, 5: 2.8, 7: 3.8 } as Record<number, number>,
-  starWeight: { 1: 1, 2: 1.6, 3: 3.2 } as Record<number, number>,
-  offenseRowWeight: [0.6, 0.9, 1.0],
-  defenseRowWeight: [1.0, 0.6, 0.35],
-  carryWeight: 2.0,
+  fightSeconds: 25, // a typical fight before one side falls (battles last up to 40 s)
+  manaPerAttack: 10, // mana gained per basic attack (not shown in game)
+  offenseRowWeight: [0.85, 0.95, 1.0], // front-liners fall first, so they attack for less of the fight
+  carryWeight: 1.25, // carries usually hold the items
   baseCritDamage: 50, // crits assumed to deal +50% before Deadeye
-  attackSpeedValue: 0.6,
   penValue: 200, // +200 pen = double damage
-  manaValue: 0.04, // per mana/s
-  offShareOfPower: 0.6,
-  defShareOfPower: 0.4,
-  utilityValue: 0.5,
+  mountHpShare: 80, // Frostrider: rider gains 80% of the mount's HP (in-game text)
+  powerScale: 0.00588, // keeps power in a familiar range; grades use par, so only ratios matter
 };
 
 const A = ASSUMPTIONS;
 
+/** One unit's strength on its own (damage over a fight × HP), used to rank units. */
 export function unitBase(u: Unit): number {
-  const h = HERO_BY_ID[u.heroId];
-  return (A.costWeight[h.cost] ?? 1) * (A.starWeight[u.star] ?? 1);
+  const st = heroStats(u.heroId, u.star);
+  return Math.sqrt(soloDamage(st.atk, st.as, st.mana0, st.mana, st.skillPct, 0) * st.hp) / 100;
+}
+
+/** Damage over one fight: basic attacks plus skill casts, before multipliers. */
+function soloDamage(atk: number, as: number, mana0: number, mana: number, skillPct: number, manaPerSec: number) {
+  const T = A.fightSeconds;
+  const manaRate = as * A.manaPerAttack + manaPerSec;
+  const tFirst = manaRate > 0 ? mana0 / manaRate : Infinity;
+  const casts = tFirst < T ? 1 + ((T - tFirst) * manaRate) / Math.max(1, mana) : 0;
+  return atk * as * T + atk * (skillPct / 100) * casts;
 }
 
 export function unitTraits(u: Unit): string[] {
@@ -192,68 +201,69 @@ export function scoreLineup(l: Lineup): Score {
 
   const units: UnitScore[] = [];
   let off = 0, def = 0, off0 = 0, def0 = 0;
+  const fanAtk = fan ? heroStats(fan.heroId, fan.star).atk : 0;
   for (const u of fighters) {
     const h = HERO_BY_ID[u.heroId];
     const s = stats[u.uid];
+    const st = heroStats(u.heroId, u.star);
     const base = unitBase(u);
     const mount = mountFor[u.uid];
+    const ms = mount ? heroStats(mount.heroId, mount.star) : null;
     const mountBase = mount ? unitBase(mount) : 0;
 
-    // Starbelle cheer: share of the Fan's ATK, relative to this hero's own.
-    if (s.cheer > 0 && fan) {
-      const ratio = Math.min(2, unitBase(fan) / base);
-      s.atk += s.cheer * (u === fan ? 1 : ratio);
-    }
-    // Frostrider: share of the mount's ATK.
-    if (s.mountShare > 0 && mount) s.atk += s.mountShare * (mountBase / base);
+    // Flat ATK from other units: Starbelle cheer (% of the Fan's ATK) and Frostrider mount share.
+    const flatAtk = (s.cheer > 0 && fan ? (s.cheer / 100) * fanAtk : 0) +
+      (s.mountShare > 0 && ms ? (s.mountShare / 100) * ms.atk : 0);
 
     const dtype = damageType(h);
     const atkPct = s.atk + (dtype === "magic" ? s.magic + s.phys * 0.25 : s.phys + s.magic * 0.25);
+    const atk = st.atk * (1 + atkPct / 100) + flatAtk;
+    const as = st.as * (1 + s.as / 100) * (1 + s.double / 100);
     const crit = Math.min(100, s.critC) / 100;
-    const offense =
+    const mult =
       (1 + s.dmg / 100) *
-      (1 + atkPct / 100) *
-      (1 + (s.as / 100) * A.attackSpeedValue) *
       (1 + crit * ((A.baseCritDamage + s.critD) / 100)) *
-      (1 + s.pen / A.penValue) *
-      (1 + (s.basic / 100) * 0.4) *
-      (1 + (s.double / 100) * 0.4) *
-      (1 + s.mana * A.manaValue) *
-      (1 + (s.ls / 100) * 0.2);
-    const defense =
+      (1 + s.pen / A.penValue);
+    // Bruiser's basic-attack bonus applies to the basic part only.
+    const T = A.fightSeconds;
+    const basicShare = (st.atk * st.as * T) / Math.max(1, soloDamage(st.atk, st.as, st.mana0, st.mana, st.skillPct, 0));
+    const dmg = soloDamage(atk, as, st.mana0, st.mana, st.skillPct, s.mana) * mult * (1 + (basicShare * s.basic) / 100);
+    const dmg0 = soloDamage(st.atk, st.as, st.mana0, st.mana, st.skillPct, 0);
+
+    const hp = st.hp + (ms ? (A.mountHpShare / 100) * ms.hp : 0);
+    const dmult =
       (1 + s.def / 100) *
       (1 + s.shield / 100) /
       (1 - Math.min(80, s.dr) / 100) *
       (1 + (s.heal / 100) * 0.5) *
       (1 + (s.ls / 100) * 0.4);
 
-    const ow = u.carry ? A.carryWeight : A.offenseRowWeight[u.row] ?? 1;
-    const dw = A.defenseRowWeight[u.row] ?? 0.5;
-    off += base * ow * offense;
-    off0 += base * ow;
-    def += (base + mountBase) * dw * defense;
-    def0 += (base + mountBase) * dw;
+    const ow = (u.carry ? A.carryWeight : 1) * (A.offenseRowWeight[u.row] ?? 1);
+    off += dmg * ow;
+    off0 += dmg0 * ow;
+    def += hp * dmult;
+    def0 += hp;
 
     units.push({
-      uid: u.uid, hero: h, base, offense, defense, stats: s,
+      uid: u.uid, hero: h, base, offense: dmg / Math.max(1, dmg0), defense: dmult, stats: s,
       role: u.carry ? "carry" : u.row === 0 ? "front" : u.row === 1 ? "mid" : "back",
     });
     if (mount) {
       units.push({
         uid: mount.uid, hero: HERO_BY_ID[mount.heroId], base: mountBase,
-        offense: 1, defense, stats: zero(), role: "mount",
+        offense: 1, defense: dmult, stats: zero(), role: "mount",
       });
     }
   }
 
-  const raw = off * A.offShareOfPower + def * A.defShareOfPower + utility * A.utilityValue;
-  const power = Math.round(raw * 10);
+  // Team strength grows with damage × durability (Lanchester-style), plus non-combat value.
+  const power = Math.round(A.powerScale * Math.sqrt(off * def) * (1 + utility / 100));
 
   return {
     power,
     grade: gradeFor(power, l.level),
-    offense: Math.round(off * 10),
-    defense: Math.round(def * 10),
+    offense: Math.round(off / 100), // team damage over one fight, in hundreds
+    defense: Math.round(def / 100), // team effective HP, in hundreds
     utility,
     offenseGain: off0 ? off / off0 : 1,
     defenseGain: def0 ? def / def0 : 1,
@@ -265,7 +275,7 @@ export function scoreLineup(l: Lineup): Score {
 
 /** Grade relative to what a strong board at this level usually reaches. */
 export function gradeFor(power: number, level: number): Score["grade"] {
-  const par = PAR_BY_LEVEL[Math.max(1, Math.min(11, level))] ?? 670;
+  const par = PAR_BY_LEVEL[Math.max(1, Math.min(11, level))] ?? 720;
   const r = power / par;
   if (r >= 1.15) return "S";
   if (r >= 0.95) return "A";
@@ -274,15 +284,17 @@ export function gradeFor(power: number, level: number): Score["grade"] {
   return "D";
 }
 
-// Par = 85% of the optimizer's best 2-star board at each level (scripts/score-check.ts).
+// Par = 85% of the optimizer's best 2-star board at each level, from costs the shop offers there (npm run calibrate).
 export const PAR_BY_LEVEL: Record<number, number> = {
-  1: 60, 2: 130, 3: 190, 4: 250, 5: 320, 6: 380, 7: 455, 8: 535, 9: 580, 10: 670, 11: 730,
+  1: 35, 2: 70, 3: 110, 4: 150, 5: 260, 6: 315, 7: 470, 8: 550, 9: 635, 10: 720, 11: 810,
 };
 
 function warnings(l: Lineup, active: ActiveSynergy[]): string[] {
   const w: string[] = [];
   const n = l.units.length;
   if (n > l.level) w.push(`${n} heroes on a level-${l.level} board: you need ${n - l.level} more capacity.`);
+  const guessed = [...new Set(l.units.filter((u) => heroStats(u.heroId, u.star).estimated).map((u) => HERO_BY_ID[u.heroId].name))];
+  if (guessed.length) w.push(`Estimated stats (no in-game capture yet): ${guessed.join(", ")}.`);
   const has = (id: string) => l.units.some((u) => u.heroId === id);
   const tierOf = (name: string) => active.find((a) => a.name === name)?.tier?.n ?? 0;
   if (has("alpha") && tierOf("SPECTRE") < 6) w.push("Alpha is only unlocked at SPECTRE 6.");

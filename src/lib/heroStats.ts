@@ -1,0 +1,85 @@
+import data from "../data/s8/hero-stats.json";
+import { HEROES, HERO_BY_ID } from "./heroes";
+
+// Real per-star stats from the in-game Hero Details pages (see src/data/s8/hero-stats.json).
+// Heroes not captured yet get the median of captured heroes with the same cost, marked `estimated`.
+
+type Raw = {
+  hp: number[]; atk: number[]; as: number[]; range: number[]; mana0: number[]; mana: number[];
+  skill: string; skillAttrs: Record<string, string[]>; cost: number;
+};
+
+export type HeroStats = {
+  hp: number;
+  atk: number; // Hybrid ATK (the game lists Physical and Magic ATK as the same number)
+  as: number; // attacks per second
+  range: number;
+  mana0: number; // mana for the first cast
+  mana: number; // mana for each later cast
+  skillPct: number; // summed damage % of the skill's damage rows, of ATK
+  skill?: string;
+  estimated: boolean;
+};
+
+const RAW = (data as { heroes: Record<string, Raw> }).heroes;
+
+// Skill-attribute rows that are damage as a % of ATK. Others (speed buffs, lifesteal,
+// stun, shields, HP-based damage, damage increases) are effects, not hit damage.
+const NOT_DAMAGE = /atk bonus|speed|lifesteal|increase|reduction|shield|restor|chance|stun|duration|hp-based|strikes|immunity|bonus based/i;
+const IS_DAMAGE = /bonus|dmg|damage/i;
+
+/** Skill damage per cast as % of ATK. Several damage rows are often separate or
+ *  conditional parts of one skill, so the biggest row counts fully and the rest at half. */
+export const SKILL_EXTRA_ROWS = 0.5;
+
+function skillPct(attrs: Record<string, string[]>, star: number): number {
+  const rows: number[] = [];
+  for (const [label, vals] of Object.entries(attrs)) {
+    if (!IS_DAMAGE.test(label) || NOT_DAMAGE.test(label)) continue;
+    const v = vals[star - 1];
+    if (typeof v === "string" && v.trim().endsWith("%")) rows.push(parseFloat(v) || 0);
+  }
+  if (!rows.length) return 0;
+  rows.sort((x, y) => y - x);
+  return rows[0] + rows.slice(1).reduce((t, x) => t + x * SKILL_EXTRA_ROWS, 0);
+}
+
+const median = (xs: number[]) => {
+  const s = [...xs].sort((a, b) => a - b);
+  return s.length ? s[Math.floor(s.length / 2)] : 0;
+};
+
+function estimate(cost: number, star: number): Omit<HeroStats, "estimated" | "skill"> {
+  const peers = Object.values(RAW).filter((r) => r.cost === Math.min(5, cost));
+  const i = star - 1;
+  const boost = cost === 7 ? 1.4 : 1; // Alpha (7 Gold) sits above the 5-Gold heroes
+  return {
+    hp: median(peers.map((p) => p.hp[i])) * boost,
+    atk: median(peers.map((p) => p.atk[i])) * boost,
+    as: median(peers.map((p) => p.as[i])),
+    range: median(peers.map((p) => p.range[i])),
+    mana0: median(peers.map((p) => p.mana0[i])),
+    mana: median(peers.map((p) => p.mana[i])),
+    skillPct: median(peers.map((p) => skillPct(p.skillAttrs, star))),
+  };
+}
+
+const cache = new Map<string, HeroStats>();
+
+export function heroStats(heroId: string, star: number): HeroStats {
+  const key = `${heroId}:${star}`;
+  const hit = cache.get(key);
+  if (hit) return hit;
+  const r = RAW[heroId];
+  const i = Math.max(1, Math.min(3, star)) - 1;
+  const out: HeroStats = r
+    ? {
+        hp: r.hp[i], atk: r.atk[i], as: r.as[i], range: r.range[i], mana0: r.mana0[i], mana: r.mana[i],
+        skillPct: skillPct(r.skillAttrs, i + 1), skill: r.skill, estimated: false,
+      }
+    : { ...estimate(HERO_BY_ID[heroId]?.cost ?? 1, i + 1), estimated: true };
+  cache.set(key, out);
+  return out;
+}
+
+export const MISSING_STATS = HEROES.filter((h) => !RAW[h.id]).map((h) => h.name);

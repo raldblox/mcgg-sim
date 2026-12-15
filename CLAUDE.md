@@ -99,27 +99,19 @@ The owner (GitHub `raldblox`, based in the Philippines) plays MCGG with the **Ch
 
 ## 5. How scoring works (read before touching `lib/score.ts`)
 
-1. **Base value per hero** = `costWeight[cost] × starWeight[star]` (cost 1→1, 2→1.3, 3→1.7, 4→2.2, 5→2.8, 7→3.8; star 1→1, 2→1.6, 3→3.2).
-2. **Counting:** unique heroes per synergy plus crystal traits plus `bonus`. A Fan is optionally counted as a Starbelle. The highest reached tier applies.
-3. **Mods** from active tiers apply to targets: `members`, `all`, `fan`, `column` (Shadeweaver columns), `mecha`, `riders`. A rider also counts as a member of its mount's synergies.
-4. **Per-hero multipliers:**
-   - Offense = (1+dmg%) × (1+ATK%) × (1+AS%×0.6) × crit factor (base crit damage +50%) × (1+pen/200) × Bruiser factors × (1+mana×0.04) × lifesteal factor. Magic ATK counts fully for magic heroes and ¼ for physical ones (and the reverse for physical ATK).
-   - Cheer: Starbelles get `cheer% × min(2, fanBase/unitBase)` ATK; the Fan gets `cheer%` itself.
-   - Frostrider mount share: rider ATK += `share% × mountBase/riderBase`.
-   - Defense = (1+DEF/100) × (1+shield%) / (1−DR%) × heal factor × lifesteal factor.
-5. **Row weights:** offense front/mid/back = 0.6/0.9/1.0, carries 2.0; defense = 1.0/0.6/0.35. A mount adds its base to the rider's defense.
-6. **Power** = 10 × (0.6×offense + 0.4×defense + 0.5×utility). Utility covers economy, items and crowd control from tiers such as Echomancer and Scavenger.
-7. **Grade** compares power with `PAR_BY_LEVEL` (85% of the optimizer's best 2★ board at that level): S ≥ 115%, A ≥ 95%, B ≥ 75%, C ≥ 55%, else D. **If you change weights or synergy data, recalibrate par** with `npm run calibrate` and paste its output into `PAR_BY_LEVEL`.
+Since 2026-12-15 the score uses **real per-star hero stats** from the in-game Hero Details pages (`src/data/s8/hero-stats.json`, read by `lib/heroStats.ts`). 45 of 56 heroes are captured; the rest (Vale, Irithel, Edith, Ling, Lucy, Balmond, Melissa, Alpha, Bane, Gatotkaca, Moskov) use the median of same-cost heroes, are flagged `estimated`, and trigger a warning. Capture their detail pages to replace the estimates.
 
-Sanity results at calibration (level 10, 2★): SPECTRE+Mage+Balmond ≈ 677 (A), Starbelle 6 board ≈ 530–554 (B), random junk ≈ 345 (D). The optimizer's unconstrained level-10 best was Mage 6 + Shadeweaver 3.
+1. **Per hero:** HP, Hybrid ATK (the game shows Physical = Magic ATK), attack speed, Initial Mana Cap (first cast), Mana Cap (later casts), skill damage %. Skill % = biggest damage row + 50% of other damage rows (`SKILL_EXTRA_ROWS`); rows that are buffs, shields, stuns or HP-based are excluded by regex in `heroStats.ts`.
+2. **Damage over one fight** (`ASSUMPTIONS.fightSeconds` = 25 s): ATK × attack speed × T, plus casts × ATK × skill %. Mana: `manaPerAttack` = 10 per attack (assumption) + Stargazer mana/s.
+3. **Synergy mods** (unchanged `synergies.ts`, checked against the in-game guide) multiply ATK, attack speed (incl. Bruiser double hit), damage %, crit, penetration; Starbelle cheer adds a % of the Fan's real ATK; Frostrider adds a % of the mount's ATK and 80% of its HP.
+4. **Durability** = HP × (1+DEF/100) × (1+shield%) / (1−DR) × heal and lifesteal factors.
+5. **Weights:** carries ×1.25 (items); front/mid/back attack for 0.85/0.95/1.0 of the fight.
+6. **Power** = `powerScale` × √(team damage × team durability) × (1 + utility/100). `powerScale` only sets the number range (SPECTRE reference board ≈ 700).
+7. **Grade** compares power with `PAR_BY_LEVEL` = 85% of the optimizer's best 2★ board per level, **using only costs the shop offers at that level** (`maxShopCost`). Recalibrate with `npm run calibrate` after any data or weight change and paste the output.
 
-**Known scoring biases to address:**
-- High-cost heroes dominate because base value scales with cost. The optimizer therefore under-values cheap, synergy-dense boards.
-- Hero skills are not modelled at all, so two 5-Gold heroes score the same before synergies.
-- Contested-hero risk and how hard a lineup is to assemble aren't modelled.
-- Starbelle cheer and Frostrider share use cost-based ATK proxies, not real ATK.
+Reference results (2★): SPECTRE+Mage+Balmond 700 (A at L10), Starbelle 6 board 620 (B), random junk 455 (C). The optimizer, the Fill button and the optimizer dialog default to the shop's max cost for the level.
 
----
+**Known limits:** skill effects that aren't damage (stuns, knock-ups, summons, ally heals), skill target counts, items, Go Go Cards, positioning beyond row weights and Shadeweaver columns, and the mana-per-attack value are not modelled or are assumptions. Next step to make it "really work": log real fights (board vs board, result) and fit `fightSeconds`, `manaPerAttack`, `SKILL_EXTRA_ROWS` and the weights to them.
 
 ## 6. Code map
 
