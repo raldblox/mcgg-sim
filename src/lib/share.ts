@@ -1,5 +1,6 @@
 import { COMMANDERS, commanderIndex } from "./commanders";
 import { HEROES, heroIndex } from "./heroes";
+import { ITEMS, itemIndex } from "./items";
 import { SYNERGY_NAMES } from "./synergies";
 import type { Lineup, Unit } from "./score";
 
@@ -14,6 +15,7 @@ type Packed = {
   b: [number, number][];
   f: number;
   c?: [number, number];
+  it?: [number, number[]][]; // items: [unit index, item indices]
 };
 
 const toB64 = (s: string) =>
@@ -44,6 +46,10 @@ export function encodeLineup(l: Lineup): string {
       .map(([k, n]) => [SYNERGY_NAMES.indexOf(k), n]),
     f: l.lightstickCounts ? 1 : 0,
   };
+  const it: [number, number[]][] = l.units
+    .map((u, i): [number, number[]] => [i, (u.items ?? []).map(itemIndex).filter((x) => x >= 0)])
+    .filter(([, xs]) => xs.length);
+  if (it.length) p.it = it;
   const ci = l.commander ? commanderIndex(l.commander.id) : -1;
   if (ci >= 0) p.c = [ci, l.commander!.level];
   return "1." + toB64(JSON.stringify(p));
@@ -73,6 +79,10 @@ export function decodeLineup(code: string): Lineup | null {
         };
       })
       .filter((u): u is Unit => !!u);
+    for (const [i, xs] of p.it ?? []) {
+      const u = units.find((x) => x.uid === uids[i]);
+      if (u) u.items = xs.map((x) => ITEMS[x]?.id).filter((x): x is string => !!x);
+    }
     const bonus: Record<string, number> = {};
     for (const [s, n] of p.b ?? []) if (SYNERGY_NAMES[s]) bonus[SYNERGY_NAMES[s]] = n;
     return {

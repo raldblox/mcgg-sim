@@ -1,0 +1,296 @@
+{
+ "source": "In-game Gallery > Equipment (Basic), captured 2026-12-15; effects hand-mapped to numbers. Passives marked 'not modelled' or 'approximated' are partial.",
+ "items": [
+  {
+   "id": "inspire-burning-will",
+   "name": "Inspire \u2013 Burning Will",
+   "section": "Basic",
+   "fx": {
+    "as": 25
+   },
+   "note": "ATK Speed 15/20/25/30% by stage (25% used)"
+  },
+  {
+   "id": "purify-dragonblood-ritual",
+   "name": "Purify \u2013 Dragonblood Ritual",
+   "section": "Basic",
+   "fx": {
+    "as": 20
+   },
+   "note": "Control immunity for the first 30s (not modelled)"
+  },
+  {
+   "id": "revitalize-sacred-offering",
+   "name": "Revitalize \u2013 Sacred Offering",
+   "section": "Basic",
+   "fx": {
+    "heal": 50
+   },
+   "note": "Below 50% HP: restore 10% HP per second for 5s"
+  },
+  {
+   "id": "retribution-azure-hunt",
+   "name": "Retribution \u2013 Azure Hunt",
+   "section": "Basic",
+   "fx": {
+    "adjDmg": 20
+   },
+   "note": "+10/15/20/25% DMG to self and adjacent allies (20% used)"
+  },
+  {
+   "id": "inspire-thunderous-will",
+   "name": "Inspire \u2013 Thunderous Will",
+   "section": "Basic",
+   "fx": {
+    "adjAs": 15
+   },
+   "note": "+10/12/15/20% ATK Speed to self and adjacent allies (15% used)"
+  },
+  {
+   "id": "aegis-ember-fortress",
+   "name": "Aegis \u2013 Ember Fortress",
+   "section": "Basic",
+   "fx": {
+    "shield": 30
+   },
+   "note": "Shield equal to 30% HP at battle start"
+  },
+  {
+   "id": "aegis-azure-guardian",
+   "name": "Aegis \u2013 Azure Guardian",
+   "section": "Basic",
+   "fx": {
+    "adjShield": 20
+   },
+   "note": "Shield equal to 20% HP to self and adjacent allies"
+  },
+  {
+   "id": "demon-hunter-sword",
+   "name": "Demon Hunter Sword",
+   "section": "Physical",
+   "fx": {
+    "as": 10,
+    "hpHit": 2
+   },
+   "note": "Basic ATKs deal 2% of the target's Max HP"
+  },
+  {
+   "id": "war-axe",
+   "name": "War Axe",
+   "section": "Physical",
+   "fx": {
+    "phys": 10,
+    "ls": 15,
+    "def": 10
+   },
+   "note": "Spell Vamp 15%; up to +20 Hybrid DEF while fighting (10 used)"
+  },
+  {
+   "id": "sea-halberd",
+   "name": "Sea Halberd",
+   "section": "Physical",
+   "fx": {
+    "phys": 15,
+    "pen": 40
+   },
+   "note": "+40% Physical Penetration"
+  },
+  {
+   "id": "blade-of-despair",
+   "name": "Blade of Despair",
+   "section": "Physical",
+   "fx": {
+    "phys": 20,
+    "dmg": 12
+   },
+   "note": "+25% DMG vs targets below 50% HP (about half the time)"
+  },
+  {
+   "id": "berserkers-fury",
+   "name": "Berserker's Fury",
+   "section": "Physical",
+   "fx": {
+    "phys": 10,
+    "critC": 20,
+    "critD": 40
+   },
+   "note": ""
+  },
+  {
+   "id": "divine-glaive",
+   "name": "Divine Glaive",
+   "section": "Magic",
+   "fx": {
+    "magic": 25,
+    "pen": 40
+   },
+   "note": "+40% Magic Penetration"
+  },
+  {
+   "id": "glowing-wand",
+   "name": "Glowing Wand",
+   "section": "Magic",
+   "fx": {
+    "magic": 15,
+    "hpHit": 1
+   },
+   "note": "Skill burn: 2.5% Max HP over 3s (approximated per hit)"
+  },
+  {
+   "id": "holy-crystal",
+   "name": "Holy Crystal",
+   "section": "Magic",
+   "fx": {
+    "magic": 20,
+    "skill": 10
+   },
+   "note": "+10% Skill DMG"
+  },
+  {
+   "id": "thunder-belt",
+   "name": "Thunder Belt",
+   "section": "Defense",
+   "fx": {
+    "def": 20,
+    "hpHit": 2.5
+   },
+   "note": "Every 3s the next Basic ATK deals 8% of own Max HP (approximated)"
+  },
+  {
+   "id": "antique-cuirass",
+   "name": "Antique Cuirass",
+   "section": "Defense",
+   "fx": {
+    "hp": 10,
+    "dr": 10
+   },
+   "note": "Attackers lose Hybrid ATK when hitting the carrier (not modelled)"
+  },
+  {
+   "id": "blade-armor",
+   "name": "Blade Armor",
+   "section": "Defense",
+   "fx": {
+    "def": 25
+   },
+   "note": "+50 Physical DEF; reflects 30% of basic-attack DMG (not modelled)"
+  },
+  {
+   "id": "dominance-ice",
+   "name": "Dominance Ice",
+   "section": "Defense",
+   "fx": {
+    "def": 25,
+    "hp": 10
+   },
+   "note": "+50 Magic DEF; slows nearby enemies' ATK Speed (not modelled)"
+  },
+  {
+   "id": "ancient-wrath",
+   "name": "Ancient Wrath",
+   "section": "Defense",
+   "fx": {
+    "hp": 15,
+    "def": 20
+   },
+   "note": "Taunts nearby enemies; +10 Hybrid DEF per taunted enemy (2 used)"
+  },
+  {
+   "id": "raging-cloak",
+   "name": "Raging Cloak",
+   "section": "Defense",
+   "fx": {
+    "hp": 20
+   },
+   "note": ""
+  },
+  {
+   "id": "winter-crown",
+   "name": "Winter Crown",
+   "section": "Hybrid ATK",
+   "fx": {
+    "atk": 10,
+    "hp": 10,
+    "heal": 10
+   },
+   "note": "Freezes and restores HP when about to die"
+  },
+  {
+   "id": "feline-blade",
+   "name": "Feline Blade",
+   "section": "Hybrid ATK",
+   "fx": {
+    "atk": 15,
+    "hp": 10
+   },
+   "note": "Transforms the highest-star enemy at battle start (not modelled)"
+  },
+  {
+   "id": "purple-buff",
+   "name": "Purple Buff",
+   "section": "Hybrid ATK",
+   "fx": {
+    "atk": 10,
+    "manaCast": 10
+   },
+   "note": "+10 Mana after casting"
+  },
+  {
+   "id": "horn-of-prosperity",
+   "name": "Horn of Prosperity",
+   "section": "Hybrid ATK",
+   "fx": {
+    "as": 15
+   },
+   "note": "Economy: gold and equipment if the carrier survives"
+  },
+  {
+   "id": "skywrath-spear",
+   "name": "Skywrath Spear",
+   "section": "Hybrid ATK",
+   "fx": {
+    "atk": 15,
+    "dmg": 8
+   },
+   "note": "Lightning bolts 8s after battle start (approximated)"
+  },
+  {
+   "id": "great-dragon-spear",
+   "name": "Great Dragon Spear",
+   "section": "Hybrid ATK",
+   "fx": {
+    "extraAtk": 40
+   },
+   "note": "20% chance per Basic ATK of 2 extra ATKs"
+  },
+  {
+   "id": "hunting-scythe",
+   "name": "Hunting Scythe",
+   "section": "Hybrid ATK",
+   "fx": {
+    "atk": 20,
+    "dmg": 10
+   },
+   "note": "Hunts Rage-marked enemies (approximated)"
+  },
+  {
+   "id": "divine-nuo-mask",
+   "name": "Divine Nuo Mask",
+   "section": "Hybrid ATK",
+   "fx": {
+    "atk": 20,
+    "hp": 20
+   },
+   "note": "Gains the Altar's Role bonus (not modelled)"
+  },
+  {
+   "id": "chous-sash",
+   "name": "Chou's Sash",
+   "section": "Commander",
+   "fx": {
+    "atk": 50
+   },
+   "note": "Chou's Power Card exclusive: +50% Hybrid ATK"
+  }
+ ]
+}

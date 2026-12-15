@@ -29,6 +29,7 @@ import SuggestPanel from "./SuggestPanel";
 import SynergyPanel from "./SynergyPanel";
 import SynergyStrip from "./SynergyStrip";
 import PositionReport from "./PositionReport";
+import ItemSuggestions from "./ItemSuggestions";
 import ThreeStarList from "./ThreeStarList";
 
 const STORAGE_KEY = "ll-lineup-v1";
@@ -493,6 +494,7 @@ export default function Builder() {
               positionBusy={posBusy}
             onFill={fill}
             />
+            <ItemSuggestions lineup={lineup} />
             <ThreeStarList lineup={lineup} />
             <SynergyPanel active={score.active} />
           </aside>

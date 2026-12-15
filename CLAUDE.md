@@ -152,7 +152,12 @@ Reference results (2★): SPECTRE+Mage+Balmond 700 (A at L10), Starbelle 6 board
 1. **Sparring set** (`sparringSet`): the 5 strongest boards plus boards chosen to cover other synergies and threats (divers, leapers, crowd bombardment, sky/spread hitters) — 12 opponents (8 for Auto-position).
 2. **Starting formations** (`startFormations`): your layout (if legal), rule-based, mirrored, carries in the centre, tanks stacked left/right, spread corners, 2 random legal layouts. Each is hill-climbed (45 steps; 25 for Auto) under the formation rules against the sparring set, both sides.
 3. **Validation** (`check`): the 3 best candidates and your layout fight the **whole collection** (both sides) and 4 randomized-crit fights per sparring opponent. Combined score = 0.6 × collection win + 0.4 × randomized win (+ core survival tiebreak). Applied only if it beats yours by > 0.01, or if your layout breaks the formation rules.
-4. **Position report** panel under the board: before/after for collection win, randomized win and core survival; which collection boards it got better/worse against; winning formation; fights run (~6,000, ~4 s); Undo. `position.ts`'s simpler `optimizePositions` is still used by `npm run field`.
+4. **Position report** panel under the board: before/after for collection win, randomized win and core survival; which collection boards it got better/worse against; winning formation; fights run (~6,000, ~4 s); Undo. `npm run field` now positions every collection board with this same method (one process per capacity in parallel via `scripts/field-parallel.mjs`, then merged; `node --import tsx scripts/build-field.ts 9,10 out.json` builds single capacities).
+
+## 5g. Items = suggestions only (owner: "just suggest items, not on the actual lineup")
+
+- `src/data/s8/items.json` (30 combat items from the in-game Equipment pages, effects hand-mapped; notes say what's approximated or not modelled) and `lib/items.ts`. Item effects exist in the score and simulator (`combatProfiles`: ATK/ATK Speed/crit/DEF/DR/lifesteal/shield/HP; penetration vs DEF, skill DMG, mana after cast, % max-HP on basics; adjacency items reach left/right neighbours) so suggestions are measured with real numbers.
+- **Never applied**: boards, Best lineups, the field, rankings and positioning are item-free. The Build sidebar's "Item suggestions" card runs `autoItems` on a copy: `itemCount(capacity)` items (1 at 3–4 … 8 at 11), each next item where it adds most power, max 3 per hero, never the same item twice on a hero (unique passives). Chou's Sash only with Chou as commander. Share links can carry items (`it`) but the UI doesn't set them.
 
 ## 6. Code map
 

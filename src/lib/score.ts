@@ -1,5 +1,6 @@
 import { HERO_BY_ID, damageType, type Hero } from "./heroes";
 import { heroStats } from "./heroStats";
+import { itemEffects } from "./items";
 import { SYNERGIES, type Mod, type Tier } from "./synergies";
 
 export const ROWS = 3;
@@ -16,6 +17,7 @@ export type Unit = {
   mecha?: boolean;
   crystal?: string; // extra synergy from a Magic Crystal or blessing
   mountOf?: string; // uid of the rider this unit carries (same tile)
+  items?: string[]; // equipment ids (lib/items.ts)
 };
 
 export type Lineup = {
@@ -47,6 +49,8 @@ export const ASSUMPTIONS = {
   baseCritDamage: 50, // crits assumed to deal +50% before Deadeye
   penValue: 200, // +200 pen = double damage
   mountHpShare: 80, // Frostrider: rider gains 80% of the mount's HP (in-game text)
+  itemPenValue: 0.25, // +100% penetration from items ≈ +25% damage against typical DEF
+  typicalEnemyHp: 6000, // for % max-HP item damage in the score (the simulator uses the real target)
   powerScale: 0.00588, // keeps power in a familiar range; grades use par, so only ratios matter
 };
 
@@ -237,15 +241,26 @@ export type CombatProfile = {
   mount?: Unit;
   atk: number; // after ATK %, Starbelle cheer and Frostrider share
   as: number; // attacks per second, incl. Bruiser double hits
-  hp: number; // incl. 80% of a Frostrider mount's HP
+  hp: number; // incl. 80% of a Frostrider mount's HP and item Max HP
+  penPct: number; // % of the target's DEF ignored (items)
+  skillBonus: number; // % extra skill damage (items)
+  manaCast: number; // mana kept after casting (items)
+  hpHit: number; // % of the target's Max HP added to each basic ATK (items)
 };
 
 export function combatProfiles(l: Lineup, st0: SynergyState = synergyState(l)): CombatProfile[] {
   const { fighters, mountFor, fan, stats } = st0;
+  const fxAll = itemEffects(l.units);
   const fanAtk = fan ? heroStats(fan.heroId, fan.star).atk : 0;
   return fighters.map((u) => {
     const h = HERO_BY_ID[u.heroId];
-    const s = stats[u.uid];
+    // Items add to the synergy stats (copied so the synergy state isn't changed).
+    const fx = fxAll[u.uid];
+    const s: Stats = { ...stats[u.uid] };
+    if (fx) {
+      s.dmg += fx.dmg + fx.adjDmg; s.critC += fx.critC; s.critD += fx.critD; s.def += fx.def;
+      s.dr += fx.dr; s.ls += fx.ls; s.shield += fx.shield + fx.adjShield; s.heal += fx.heal;
+    }
     const st = heroStats(u.heroId, u.star);
     const mount = mountFor[u.uid];
     const ms = mount ? heroStats(mount.heroId, mount.star) : null;
@@ -253,12 +268,18 @@ export function combatProfiles(l: Lineup, st0: SynergyState = synergyState(l)): 
     const flatAtk = (s.cheer > 0 && fan ? (s.cheer / 100) * fanAtk : 0) +
       (s.mountShare > 0 && ms ? (s.mountShare / 100) * ms.atk : 0);
     const dtype = damageType(h);
-    const atkPct = s.atk + (dtype === "magic" ? s.magic + s.phys * 0.25 : s.phys + s.magic * 0.25);
+    const itemAtk = fx ? fx.atk + (dtype === "magic" ? fx.magic + fx.phys * 0.25 : fx.phys + fx.magic * 0.25) : 0;
+    const atkPct = s.atk + itemAtk + (dtype === "magic" ? s.magic + s.phys * 0.25 : s.phys + s.magic * 0.25);
+    const itemAs = fx ? (1 + (fx.as + fx.adjAs) / 100) * (1 + fx.extraAtk / 100) : 1;
     return {
       unit: u, hero: h, st, s, mount,
       atk: st.atk * (1 + atkPct / 100) + flatAtk,
-      as: st.as * (1 + s.as / 100) * (1 + s.double / 100),
-      hp: st.hp + (ms ? (A.mountHpShare / 100) * ms.hp : 0),
+      as: st.as * (1 + s.as / 100) * (1 + s.double / 100) * itemAs,
+      hp: (st.hp + (ms ? (A.mountHpShare / 100) * ms.hp : 0)) * (1 + (fx?.hp ?? 0) / 100),
+      penPct: Math.min(80, fx?.pen ?? 0),
+      skillBonus: fx?.skill ?? 0,
+      manaCast: fx?.manaCast ?? 0,
+      hpHit: fx?.hpHit ?? 0,
     };
   });
 }
@@ -269,18 +290,23 @@ export function scoreLineup(l: Lineup): Score {
   const units: UnitScore[] = [];
   let off = 0, def = 0, off0 = 0, def0 = 0;
   for (const p of combatProfiles(l, state)) {
-    const { unit: u, hero: h, s, st, mount, atk, as, hp } = p;
+    const { unit: u, hero: h, s, st, mount, atk, as, hp, penPct, skillBonus, manaCast, hpHit } = p;
     const base = unitBase(u);
     const mountBase = mount ? unitBase(mount) : 0;
     const crit = Math.min(100, s.critC) / 100;
     const mult =
       (1 + s.dmg / 100) *
       (1 + crit * ((A.baseCritDamage + s.critD) / 100)) *
-      (1 + s.pen / A.penValue);
+      (1 + s.pen / A.penValue) *
+      (1 + (penPct / 100) * A.itemPenValue);
     // Bruiser's basic-attack bonus applies to the basic part only.
     const T = A.fightSeconds;
     const basicShare = (st.atk * st.as * T) / Math.max(1, soloDamage(st.atk, st.as, st.mana0, st.mana, st.skillPct, 0));
-    const dmg = soloDamage(atk, as, st.mana0, st.mana, st.skillPct, s.mana) * mult * (1 + (basicShare * s.basic) / 100);
+    // Items: extra skill damage, mana back after casting, and % max-HP damage on basic ATKs.
+    const skillPct = st.skillPct * (1 + skillBonus / 100);
+    const manaCap = Math.max(10, st.mana - manaCast);
+    const dmg = (soloDamage(atk, as, st.mana0, manaCap, skillPct, s.mana) * (1 + (basicShare * s.basic) / 100) +
+      as * T * (hpHit / 100) * A.typicalEnemyHp) * mult;
     const dmg0 = soloDamage(st.atk, st.as, st.mana0, st.mana, st.skillPct, 0);
 
     const dmult =

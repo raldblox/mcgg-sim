@@ -54,6 +54,10 @@ export type FighterState = {
   critChance: number;
   critMult: number;
   basicMult: number;
+  penPct: number; // items: % of target DEF ignored
+  skillBonus: number; // items: % extra skill damage
+  manaCast: number; // items: mana kept after casting
+  hpHit: number; // items: % of target Max HP added to basic ATKs
   dr: number;
   ls: number;
   healPct: number;
@@ -115,6 +119,7 @@ function build(l: Lineup, side: Side, rolled: boolean): FighterState[] {
       critChance: crit,
       critMult: 1 + (ASSUMPTIONS.baseCritDamage + s.critD) / 100,
       basicMult: 1 + s.basic / 100,
+      penPct: p.penPct, skillBonus: p.skillBonus, manaCast: p.manaCast, hpHit: p.hpHit,
       dr: Math.min(80, s.dr) / 100,
       ls: s.ls / 100,
       healPct: s.heal / 100, healUsed: false,
@@ -155,7 +160,7 @@ export function simulate(mine: Lineup, theirs: Lineup, opts: SimOptions = {}): B
 
   const hit = (src: FighterState, tgt: FighterState, raw: number) => {
     if (!tgt.alive) return;
-    const defEff = Math.max(0, tgt.def - src.pen);
+    const defEff = Math.max(0, tgt.def - src.pen) * (1 - src.penPct / 100);
     const crit = rand && rand() < src.critChance ? src.critMult : 1;
     let dmg = raw * crit * src.dmgMult * (100 / (100 + defEff)) * (1 - tgt.dr) * accel();
     src.dealt += dmg;
@@ -208,7 +213,7 @@ export function simulate(mine: Lineup, theirs: Lineup, opts: SimOptions = {}): B
       }
       const cap = f.firstCast ? f.mana0 : f.manaCap;
       if (f.mana >= cap && (f.skillPct > 0 || f.extras.shieldFlat || f.extras.shieldPct || f.extras.stun)) {
-        f.mana = 0;
+        f.mana = f.manaCast;
         f.firstCast = false;
         f.casts++;
         f.busyUntil = t + B.castTime;
@@ -239,7 +244,7 @@ export function simulate(mine: Lineup, theirs: Lineup, opts: SimOptions = {}): B
           center = cands.reduce((a, b) => (near(b, r).length > near(a, r).length ? b : a), cands[0]);
           if (m.move === "leap") { landNext(center); f.target = center; }
         }
-        const total = f.atk * (f.skillPct / 100);
+        const total = f.atk * (f.skillPct / 100) * (1 + f.skillBonus / 100);
         const fall = (n: number) => (n <= 1 ? 1 : Math.max(B.falloffFloor, 1 - B.falloffPerTarget * (n - 1)));
         const area = (victims: FighterState[]) => {
           const v = victims.length ? victims : [center];
@@ -277,7 +282,7 @@ export function simulate(mine: Lineup, theirs: Lineup, opts: SimOptions = {}): B
         continue;
       }
       if (t >= f.nextAttack) {
-        hit(f, tgt, f.atk * f.basicMult);
+        hit(f, tgt, f.atk * f.basicMult + (tgt.maxHp * f.hpHit) / 100);
         f.mana += ASSUMPTIONS.manaPerAttack;
         f.nextAttack = t + 1 / (f.as * accel());
       }
