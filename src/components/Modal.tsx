@@ -22,7 +22,11 @@ export default function Modal({
   return (
     <dialog
       ref={ref}
-      onClose={onClose}
+      // A close event queued by an earlier unmount (React dev double-mount) can arrive after
+      // the dialog has reopened; only treat it as a real close if the dialog is actually closed.
+      onClose={() => {
+        if (!ref.current?.open) onClose();
+      }}
       onClick={(e) => e.target === ref.current && onClose()}
       className={`m-auto max-h-[92vh] w-[calc(100%-1.5rem)] ${wide ? "max-w-5xl" : "max-w-2xl"} overflow-hidden rounded-2xl border border-line bg-panel p-0 text-text backdrop:bg-black/70`}
     >

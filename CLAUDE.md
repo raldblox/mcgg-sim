@@ -18,7 +18,8 @@ The owner (GitHub `raldblox`, based in the Philippines) plays MCGG with the **Ch
 ### What it is NOT
 
 - **Not a battle simulator.** The game doesn't publish full hero stats (HP is only known for some star levels), its damage formula or how heroes target. The app scores **synergy value** with transparent, documented assumptions. Never market or label it as predicting fight outcomes. The in-app "How the score works" modal says this, and it must stay accurate whenever scoring changes.
-- **Not affiliated with Moonton.** No game art, logos or screenshots. Heroes are shown as original hexagon badges with initials in their gold-cost colour. Keep it that way; do not add hero portraits scraped from the game or wiki.
+- **Not affiliated with Moonton.** The public repo and any public deploy carry no game art, logos or screenshots: heroes fall back to original hexagon badges with initials in their gold-cost colour.
+- **Personal-use portraits (owner's machine only):** `public/heroes/<id>.png` are cut from the owner's own Gallery screenshots and are **git-ignored**. `HeroToken` shows them when present and falls back to the badge. Never commit them, and never deploy them publicly.
 
 ---
 

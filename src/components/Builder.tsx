@@ -71,7 +71,9 @@ export default function Builder() {
     for (const mv of allMoves) if (!m.has(mv.hero.id)) m.set(mv.hero.id, mv.delta);
     return m;
   }, [allMoves]);
-  const boardFull = lineup.units.length >= lineup.level;
+  // Heading and list must describe the same board as the (possibly lagging) suggestions.
+  const boardFull = deferred.units.length >= deferred.level;
+  const staleMoves = deferred !== lineup;
   const mecha = mechaUnit(lineup);
   const usedIds = useMemo(() => new Set(lineup.units.map((u) => u.heroId)), [lineup.units]);
   const shareUrl = useMemo(() => {
@@ -356,11 +358,13 @@ export default function Builder() {
         <aside className="order-3 flex flex-col gap-3 lg:order-3">
           <ScorePanel score={score} level={lineup.level} onHowItWorks={() => setModal("how")} />
           <SuggestPanel
+            stale={staleMoves}
             moves={allMoves.slice(0, 6)}
             full={boardFull}
             level={lineup.level}
-            canFill={!boardFull && lineup.units.length > 0}
+            canFill={lineup.units.length < lineup.level && lineup.units.length > 0}
             onApply={(m) => {
+              if (staleMoves) return;
               update((l) => applyMove(l, m));
               setToast(m.kind === "swap" ? `Swapped ${m.out?.name} for ${m.hero.name} (+${m.delta}).` : `Added ${m.hero.name} (+${m.delta}).`);
             }}

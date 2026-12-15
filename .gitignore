@@ -4,3 +4,5 @@ out
 *.tsbuildinfo
 next-env.d.ts
 captures/
+# Game art: personal use only, never commit (public repo)
+public/heroes/

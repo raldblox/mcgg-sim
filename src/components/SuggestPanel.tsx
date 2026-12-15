@@ -4,6 +4,7 @@ import type { Move } from "@/lib/suggest";
 import HeroToken from "./HeroToken";
 
 export default function SuggestPanel({
+  stale = false,
   moves,
   full,
   level,
@@ -12,6 +13,7 @@ export default function SuggestPanel({
   onArrange,
   onFill,
 }: {
+  stale?: boolean;
   moves: Move[];
   full: boolean;
   level: number;
@@ -40,7 +42,7 @@ export default function SuggestPanel({
           {full ? "No single swap raises power. This board is a local best." : "Add a hero to get suggestions."}
         </p>
       ) : (
-        <ul className="space-y-1">
+        <ul className={`space-y-1 transition-opacity ${stale ? "pointer-events-none opacity-40" : ""}`} aria-busy={stale}>
           {moves.map((m) => (
             <li key={`${m.outUid ?? "add"}-${m.hero.id}`}>
               <button
