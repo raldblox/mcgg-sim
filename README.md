@@ -1,14 +1,18 @@
 # Lineup Lab: Magic Chess: Go Go lineup builder & scorer
 
-A fan-made Next.js app for building Magic Chess: Go Go (Season 8) lineups, scoring them, finding the strongest board for your level, and exporting creator cards for TikTok / Reels.
+A fan-made Next.js app for Magic Chess: Go Go (Season 8): build lineups, battle them in a simulator built on real in-game hero stats, find the best lineups per capacity, evolve your board as capacity changes, and export creator cards for TikTok / Reels.
+
+**Live: https://mcgg-sim.vercel.app**
 
 ## Features
 
-- **3×7 board builder**: click or drag heroes from the pool, move or swap them, set star level, carries, Lightstick (Starbelle Fan), Mech Platform (Titan), Magic Crystals and Frostrider mounts (rider and mount share a tile).
-- **Live synergies**: every active tier, the next breakpoint and the published effect text.
-- **Blessings**: add +1 to any synergy (e.g. Dragonslayer blessing, Starbelle crystal).
-- **Scorer**: offense, defense and utility scores, plus how much your synergies multiply them. Power and a grade relative to your level. Every assumption is listed in the app under "How the score works".
-- **Optimizer**: beam search over the hero pool for the highest-power board at a given level, optionally keeping your current heroes.
+- **Build**: 3×7 board with the in-game Gallery hero table; carries, Lightstick, Mech Platform, Magic Crystals (the holder's own synergy, counts twice), Frostrider mounts. Synergy strip above the board; crystal badges on blessed heroes; synergies on hover.
+- **Real stats**: per-star HP, ATK, attack speed, range, mana and skill numbers for 52 of 56 heroes, from the in-game Hero Details pages.
+- **Battle simulator**: board vs board on the arena with skill shapes from the in-game texts (divers, leapers, crowd bombardment, spread hits), live replay, re-battles with rolled crits, win odds over 50 fights.
+- **Best lineups**: for capacity 3–11, the best board around each synergy plus variants, positioned and ranked by a full round robin (thousands of simulated fights); your board joins the ranking.
+- **Best positions / Auto-position**: many starting formations tested against varied opponents, checked against the whole collection before applying; position report with Undo.
+- **Evolution**: capacity +1 adds the best hero without rebuilding; −1 follows the lower level's shop. Pin a lineup to follow its full path 3–11 both ways.
+- **Analysis**: strengths and weaknesses, heatmap layers (damage, damage taken, survival, Shadeweaver wind), 3★ contenders, item suggestions.
 - **Share links**: the whole lineup is encoded in `?l=…`. It's also saved in the browser automatically.
 - **Creator card**: 1080×1920 (9:16) or 1080×1080 PNG with board, synergies, carries, grade and your handle. Content stays clear of TikTok's bottom caption area.
 

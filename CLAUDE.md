@@ -231,11 +231,10 @@ Manual smoke test after UI changes: load both Examples; open Melissa's settings;
 
 ## 9. Deploying to Vercel
 
-- Framework preset Next.js, root `/`, build `next build`, no env vars.
-- Import `raldblox/mcgg-sim` in the Vercel dashboard (vercel.com/new) so every push to `main` deploys, **or** run `vercel --prod` from the project folder after `vercel login`, then `vercel git connect`.
-- After deploying, open the URL, load an example, and confirm the creator card downloads (html-to-image needs no server). Add the URL to `README.md` and to the page metadata if you set `metadataBase`.
-
----
+- **Live: https://mcgg-sim.vercel.app** (first deployed 2026-12-16). Vercel project `mcgg-sim` under the owner's account, linked in `.vercel/` (git-ignored).
+- Deploy: `npm run build` must pass, then `vercel deploy --prod --yes` from the project folder. GitHub pushes do **not** deploy by themselves unless the repo is connected (`vercel git connect`).
+- `.vercelignore` keeps `public/heroes/` (personal-use portraits) and `captures/` out of deploys; the live site shows the original badges. Never remove those lines.
+- Per-deployment URLs (`mcgg-xxxx-raldblox.vercel.app`) redirect to a Vercel login (deployment protection); the production alias is public.
 
 ## 10. Strategy context from the design chat (useful for features and content)
 
