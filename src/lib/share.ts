@@ -87,7 +87,7 @@ export function decodeLineup(code: string): Lineup | null {
     for (const [s, n] of p.b ?? []) if (SYNERGY_NAMES[s]) bonus[SYNERGY_NAMES[s]] = n;
     return {
       title: String(p.t ?? "Shared lineup"),
-      level: Math.min(11, Math.max(1, p.l ?? 9)),
+      level: Math.min(11, Math.max(3, p.l ?? 9)), // capacity 3 is the minimum (the game starts at level 3)
       units,
       bonus,
       lightstickCounts: !!p.f,

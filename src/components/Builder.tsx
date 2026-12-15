@@ -315,7 +315,12 @@ export default function Builder() {
         setHistory((h) => [...h, start]);
         setLineup(top.lineup);
         setSelected(null);
-        setEvo({ dir, plan, applied: `Drop ${top.removed.map((h) => h.name).join(", ")}` });
+        const parts = [
+          ...plan.replaced.map((r) => `${r.out.name} → ${r.in.name}`),
+          ...(top.removed.length ? [`drop ${top.removed.map((h) => h.name).join(", ")}`] : []),
+        ];
+        setEvo({ dir, plan, applied: top.removed.length ? `Drop ${top.removed.map((h) => h.name).join(", ")}` : "Keep every hero" });
+        if (parts.length) setToast(`Capacity ${plan.capacity}: ${parts.join("; ")}.`);
       } else setEvo({ dir, plan });
     }
   };
@@ -334,7 +339,7 @@ export default function Builder() {
         }}
         className="rounded-md border border-line bg-panel-2 px-2 py-1.5"
       >
-        {Array.from({ length: 11 }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n}</option>)}
+        {Array.from({ length: 9 }, (_, i) => i + 3).map((n) => <option key={n} value={n}>{n}</option>)}
       </select>
     </label>
   );
@@ -417,7 +422,7 @@ export default function Builder() {
                   Fill to {lineup.level}
                 </button>
                 <span className="flex items-center overflow-hidden rounded-md border border-gold/60" title="Evolve the board: capacity −1 drops the least useful hero, +1 adds the best new hero">
-                  <button onClick={() => evolve("down")} disabled={!!evoBusy || lineup.units.length < 2} className="px-2.5 py-1.5 font-bold text-gold hover:bg-gold/10 disabled:opacity-40" aria-label="Capacity minus one">−1</button>
+                  <button onClick={() => evolve("down")} disabled={!!evoBusy || lineup.units.length < 2 || (lineup.level <= 3 && lineup.units.length <= 3)} className="px-2.5 py-1.5 font-bold text-gold hover:bg-gold/10 disabled:opacity-40" aria-label="Capacity minus one">−1</button>
                   <span className="border-x border-gold/40 px-2 py-1.5 font-semibold">Evolve · cap {lineup.level}</span>
                   <button onClick={() => evolve("up")} disabled={!!evoBusy || lineup.units.length < 1 || (lineup.level >= 11 && lineup.units.length >= lineup.level)} className="px-2.5 py-1.5 font-bold text-gold hover:bg-gold/10 disabled:opacity-40" aria-label="Capacity plus one">+1</button>
                 </span>

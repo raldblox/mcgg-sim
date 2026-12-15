@@ -170,61 +170,123 @@ function dedupe(xs: TransitionOption[]): TransitionOption[] {
   });
 }
 
-export type RemovalOption = { lineup: Lineup; remove: Hero; removed: Hero[]; win: number; loses: string[] };
-export type ShrinkPlan = { capacity: number; options: RemovalOption[]; fights: number };
+export type RemovalOption = {
+  lineup: Lineup;
+  remove: Hero;
+  removed: Hero[]; // heroes dropped to fit the capacity
+  replaced: { out: Hero; in: Hero }[]; // heroes the shop doesn't offer at this capacity, swapped on their tile
+  win: number;
+  loses: string[];
+};
+export type ShrinkPlan = { capacity: number; options: RemovalOption[]; fights: number; replaced: { out: Hero; in: Hero }[] };
 
-/** Capacity −1: drop the hero whose removal hurts least (nobody else moves). */
+/** Heroes on the board that the shop can't realistically give you at this capacity. */
+function offShop(l: Lineup, capacity: number): Unit[] {
+  const max = maxShopCost(capacity);
+  const caps = rarityCaps(capacity);
+  const f = l.units.filter((u) => !u.mountOf && !HERO_BY_ID[u.heroId].special);
+  const bad = f.filter((u) => HERO_BY_ID[u.heroId].cost > max);
+  // Over the 4/5-Gold count: keep the strongest, the rest are off-shop.
+  for (const c of [4, 5]) {
+    const ok = f.filter((u) => HERO_BY_ID[u.heroId].cost === c && !bad.includes(u))
+      .sort((a, b) => scoreLineup({ ...l, units: [b] }).power - scoreLineup({ ...l, units: [a] }).power);
+    bad.push(...ok.slice(caps[c] ?? ok.length));
+  }
+  return bad;
+}
+
+/**
+ * Capacity −1 (a lower commander level): the shop there offers fewer high-cost heroes. Heroes it
+ * can't give you are swapped on their tile for the best hero it does offer; then the board drops
+ * the heroes it will miss least until it fits.
+ */
 export async function planPrevCapacity(
   l: Lineup,
   opts: { onProgress?: (msg: string) => void; isCancelled?: () => boolean } = {},
 ): Promise<ShrinkPlan | null> {
-  // Over capacity: shrink to fit the capacity; otherwise one fewer hero.
-  const capacity = l.units.length > l.level ? l.level : Math.max(1, l.units.length - 1);
+  // Capacity 3 is the minimum (the game starts at level 3).
+  const capacity = Math.max(3, l.units.length > l.level ? l.level : l.units.length - 1);
   const opps = sparringSet(Math.max(3, capacity), 10);
+  const tick = () => new Promise((r) => setTimeout(r, 0));
   let fights = 0;
+
+  // 1. Shop rules: replace heroes the shop doesn't offer at this capacity.
+  let base: Lineup = { ...l, level: capacity };
+  const replaced: { out: Hero; in: Hero }[] = [];
+  const max = maxShopCost(capacity);
+  const caps = rarityCaps(capacity);
+  const bad = offShop(base, capacity);
+  for (let k = 0; k < bad.length; k++) {
+    if (opts.isCancelled?.()) return null;
+    opts.onProgress?.(`Capacity ${capacity} shop: replacing ${HERO_BY_ID[bad[k].heroId].name} (${k + 1}/${bad.length})`);
+    await tick();
+    const used = new Set(base.units.map((u) => u.heroId));
+    const count = (c: number) => base.units.filter((u) => u.uid !== bad[k].uid && HERO_BY_ID[u.heroId].cost === c).length;
+    const pool = HEROES.filter((h) =>
+      !h.special && !used.has(h.id) && h.cost <= max && shopOdds(capacity, h.cost) > 0 &&
+      (!(h.cost in caps) || count(h.cost) < caps[h.cost]));
+    const ranked = pool
+      .map((h) => ({ h, l: swapIn(base, bad[k].uid, h.id) }))
+      .map((x) => ({ ...x, p: scoreLineup(x.l).power }))
+      .sort((a, b) => b.p - a.p)
+      .slice(0, 6);
+    let pick: { h: Hero; l: Lineup; w: number } | null = null;
+    for (const r of ranked) {
+      const w = winVs(r.l, opps);
+      fights += opps.length * 2;
+      if (!pick || w > pick.w) pick = { h: r.h, l: r.l, w };
+    }
+    if (pick) {
+      replaced.push({ out: HERO_BY_ID[bad[k].heroId], in: pick.h });
+      base = pick.l;
+    } else {
+      base = { ...base, units: base.units.filter((u) => u.uid !== bad[k].uid && u.mountOf !== bad[k].uid) };
+    }
+  }
+
+  // 2. Fit the capacity: drop the hero whose loss hurts least (several when over capacity).
   const drop = (x: Lineup, uid: string): Lineup => ({
     ...x,
-    level: capacity,
-    // A rider's mount stays behind as a normal unit on that tile.
     units: x.units.filter((u) => u.uid !== uid).map((u) => (u.mountOf === uid ? { ...u, mountOf: undefined } : u)),
   });
-  // Greedy: keep dropping the hero whose loss hurts least until the board fits.
   const bestDrop = (x: Lineup) => {
-    let best: { lineup: Lineup; win: number; uid: string } | null = null;
+    let best: { lineup: Lineup; win: number } | null = null;
     for (const u of x.units.filter((v) => !v.mountOf)) {
       const cand = drop(x, u.uid);
       const w = winVs(cand, opps);
       fights += opps.length * 2;
-      if (!best || w > best.win) best = { lineup: cand, win: w, uid: u.uid };
+      if (!best || w > best.win) best = { lineup: cand, win: w };
     }
     return best;
   };
-  const fighters = l.units.filter((u) => !u.mountOf);
+  const fighters = base.units.filter((u) => !u.mountOf);
   const options: RemovalOption[] = [];
-  for (let i = 0; i < fighters.length; i++) {
-    if (opts.isCancelled?.()) return null;
-    opts.onProgress?.(`Testing which hero to drop: ${i + 1}/${fighters.length}`);
-    await new Promise((r) => setTimeout(r, 0));
-    let cand = drop(l, fighters[i].uid);
-    // Over capacity by more than one: finish with the best further drops.
-    while (cand.units.length > capacity) {
-      const b = bestDrop(cand);
-      if (!b) break;
-      cand = b.lineup;
+  if (base.units.length <= capacity) {
+    options.push({ lineup: base, remove: fighters[0] && HERO_BY_ID[fighters[0].heroId], removed: [], replaced, win: winVs(base, opps), loses: lost(l, base) });
+  } else {
+    for (let i = 0; i < fighters.length; i++) {
+      if (opts.isCancelled?.()) return null;
+      opts.onProgress?.(`Capacity ${capacity}: testing which hero to drop (${i + 1}/${fighters.length})`);
+      await tick();
+      let cand = drop(base, fighters[i].uid);
+      while (cand.units.length > capacity) {
+        const b = bestDrop(cand);
+        if (!b) break;
+        cand = b.lineup;
+      }
+      const left = new Set(cand.units.map((u) => u.uid));
+      const removed = fighters.filter((u) => !left.has(u.uid)).map((u) => HERO_BY_ID[u.heroId]);
+      options.push({ lineup: cand, remove: HERO_BY_ID[fighters[i].heroId], removed, replaced, win: winVs(cand, opps), loses: lost(l, cand) });
+      fights += opps.length * 2;
     }
-    const left = new Set(cand.units.map((u) => u.uid));
-    const removed = fighters.filter((u) => !left.has(u.uid)).map((u) => HERO_BY_ID[u.heroId]);
-    options.push({ lineup: cand, remove: HERO_BY_ID[fighters[i].heroId], removed, win: winVs(cand, opps), loses: lost(l, cand) });
-    fights += opps.length * 2;
   }
   options.sort((a, b) => b.win - a.win);
-  // Different first drops can end on the same board; keep one of each.
   const seen = new Set<string>();
   const uniq = options.filter((o) => {
     const k = o.lineup.units.map((u) => u.heroId).sort().join();
     return seen.has(k) ? false : (seen.add(k), true);
   });
-  return { capacity, options: uniq.slice(0, 6), fights };
+  return { capacity, options: uniq.slice(0, 6), fights, replaced };
 }
 
 function lost(before: Lineup, after: Lineup): string[] {

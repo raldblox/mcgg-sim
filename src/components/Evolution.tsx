@@ -1,11 +1,24 @@
 "use client";
 
 import type { Lineup } from "@/lib/score";
+import { rarityCaps, shopOdds } from "@/lib/rules";
 import type { ShrinkPlan, TransitionPlan } from "@/lib/transition";
 import HeroToken from "./HeroToken";
 import LineupStrip from "./LineupStrip";
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
+
+/** What the shop sells at a capacity: odds per cost and how many 4/5-Gold heroes are realistic. */
+function ShopLine({ capacity }: { capacity: number }) {
+  const caps = rarityCaps(capacity);
+  return (
+    <p className="mb-2 rounded-lg bg-panel-2 px-2 py-1.5 text-muted">
+      <b className="text-text">Shop at capacity {capacity}:</b>{" "}
+      {[1, 2, 3, 4, 5].map((c) => `${c}g ${shopOdds(capacity, c)}%`).join(" · ")}
+      {" "}· realistic: up to {caps[4]}× 4-Gold, {caps[5]}× 5-Gold
+    </p>
+  );
+}
 
 export type Evolution =
   | { dir: "up"; plan: TransitionPlan | null; applied?: string }
@@ -42,6 +55,7 @@ export default function EvolutionPanel({
         <p className="text-muted" role="status">{busy ?? "Working…"}</p>
       ) : evo.dir === "up" ? (
         <>
+          <ShopLine capacity={evo.plan.capacity} />
           <p className="mb-2 text-muted">
             {evo.applied ? <>Applied <b className="text-text">{evo.applied}</b>. </> : null}
             Your heroes stay; each option adds one hero on its best tile (nobody else moves) or adds one and swaps
@@ -105,18 +119,28 @@ export default function EvolutionPanel({
         </>
       ) : (
         <>
+          <ShopLine capacity={evo.plan.capacity} />
           <p className="mb-2 text-muted">
             {evo.applied ? <>Applied <b className="text-text">{evo.applied}</b>. </> : null}
-            Each option drops one hero (nobody else moves). Win rates are simulated fights against varied strong
+            A lower capacity means a lower level, so the shop offers fewer high-cost heroes.{" "}
+            {evo.plan.replaced.length ? (
+              <>
+                Heroes it can&apos;t give you were swapped on their tile for the best it does offer:{" "}
+                <b className="text-text">{evo.plan.replaced.map((r) => `${r.out.name} → ${r.in.name}`).join(", ")}</b>.{" "}
+              </>
+            ) : (
+              "Every hero on the board is still available. "
+            )}
+            Then the board drops what it will miss least. Win rates are simulated fights against varied strong
             capacity-{evo.plan.capacity} boards.
           </p>
           <ul className="space-y-1.5">
             {evo.plan.options.map((o, i) => {
-              const label = `Drop ${o.removed.map((h) => h.name).join(", ")}`;
+              const label = o.removed.length ? `Drop ${o.removed.map((h) => h.name).join(", ")}` : "Keep every hero";
               const current = label === evo.applied;
               return (
                 <li key={i} className={`flex items-center gap-2 rounded-lg px-2 py-1.5 ${current ? "bg-gold/15 ring-1 ring-gold/60" : "bg-panel-2"}`}>
-                  <HeroToken hero={o.remove} size={28} />
+                  {o.removed[0] && <HeroToken hero={o.removed[0]} size={28} />}
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-semibold">{label}</p>
                     <p className="truncate text-muted">{o.loses.length ? `Loses ${o.loses.join(", ")}` : "Keeps every synergy tier"}</p>
