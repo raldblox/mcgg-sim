@@ -1,6 +1,9 @@
 // Season 8 economy and round rules.
-// Source: mcggdb.com/s8/basics (Dec 2026). Check against the in-game Encyclopedia
-// when the owner captures it; in-game text wins.
+// Checked against the in-game Encyclopedia on 2026-12-15 (identical to mcggdb):
+// shop odds, copies per hero, level-up cost (EXP, bought 1 Gold : 1 EXP, +2 EXP per round),
+// and commander damage (round base damage + total star levels of surviving enemy units).
+// NOT yet seen in game (Gold tab not captured): base gold per stage, interest, streaks.
+// Starting HP isn't shown anywhere in the Encyclopedia.
 
 /** Shop odds (%) for each cost at each player level. 7-Gold Alpha is never in the shop. */
 export const SHOP_ODDS: Record<number, Record<number, number>> = {
