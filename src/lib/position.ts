@@ -2,29 +2,14 @@ import { simulate } from "./battle";
 import type { FieldBoard } from "./meta";
 import { COLS, ROWS, type Lineup, type Unit } from "./score";
 import { autoArrange } from "./suggest";
-import { HERO_BY_ID, heroRange } from "./heroes";
-import { unitBase } from "./score";
+import { allowedRows, coreRanged, isLegal } from "./formation";
+import { arrange } from "./optimize";
 
 // Finds better tile positions by simulating fights. Hill climbing: try a swap or a move,
 // keep it if the board does better against a set of opponents (both sides of the arena).
 
-/** Rows a hero may stand in: range 3+ never in front, melee never at the back. */
-export function allowedRows(u: Unit): number[] {
-  const range = heroRange(u.heroId) ?? (HERO_BY_ID[u.heroId].traits.includes("Mage") ? 4 : 1);
-  if (range >= 3) return [1, 2];
-  if (range <= 1) return [0, 1];
-  return [0, 1, 2];
-}
-
-export const isLegal = (l: Lineup) => l.units.every((u) => u.mountOf || allowedRows(u).includes(u.row));
-
-/** The board's core: carries if marked, otherwise its two strongest damage dealers. */
-function coreUids(l: Lineup): Set<string> {
-  const f = l.units.filter((u) => !u.mountOf);
-  const marked = f.filter((u) => u.carry);
-  const core = marked.length ? marked : [...f].sort((a, b) => unitBase(b) - unitBase(a)).slice(0, 2);
-  return new Set(core.map((u) => u.uid));
-}
+/** The board's core: ★ carries plus its three strongest ranged heroes (formation.ts). */
+const coreUids = coreRanged;
 
 /**
  * Fight result for one board against several opponents. Wins count most, then how long the core
@@ -87,7 +72,9 @@ function neighbour(l: Lineup, rand: () => number): Lineup {
     }
   }
   syncMounts(units);
-  return { ...l, units };
+  const next = { ...l, units };
+  // Only formation-respecting boards are considered (see isLegal).
+  return isLegal(next) ? next : l;
 }
 
 export type PositionProgress = { step: number; steps: number; best: number; start: number };
@@ -106,10 +93,12 @@ export async function optimizePositions(
   const rand = rng(opts.seed ?? 7);
   const before = positionFitness(l, opps);
   // A board with heroes in rows they shouldn't be in (e.g. a mage in front) starts from the rule-based layout.
-  const arranged = autoArrange(l);
+  let arranged = autoArrange(l);
+  if (!isLegal(arranged)) arranged = { ...l, units: arrange(l.units, l.units.filter((u) => u.carry).map((u) => u.uid)) };
   const af = positionFitness(arranged, opps);
   let best = isLegal(l) && before >= af ? l : arranged;
-  let bestF = best === l ? before : af;
+  // An illegal start (should be rare) loses to the first legal layout the search finds.
+  let bestF = !isLegal(best) ? -Infinity : best === l ? before : af;
   for (let i = 0; i < steps; i++) {
     const cand = neighbour(best, rand);
     const f = positionFitness(cand, opps);
@@ -121,3 +110,5 @@ export async function optimizePositions(
   }
   return { lineup: best, before, after: bestF };
 }
+
+export { allowedRows, isLegal };

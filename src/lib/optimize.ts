@@ -69,7 +69,8 @@ export function arrange(input: Unit[], carryUids?: string[]): Unit[] {
   // boosts the whole column, so a Shadeweaver shares the carry's column in front of it: middle row
   // if ranged, front row if melee. A carry that is itself a Shadeweaver just takes the back tile.
   const laneCols = [0, 6, 1, 5];
-  const spareShades = fighters.filter((u) => !u.carry && isShade(u))
+  // Only melee Shadeweavers take the lane's front tile; ranged ones stay in the back row (formation rules).
+  const spareShades = fighters.filter((u) => !u.carry && isShade(u) && !ranged(u))
     .sort((a, b) => unitBase(b) - unitBase(a));
   const lanes: number[] = [];
   carries.forEach((c, i) => {
@@ -81,7 +82,7 @@ export function arrange(input: Unit[], carryUids?: string[]): Unit[] {
     done.add(c.uid);
     if (!isShade(c) && spareShades.length) {
       const sh = spareShades.shift()!;
-      place(sh, ranged(sh) ? 1 : 0, col);
+      place(sh, 0, col);
       done.add(sh.uid);
     }
   });

@@ -1,6 +1,7 @@
 import { HEROES, HERO_BY_ID, defaultRow, type Hero } from "./heroes";
 import { arrange, newUid, optimize } from "./optimize";
 import { bestCrystal, crystalCount, DEFAULT_CRYSTALS, fillCrystals } from "./crystal";
+import { isLegal } from "./formation";
 import { maxShopCost, shopOdds } from "./rules";
 import { countSynergies, scoreLineup, unitTraits, type Lineup, type Unit } from "./score";
 
@@ -132,8 +133,9 @@ export function autoArrange(l: Lineup): Lineup {
     for (let j = i + 1; j < candidates.length; j++) sets.push([candidates[i].uid, candidates[j].uid]);
   }
 
+  // Only formation-respecting layouts (ranged carries at the back, etc.); an illegal start never wins.
   let best: Lineup = l;
-  let bestPower = scoreLineup(l).power;
+  let bestPower = isLegal(l) ? scoreLineup(l).power : -Infinity;
   for (const carries of sets) {
     const units = arrange(l.units, carries).map((u) => ({ ...u, lightstick: false, mecha: false }));
     const cand: Lineup = { ...l, units };
@@ -147,7 +149,7 @@ export function autoArrange(l: Lineup): Lineup {
       const tank = titans.filter((u) => u.row === 0).sort((a, b) => b.star - a.star)[0] ?? titans[0];
       tank.mecha = true;
     }
-    const p = scoreLineup(cand).power;
+    const p = isLegal(cand) ? scoreLineup(cand).power : -Infinity;
     if (p > bestPower) {
       best = cand;
       bestPower = p;
