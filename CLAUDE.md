@@ -1,0 +1,201 @@
+# CLAUDE.md: Lineup Lab (mcgg-sim)
+
+Read this whole file before changing anything. It is the handoff from the chat where this project was designed and built. It covers what the product is for, every decision made so far and why, how the code works, what is known to be wrong or unverified, and what to do next.
+
+---
+
+## 1. What this is and who it's for
+
+**Lineup Lab** is a free, fan-made web app for **Magic Chess: Go Go (MCGG)**, Moonton's mobile/PC auto-battler (Season 8, "Arena para Penyihir", patch 8.1, December 2026).
+
+Two audiences, both first-class:
+
+1. **Players**: build a lineup on a board that matches the real game, see which synergies are active, get a score and grade, and find the strongest lineup for their level.
+2. **Content creators (TikTok, Reels, Shorts)**: turn a lineup into a clean, branded 9:16 or 1:1 image in one click, with their handle on it, and share a link that rebuilds the lineup.
+
+The owner (GitHub `raldblox`, based in the Philippines) plays MCGG with the **Chou** commander and wants to (a) climb consistently, (b) make lineup content, and (c) ship this publicly as a product. Keep both the "serious player tool" and the "content machine" angles in mind for every feature.
+
+### What it is NOT
+
+- **Not a battle simulator.** The game doesn't publish full hero stats (HP is only known for some star levels), its damage formula or how heroes target. The app scores **synergy value** with transparent, documented assumptions. Never market or label it as predicting fight outcomes. The in-app "How the score works" modal says this, and it must stay accurate whenever scoring changes.
+- **Not affiliated with Moonton.** No game art, logos or screenshots. Heroes are shown as original hexagon badges with initials in their gold-cost colour. Keep it that way; do not add hero portraits scraped from the game or wiki.
+
+---
+
+## 2. Current state (December 15, 2026)
+
+- Next.js **16.5.1** (App Router, Turbopack), React 19, TypeScript strict, Tailwind CSS v4 (`@tailwindcss/postcss`), `html-to-image` for PNG export.
+- Fully client-side: no backend, no database, no env vars. The page is statically prerendered.
+- `npm run build` passes. It was tested in Chromium at 1440×1000 and 390×844 with no console errors.
+- Repo: `github.com/raldblox/mcgg-sim` (public). **Deploying to Vercel is the next step** (section 9).
+
+### Features that exist
+
+| Feature | Where |
+|---|---|
+| 3-row × 7-column board, row 0 = front (enemy side at top) | `components/Board.tsx` |
+| Hero pool with search (name or synergy), cost filter, synergy filter; click to add, drag to place | `components/HeroPool.tsx` |
+| Click a tile to select; click an empty tile then a hero to place there; drag or click to move or swap | `components/Builder.tsx` |
+| Unit settings: star 1–3, ★ carry, ✦ Lightstick (Starbelle Fan, only one), ⬢ Mech Platform (Titan, only one), ◆ Magic Crystal / blessing (adds a synergy to that hero), Frostrider mount pairing | `components/Inspector.tsx` |
+| **Mount shares the rider's tile** (the owner confirmed this is how the game works). The mount still counts toward board capacity. | `Unit.mountOf` |
+| +1 blessings per synergy (e.g. "5 Starbelles + blessing = Starbelle 6") | `Lineup.bonus` |
+| "Lightstick holder counts as a Starbelle" toggle: a Season 7 claim, **unconfirmed for Season 8** | `Lineup.lightstickCounts` |
+| Synergy panel: count, tiers, effect text, how many more for the next tier, "estimate" marker | `components/SynergyPanel.tsx` |
+| Score panel: power, grade S–D, offense and defense bars with synergy multipliers, utility, warnings | `components/ScorePanel.tsx` |
+| "How the score works" modal (reads its numbers live from `ASSUMPTIONS`) | `components/HowItWorks.tsx` |
+| Optimizer ("Find best lineup"): beam search for the highest-power board at a level; can keep current heroes; choose star level and cost cap; gift/summon heroes off by default | `lib/optimize.ts`, `components/OptimizerModal.tsx` |
+| Share link `?l=1.<base64url json>` plus localStorage autosave | `lib/share.ts` |
+| Creator card: 1080×1920 story or 1080×1080 square PNG, handle, subtitle, accent colour, grade toggle; story layout keeps a 300px bottom margin for TikTok captions | `components/CreatorCard.tsx`, `components/ExportModal.tsx` |
+| Two example lineups (the owner's real boards) | `lib/presets.ts` |
+
+---
+
+## 3. Game facts the app relies on (verified in conversation)
+
+- **Board is 3 rows × 7 columns** per player. (An early version wrongly used 4 rows; the owner corrected it.)
+- Board capacity = player level, up to 10 normally (11 is allowed in the UI for +1 capacity effects).
+- Synergies count **unique heroes** (two copies of one hero count once).
+- **Frostrider:** a rider pairs with a mount on the **same tile**; at battle start the rider gains the mount's stats and synergies. Which heroes are riders vs mounts is not published; the app lets any Frostrider pair with any unit.
+- **Shadeweaver:** at battle start, winds sweep **along each Shadeweaver's column** from the last tile. Allies in that column get ATK Speed (25% at 2, 50% at 3); enemies in the path are knocked up for 1s. Column placement matters, which is why the board highlights Shadeweaver columns.
+- **Titan:** one Titan on the Mech Platform becomes an invincible-at-start Super Mecha; dying Titans merge into it. The owner's convention: put the tank (Balmond) on the platform, not the carry (Pharsa).
+- **Starbelle:** the Lightstick holder is the "Fan". At battle start the Fan shares a % of its **current** Hybrid ATK with Starbelles and itself (15/25/50/100% at 2/4/6/10). It's a one-time battle-start buff, so it probably persists if the Fan dies (unconfirmed).
+- **Dragonslayer:** only 4 fixed heroes (Masha, Valir, Kimmy, Ling). Each match, one random 5-Gold and one random 1-Gold hero also get the synergy.
+- **SPECTRE:** first 2-star of 1–2 Gold SPECTRE heroes gifts higher-cost ones (tier 2), same for 3–4 Gold (tier 4). 2-star Valentina at SPECTRE 6 unlocks **Alpha (7 Gold, gift only)**.
+- **Chrono Wanderers** (Bane, Gatotkaca, Moskov) are summoned through Echomancer, not bought.
+- The owner uses **blessings** (+1 to a synergy), so 5 heroes + blessing reaches a 6-tier. Always support this.
+- **Chou** (owner's commander): Lv1 +2 Gold after a win; Lv2 (600 commander EXP) +2 Gold after a loss too. Pure economy, so boards that need level 9–10 suit it.
+
+### The owner's two reference lineups (both in `presets.ts`)
+
+1. **SPECTRE 6 (5 + blessing) + Mage 4 + Balmond:** Alpha, Hilda, Atlas, Balmond (Mecha), Terizla in front; Mathilda in the middle; Valentina (carry, back-left corner), Lucy, Vale, Pharsa (carry, back-right corner). Active: SPECTRE 6, Mage 4, Titan 2, Dauntless 2, Defender 2.
+2. **Starbelle 6 (5 + blessing) + Shadeweaver 3 + Frostrider:** Hylos, Lolita, Edith, Fanny in front; Zhuxin and Popol+Kupa (same tile) in the middle; Melissa (carry, Lightstick, back-left), Miya, Kadita in the back. Carries are Melissa and Popol. The owner explicitly does **not** want Deadeye as a focus. Their latest refinement stacks **Fanny, Popol and Kadita in one column** so Kadita's wind speeds up both attackers. `presets.ts` already has all three in column index 5.
+
+---
+
+## 4. Data sources and how to update them
+
+| File | Contents | Source |
+|---|---|---|
+| `src/lib/heroes.ts` | 56 heroes: name, cost (1–5, Alpha 7), synergies, `special` (gift/summon) | mcggdb.com S8 hero list, Dec 2026 |
+| `src/lib/synergies.ts` | Every synergy's tiers, effect text and `mods` (machine-readable stats) | mcggdb.com S8 synergy pages |
+
+- Tiers whose numbers are our estimates carry `approx: true` (Dragonslayer assumes 2 Dragon Soul stacks; Dawnbringer equipment and Titan 10 are rough). The UI labels them.
+- **Defender's DEF is entered ×1.5** because the bonus doubles for the first 20s of a fight. That's documented in the modal; keep the modal in sync if you change it.
+- `damageType()` in `heroes.ts` guesses magic vs physical from synergies (Mage/Stargazer = magic). This is a heuristic; replace it with real data if available.
+- `defaultRow()` guesses front/middle/back placement from synergies. It's used for auto-placement only.
+- **Licensing:** mcggdb.com is a fan site. Before heavy promotion, check their terms and credit them (the modal and footer already credit "public community sources (mcggdb.com)"). Moonton owns all names.
+
+**In-game data:** the owner has the MCGG Windows client (`C:\Program Files (x86)\MagicChessGoGo\moontonmcgglauncher.exe`). The game runs elevated (anti-cheat), so automated screen reading is blocked. The plan is for the owner to screenshot encyclopedia, hero and synergy pages and leaderboards, then cross-check `heroes.ts` and `synergies.ts` against them. Treat in-game text as the source of truth over the fan site.
+
+---
+
+## 5. How scoring works (read before touching `lib/score.ts`)
+
+1. **Base value per hero** = `costWeight[cost] × starWeight[star]` (cost 1→1, 2→1.3, 3→1.7, 4→2.2, 5→2.8, 7→3.8; star 1→1, 2→1.6, 3→3.2).
+2. **Counting:** unique heroes per synergy plus crystal traits plus `bonus`. A Fan is optionally counted as a Starbelle. The highest reached tier applies.
+3. **Mods** from active tiers apply to targets: `members`, `all`, `fan`, `column` (Shadeweaver columns), `mecha`, `riders`. A rider also counts as a member of its mount's synergies.
+4. **Per-hero multipliers:**
+   - Offense = (1+dmg%) × (1+ATK%) × (1+AS%×0.6) × crit factor (base crit damage +50%) × (1+pen/200) × Bruiser factors × (1+mana×0.04) × lifesteal factor. Magic ATK counts fully for magic heroes and ¼ for physical ones (and the reverse for physical ATK).
+   - Cheer: Starbelles get `cheer% × min(2, fanBase/unitBase)` ATK; the Fan gets `cheer%` itself.
+   - Frostrider mount share: rider ATK += `share% × mountBase/riderBase`.
+   - Defense = (1+DEF/100) × (1+shield%) / (1−DR%) × heal factor × lifesteal factor.
+5. **Row weights:** offense front/mid/back = 0.6/0.9/1.0, carries 2.0; defense = 1.0/0.6/0.35. A mount adds its base to the rider's defense.
+6. **Power** = 10 × (0.6×offense + 0.4×defense + 0.5×utility). Utility covers economy, items and crowd control from tiers such as Echomancer and Scavenger.
+7. **Grade** compares power with `PAR_BY_LEVEL` (85% of the optimizer's best 2★ board at that level): S ≥ 115%, A ≥ 95%, B ≥ 75%, C ≥ 55%, else D. **If you change weights or synergy data, recalibrate par** by rerunning the optimizer per level (see `scripts/score-check.ts`; the calibration snippet is described there).
+
+Sanity results at calibration (level 10, 2★): SPECTRE+Mage+Balmond ≈ 677 (A), Starbelle 6 board ≈ 530–554 (B), random junk ≈ 345 (D). The optimizer's unconstrained level-10 best was Mage 6 + Shadeweaver 3.
+
+**Known scoring biases to address:**
+- High-cost heroes dominate because base value scales with cost. The optimizer therefore under-values cheap, synergy-dense boards.
+- Hero skills are not modelled at all, so two 5-Gold heroes score the same before synergies.
+- Contested-hero risk and how hard a lineup is to assemble aren't modelled.
+- Starbelle cheer and Frostrider share use cost-based ATK proxies, not real ATK.
+
+---
+
+## 6. Code map
+
+```
+src/
+  app/
+    layout.tsx         metadata, viewport
+    page.tsx           renders <Builder/>
+    globals.css        Tailwind v4 @theme tokens (ink/panel/line/gold/violet), .hex clip-path
+  components/
+    Builder.tsx        all lineup state and actions (add, move, swap, pair, patch, remove, blessings, presets, modals, autosave)
+    Board.tsx          3×7 grid, drag/drop, markers, Shadeweaver column highlight
+    HeroPool.tsx       searchable list
+    HeroToken.tsx      original hexagon badge (no game art)
+    Inspector.tsx      per-unit settings
+    SynergyPanel.tsx   active and near-active synergies
+    ScorePanel.tsx     grade, power, bars, warnings (exports GRADE_COLORS)
+    HowItWorks.tsx     transparency modal
+    OptimizerModal.tsx search UI
+    CreatorCard.tsx    fixed-size social card (inline styles only, for html-to-image)
+    ExportModal.tsx    card options, PNG download, copy link
+    Modal.tsx          native <dialog> wrapper
+  lib/
+    heroes.ts  synergies.ts  score.ts  optimize.ts  share.ts  presets.ts
+scripts/score-check.ts  scores sample boards, round-trips share codes, times the optimizer
+```
+
+Conventions:
+- Pure logic lives in `lib/` with **relative imports** so `tsx scripts/...` works without path aliases. Components use `@/`.
+- `CreatorCard` must use **inline styles and fixed px sizes**: `html-to-image` clones the DOM, and Tailwind classes or transforms on ancestors can render wrong.
+- The share format is versioned (`"1."` prefix) and stores hero **indices** into `HEROES`. **Reordering or removing heroes breaks old links**: append new heroes at the end, or bump to `"2."` with a migration in `decodeLineup`.
+- localStorage access is always wrapped in try/catch.
+
+---
+
+## 7. Run and verify
+
+```bash
+npm install
+npm run dev            # http://localhost:3000
+npm run build          # must pass before every push
+npm run test:score     # prints sample scores and optimizer results; should finish in a few seconds
+```
+
+Manual smoke test after UI changes: load both Examples; open Melissa's settings; open Creator card and download the story PNG; run Find best lineup at level 10; check a 390px-wide viewport (the hero list must scroll inside its panel, and the footer must not overlap).
+
+---
+
+## 8. Backlog (priority order)
+
+1. **Deploy to Vercel** (section 9) and put the live URL in the README.
+2. **Data check against the in-game encyclopedia** (owner's screenshots): costs, synergies, tier numbers. Fix `heroes.ts` and `synergies.ts` and recalibrate par.
+3. **Commander support:** pick a commander (start with Chou); show its economy effect, and later weight power by level reachability.
+4. **Compare mode:** A vs B side by side, and a compare card for TikTok ("Which is stronger?").
+5. **Shareable OG images** for share links (Next.js `ImageResponse` at `/api/og?l=…`) so links preview nicely on social apps.
+6. **Short share URLs:** if links get too long, add a tiny KV store (Vercel KV/Upstash) for `/l/<id>`.
+7. **Counter helper:** given an enemy lineup, show which synergies hurt it (penetration vs DEF walls, DEF vs FAIRY TAIL damage, and so on). The reasoning from the design chat is in section 10.
+8. **Optimizer quality:** add a "difficulty to assemble" penalty, allow forcing specific synergies (e.g. "must include Starbelle 6"), and lower the cost bias.
+9. **Season switching:** move data into `data/s8/` so a new season is a new folder.
+10. Analytics (privacy-friendly, e.g. Vercel Analytics) to see which features creators use.
+
+---
+
+## 9. Deploying to Vercel
+
+- Framework preset Next.js, root `/`, build `next build`, no env vars.
+- Import `raldblox/mcgg-sim` in the Vercel dashboard (vercel.com/new) so every push to `main` deploys, **or** run `vercel --prod` from the project folder after `vercel login`, then `vercel git connect`.
+- After deploying, open the URL, load an example, and confirm the creator card downloads (html-to-image needs no server). Add the URL to `README.md` and to the page metadata if you set `metadataBase`.
+
+---
+
+## 10. Strategy context from the design chat (useful for features and content)
+
+- SPECTRE is the strongest flat damage synergy (60% at 6, free gifts, Alpha). Its weakness is a second SPECTRE player (only 7 heroes). The fallback is a Mage/Titan pivot through Pharsa.
+- What counters SPECTRE+Mage: FAIRY TAIL 6 (+60% DMG, +40 DEF; true damage at 10), Swiftblade 6 (penetration cancels flat DEF), Dauntless and Defender walls, Weapon Master lifesteal, Phasewarper and Titan absorbing burst.
+- Cheap single-slot adds that turn on two synergies (e.g. Hylos = Shadeweaver + Defender; Balmond = Titan with Pharsa + Dauntless with Hilda) are the kind of insight the optimizer should surface and the creator card could label.
+- Owner preferences: data-driven reasoning from mechanics over community opinions; honesty about uncertainty; boards drawn on the real 3×7 grid.
+
+---
+
+## 11. Rules for working in this repo
+
+- Keep the "not a battle simulator" honesty everywhere: UI copy, README, card text and marketing.
+- No game art, logos or scraped images. No Moonton branding in the app name.
+- Run `npm run build` and `npm run test:score` before committing. Don't push a failing build.
+- Don't reorder `HEROES` without migrating share links.
+- Small, descriptive commits on `main` (or PRs if the owner asks).
