@@ -101,7 +101,7 @@ The owner (GitHub `raldblox`, based in the Philippines) plays MCGG with the **Ch
    - Defense = (1+DEF/100) × (1+shield%) / (1−DR%) × heal factor × lifesteal factor.
 5. **Row weights:** offense front/mid/back = 0.6/0.9/1.0, carries 2.0; defense = 1.0/0.6/0.35. A mount adds its base to the rider's defense.
 6. **Power** = 10 × (0.6×offense + 0.4×defense + 0.5×utility). Utility covers economy, items and crowd control from tiers such as Echomancer and Scavenger.
-7. **Grade** compares power with `PAR_BY_LEVEL` (85% of the optimizer's best 2★ board at that level): S ≥ 115%, A ≥ 95%, B ≥ 75%, C ≥ 55%, else D. **If you change weights or synergy data, recalibrate par** by rerunning the optimizer per level (see `scripts/score-check.ts`; the calibration snippet is described there).
+7. **Grade** compares power with `PAR_BY_LEVEL` (85% of the optimizer's best 2★ board at that level): S ≥ 115%, A ≥ 95%, B ≥ 75%, C ≥ 55%, else D. **If you change weights or synergy data, recalibrate par** with `npm run calibrate` and paste its output into `PAR_BY_LEVEL`.
 
 Sanity results at calibration (level 10, 2★): SPECTRE+Mage+Balmond ≈ 677 (A), Starbelle 6 board ≈ 530–554 (B), random junk ≈ 345 (D). The optimizer's unconstrained level-10 best was Mage 6 + Shadeweaver 3.
 
@@ -154,6 +154,7 @@ npm install
 npm run dev            # http://localhost:3000
 npm run build          # must pass before every push
 npm run test:score     # prints sample scores and optimizer results; should finish in a few seconds
+npm run calibrate      # recomputes grade baselines after scoring or data changes
 ```
 
 Manual smoke test after UI changes: load both Examples; open Melissa's settings; open Creator card and download the story PNG; run Find best lineup at level 10; check a 390px-wide viewport (the hero list must scroll inside its panel, and the footer must not overlap).

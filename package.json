@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test:score": "tsx scripts/score-check.ts"
+    "test:score": "tsx scripts/score-check.ts",
+    "calibrate": "tsx scripts/calibrate.ts"
   },
   "dependencies": {
     "html-to-image": "^1.11.13",
