@@ -1,5 +1,6 @@
 // Season 8 synergies with their published tier numbers.
-// Source: mcggdb.com S8 synergy pages (Dec 2026).
+// Source: mcggdb.com S8 synergy pages (Dec 2026), checked against the in-game
+// Synergy Guide (Gallery) on 2026-12-15. In-game text wins where they differ.
 // `mods` turn the text into numbers the scorer can use.
 // Where the game's own numbers are missing, `approx` marks our estimate.
 
@@ -101,12 +102,12 @@ export const SYNERGIES: Synergy[] = [
     name: "Titan",
     kind: "faction",
     color: "#94a3b8",
-    summary: "Damage for Titans. One Titan on the Mech Platform becomes an invincible-at-start Super Mecha.",
+    summary: "Damage for Titans. One Titan on the Mech Platform becomes a Super Mecha with extra damage and damage reduction.",
     tiers: [
-      { n: 2, text: "+5% DMG. Mecha: +15% DMG, 5% DMG reduction.", mods: [{ target: "members", dmg: 5 }, { target: "mecha", dmg: 15, dr: 5, shield: 15 }] },
-      { n: 4, text: "+15% DMG. Mecha: +30% DMG, 10% DMG reduction.", mods: [{ target: "members", dmg: 15 }, { target: "mecha", dmg: 30, dr: 10, shield: 15 }] },
-      { n: 6, text: "+30% DMG. Mecha: +45% DMG, 25% DMG reduction.", mods: [{ target: "members", dmg: 30 }, { target: "mecha", dmg: 45, dr: 25, shield: 15 }] },
-      { n: 10, text: "All Titans become fully equipped Super Mechas.", mods: [{ target: "members", dmg: 75, dr: 25, shield: 50 }], utility: 20, approx: true },
+      { n: 2, text: "+5% DMG. Mecha: +15% DMG, 5% DMG reduction.", mods: [{ target: "members", dmg: 5 }, { target: "mecha", dmg: 15, dr: 5 }] },
+      { n: 4, text: "+15% DMG. Mecha: +30% DMG, 10% DMG reduction.", mods: [{ target: "members", dmg: 15 }, { target: "mecha", dmg: 30, dr: 10 }] },
+      { n: 6, text: "+30% DMG. Mecha: +45% DMG, 25% DMG reduction.", mods: [{ target: "members", dmg: 30 }, { target: "mecha", dmg: 45, dr: 25 }] },
+      { n: 10, text: "Every Titan gets all 6-Titan effects as a fully equipped Super Mecha, plus +50% Hybrid ATK and +300% HP.", mods: [{ target: "members", dmg: 75, dr: 25, atk: 50, shield: 300 }], utility: 20, approx: true },
     ],
   },
   {
@@ -118,7 +119,7 @@ export const SYNERGIES: Synergy[] = [
       { n: 2, text: "+20% DMG, +10 Hybrid DEF. 2 Mark types.", mods: [{ target: "members", dmg: 20, def: 10 }], utility: 1 },
       { n: 4, text: "+40% DMG, +25 Hybrid DEF. 4 Mark types.", mods: [{ target: "members", dmg: 40, def: 25 }], utility: 2 },
       { n: 6, text: "+60% DMG, +40 Hybrid DEF. 6 Mark types.", mods: [{ target: "members", dmg: 60, def: 40 }], utility: 3 },
-      { n: 10, text: "+100% DMG, +100 DEF. Ice and fire rain deal true damage.", mods: [{ target: "members", dmg: 100, def: 100 }], utility: 25 },
+      { n: 10, text: "+100% DMG, +300 Hybrid DEF. Ice rain (freeze 0.8s, true DMG 10% HP) and fire rain (true DMG 20% HP) hit all enemies.", mods: [{ target: "members", dmg: 100, def: 300 }], utility: 25 },
     ],
   },
   {
