@@ -3,6 +3,7 @@ import type { FieldBoard } from "./meta";
 import { COLS, ROWS, type Lineup, type Unit } from "./score";
 import { autoArrange } from "./suggest";
 import { allowedRows, coreRanged, isLegal } from "./formation";
+import { HERO_BY_ID } from "./heroes";
 import { arrange } from "./optimize";
 
 // Finds better tile positions by simulating fights. Hill climbing: try a swap or a move,
@@ -112,3 +113,29 @@ export async function optimizePositions(
 }
 
 export { allowedRows, isLegal };
+
+/** Average seconds the core heroes stay alive against these opponents (both sides). */
+export function coreLife(l: Lineup, opponents: Lineup[]): number {
+  const core = coreRanged(l);
+  let s = 0, n = 0;
+  for (const o of opponents) {
+    for (const [a, b, me] of [[l, o, 0], [o, l, 1]] as const) {
+      const r = simulate(a, b);
+      for (const f of r.fighters) if (f.side === me && core.has(f.uid.slice(2))) { s += f.diedAt ?? r.time; n++; }
+    }
+  }
+  return n ? s / n : 0;
+}
+
+/** Plain-language reasons a board's carries are exposed, whatever the layout. */
+export function exposureNotes(l: Lineup): string[] {
+  const f = l.units.filter((u) => !u.mountOf);
+  const front = f.filter((u) => u.row === 0);
+  const notes: string[] = [];
+  const cols = new Set(front.map((u) => u.col));
+  if (front.length < 4) notes.push(`Only ${front.length} front-liner${front.length === 1 ? "" : "s"}: they cover ${cols.size} of 7 columns.`);
+  const core = coreRanged(l);
+  const bare = f.filter((u) => core.has(u.uid) && !f.some((x) => x.row < u.row && Math.abs(x.col - u.col) <= 1));
+  if (bare.length) notes.push(`${bare.map((u) => HERO_BY_ID[u.heroId].name).join(", ")} ha${bare.length === 1 ? "s" : "ve"} no one in front within one column.`);
+  return notes;
+}

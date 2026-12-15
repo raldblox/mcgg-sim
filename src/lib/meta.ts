@@ -282,7 +282,7 @@ export function analyze(board: Lineup, field: FieldBoard[]): Analysis {
   if (carrySurvival !== null && carrySurvival < 0.25) weaknesses.push(`Carries rarely survive (${Math.round(carrySurvival * 100)}% of fights).`);
   if (topDealer && topDealer.share >= 0.4) weaknesses.push(`Relies on ${topDealer.name} for ${Math.round(topDealer.share * 100)}% of its damage: losing them loses the fight.`);
   else if (topDealer && topDealer.share < 0.22) strengths.push("Damage is spread across the board, so no single loss breaks it.");
-  if (losesTo.length) weaknesses.push(`Struggles against ${losesTo.slice(0, 4).join(", ")}.`);
+  if (losesTo.length) weaknesses.push(`Struggles against ${[...new Set(losesTo)].slice(0, 4).join(", ")}.`);
 
-  return { winRate, beats, losesTo, strengths, weaknesses, avgWinTime, frontHold, carrySurvival, topDealer, fights: games };
+  return { winRate, beats: [...new Set(beats)], losesTo: [...new Set(losesTo)], strengths, weaknesses, avgWinTime, frontHold, carrySurvival, topDealer, fights: games };
 }

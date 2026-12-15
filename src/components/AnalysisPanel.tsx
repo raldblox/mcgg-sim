@@ -3,6 +3,7 @@
 import { useDeferredValue, useMemo } from "react";
 import { fieldFor } from "@/lib/field";
 import { analyze } from "@/lib/meta";
+import { exposureNotes } from "@/lib/position";
 import type { Lineup } from "@/lib/score";
 
 /** Fights the current board against the field for its level and explains the result. */
@@ -43,9 +44,9 @@ export default function AnalysisPanel({ lineup, onOpenBattle }: { lineup: Lineup
               ))}
             </ul>
           )}
-          {a.weaknesses.length > 0 && (
+          {(a.weaknesses.length > 0 || exposureNotes(lineup).length > 0) && (
             <ul className="space-y-1">
-              {a.weaknesses.map((s) => (
+              {[...exposureNotes(lineup), ...a.weaknesses].map((s) => (
                 <li key={s} className="flex gap-1.5 text-amber-200"><span aria-hidden="true">▼</span>{s}</li>
               ))}
             </ul>

@@ -10,7 +10,7 @@ import {
 import { decodeLineup, encodeLineup } from "@/lib/share";
 import { topOpponents } from "@/lib/field";
 import { analyze } from "@/lib/meta";
-import { optimizePositions } from "@/lib/position";
+import { coreLife, exposureNotes, optimizePositions } from "@/lib/position";
 import { applyMove, autoArrange, fillBoard, suggestMoves } from "@/lib/suggest";
 import { SYNERGIES } from "@/lib/synergies";
 import Board from "./Board";
@@ -67,7 +67,7 @@ export default function Builder() {
 
   useEffect(() => {
     if (!toast) return;
-    const t = setTimeout(() => setToast(""), 2500);
+    const t = setTimeout(() => setToast(""), Math.max(2500, toast.length * 70));
     return () => clearTimeout(t);
   }, [toast]);
 
@@ -408,20 +408,25 @@ export default function Builder() {
               if (lineup.units.length < 2) return;
               const start = lineup;
               const opp = topOpponents(start.level);
-              const before = analyze(start, opp).winRate;
+              const opps = opp.map((o) => ({ ...o.lineup, level: start.level }));
+              const winBefore = analyze(start, opp).winRate;
+              const lifeBefore = coreLife(start, opps);
               setPosBusy("Testing 0%");
               const res = await optimizePositions(start, opp, {
-                steps: 120, yieldEvery: 8,
+                steps: 150, yieldEvery: 8,
                 onProgress: (p) => setPosBusy(`Testing ${Math.round((p.step / p.steps) * 100)}%`),
               });
               setPosBusy(undefined);
-              const after = analyze(res.lineup, opp).winRate;
-              if (after > before) {
+              const notes = exposureNotes(res.after > res.before ? res.lineup : start);
+              const tail = notes.length ? ` Weak spot: ${notes.join(" ")}` : "";
+              if (res.after > res.before + 0.01) {
+                const winAfter = analyze(res.lineup, opp).winRate;
+                const lifeAfter = coreLife(res.lineup, opps);
                 setLineup((l) => (l === start ? res.lineup : l));
                 setSelected(null);
-                setToast(`Better positions: wins vs top boards ${Math.round(before * 100)}% → ${Math.round(after * 100)}%.`);
+                setToast(`Repositioned: wins vs top boards ${Math.round(winBefore * 100)}% → ${Math.round(winAfter * 100)}%, core heroes survive ${lifeBefore.toFixed(1)} s → ${lifeAfter.toFixed(1)} s.${tail}`);
               } else {
-                setToast("Current positions are already the best found.");
+                setToast(`No better layout found (wins ${Math.round(winBefore * 100)}%, core heroes survive ${lifeBefore.toFixed(1)} s).${tail}`);
               }
             }}
             onFill={() => {
@@ -470,7 +475,7 @@ export default function Builder() {
       </footer>
 
       {toast && (
-        <div role="status" className="fixed bottom-4 left-1/2 -translate-x-1/2 rounded-lg bg-panel-2 px-4 py-2 text-sm shadow-lg ring-1 ring-line">
+        <div role="status" className="fixed bottom-4 left-1/2 z-30 w-[min(92vw,560px)] -translate-x-1/2 rounded-lg bg-panel-2 px-4 py-2 text-sm shadow-lg ring-1 ring-line">
           {toast}
         </div>
       )}
