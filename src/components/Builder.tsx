@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { HERO_BY_ID, defaultRow } from "@/lib/heroes";
 import { newUid } from "@/lib/optimize";
 import { PRESETS } from "@/lib/presets";
@@ -8,15 +8,18 @@ import {
   emptyLineup, mechaUnit, scoreLineup, type Lineup, type Unit,
 } from "@/lib/score";
 import { decodeLineup, encodeLineup } from "@/lib/share";
+import { applyMove, autoArrange, fillBoard, suggestMoves } from "@/lib/suggest";
 import { SYNERGIES } from "@/lib/synergies";
 import Board from "./Board";
 import CommanderPanel from "./CommanderPanel";
 import ExportModal from "./ExportModal";
+import GalleryTable from "./GalleryTable";
 import HeroPool from "./HeroPool";
 import HowItWorks from "./HowItWorks";
 import Inspector from "./Inspector";
 import OptimizerModal from "./OptimizerModal";
 import ScorePanel from "./ScorePanel";
+import SuggestPanel from "./SuggestPanel";
 import SynergyPanel from "./SynergyPanel";
 
 const STORAGE_KEY = "ll-lineup-v1";
@@ -60,6 +63,15 @@ export default function Builder() {
   }, [toast]);
 
   const score = useMemo(() => scoreLineup(lineup), [lineup]);
+  // Suggestions re-score every candidate move, so compute them off the urgent path.
+  const deferred = useDeferredValue(lineup);
+  const allMoves = useMemo(() => suggestMoves(deferred, { limit: 80 }), [deferred]);
+  const hints = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const mv of allMoves) if (!m.has(mv.hero.id)) m.set(mv.hero.id, mv.delta);
+    return m;
+  }, [allMoves]);
+  const boardFull = lineup.units.length >= lineup.level;
   const mecha = mechaUnit(lineup);
   const usedIds = useMemo(() => new Set(lineup.units.map((u) => u.heroId)), [lineup.units]);
   const shareUrl = useMemo(() => {
@@ -284,6 +296,14 @@ export default function Builder() {
             </p>
           </section>
 
+          <GalleryTable
+            level={lineup.level}
+            usedIds={usedIds}
+            active={score.active}
+            hints={hints}
+            onPick={(id) => addHero(id)}
+          />
+
           {sel && (
             <Inspector
               unit={sel}
@@ -335,6 +355,31 @@ export default function Builder() {
 
         <aside className="order-3 flex flex-col gap-3 lg:order-3">
           <ScorePanel score={score} level={lineup.level} onHowItWorks={() => setModal("how")} />
+          <SuggestPanel
+            moves={allMoves.slice(0, 6)}
+            full={boardFull}
+            level={lineup.level}
+            canFill={!boardFull && lineup.units.length > 0}
+            onApply={(m) => {
+              update((l) => applyMove(l, m));
+              setToast(m.kind === "swap" ? `Swapped ${m.out?.name} for ${m.hero.name} (+${m.delta}).` : `Added ${m.hero.name} (+${m.delta}).`);
+            }}
+            onArrange={() => {
+              const before = score.power;
+              const next = autoArrange(lineup);
+              setLineup(next);
+              setSelected(null);
+              const after = scoreLineup(next).power;
+              setToast(after > before ? `Rearranged: power ${before} → ${after}.` : "Already the best arrangement found.");
+            }}
+            onFill={() => {
+              const next = fillBoard(lineup);
+              if (!next) return;
+              setLineup(next);
+              setSelected(null);
+              setToast(`Filled to level ${lineup.level}: power ${score.power} → ${scoreLineup(next).power}.`);
+            }}
+          />
           <SynergyPanel active={score.active} />
         </aside>
       </main>

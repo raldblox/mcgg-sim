@@ -1,3 +1,4 @@
+import { autoArrange, fillBoard, suggestMoves } from "../src/lib/suggest";
 import { commanderFit } from "../src/lib/commanders";
 import { autoPlace, optimize } from "../src/lib/optimize";
 import { scoreLineup, type Lineup } from "../src/lib/score";
@@ -45,4 +46,20 @@ for (const level of [6, 8, 9, 10]) {
     const f = commanderFit({ ...b, commander: { id: "chou", level: 1 } })!;
     console.log("chou fit", b.title.padEnd(32), f.verdict, "needs L" + f.needsLevel);
   }
+}
+
+{
+  // Suggestions: next best adds on a partial board, best swaps on a full one, auto-arrange and fill.
+  const partial: Lineup = { ...boards[0], units: boards[0].units.slice(0, 6), level: 10 };
+  let t = Date.now();
+  const adds = suggestMoves(partial);
+  console.log(`adds (${Date.now() - t}ms)`, adds.map((m) => `${m.hero.name} +${m.delta} [${m.unlocks.join("/")}] ${m.odds}%`).join(" | "));
+  t = Date.now();
+  const swaps = suggestMoves(boards[1]);
+  console.log(`swaps (${Date.now() - t}ms)`, swaps.slice(0, 4).map((m) => `${m.out?.name}->${m.hero.name} +${m.delta}`).join(" | "));
+  const messy: Lineup = { ...boards[0], units: boards[0].units.map((u, i) => ({ ...u, carry: false, row: i % 3, col: (i * 2) % 7 })) };
+  console.log("arrange", scoreLineup(messy).power, "->", scoreLineup(autoArrange(messy)).power);
+  t = Date.now();
+  const filled = fillBoard(partial)!;
+  console.log(`fill (${Date.now() - t}ms)`, scoreLineup(partial).power, "->", scoreLineup(filled).power, filled.units.map((u) => u.heroId).join(" "));
 }

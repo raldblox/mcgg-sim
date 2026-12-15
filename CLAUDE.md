@@ -47,6 +47,9 @@ The owner (GitHub `raldblox`, based in the Philippines) plays MCGG with the **Ch
 | Share link `?l=1.<base64url json>` plus localStorage autosave | `lib/share.ts` |
 | Creator card: 1080×1920 story or 1080×1080 square PNG, handle, subtitle, accent colour, grade toggle; story layout keeps a 300px bottom margin for TikTok captions | `components/CreatorCard.tsx`, `components/ExportModal.tsx` |
 | Two example lineups (the owner's real boards) | `lib/presets.ts` |
+| **Hero table**: the in-game Gallery layout (factions × roles, checked cell by cell against the client). Shows counts per synergy, the power each hero would add, and fades heroes the shop can't roll at your level | `lib/gallery.ts`, `components/GalleryTable.tsx` |
+| **Suggestions**: best next hero (or best swap when full), with synergies turned on and shop odds; Auto-arrange (tries carry pairs, gives the Lightstick and Mech Platform); Fill to level (optimizer around your heroes) | `lib/suggest.ts`, `components/SuggestPanel.tsx` |
+| S8 economy rules: shop odds, pool copies, EXP, gold, interest, loss damage (from mcggdb; not yet checked in game). Used for shop-odds filtering now, and for the full-game simulator next | `lib/rules.ts` |
 | Commander picker (Chou only so far) with skill level, gold summary and a "fit" verdict (good/okay/weak) from the board's shape; kept across presets, Clear and optimizer results; saved in share links; shown on the creator card footer. **Never changes power.** | `lib/commanders.ts`, `components/CommanderPanel.tsx` |
 
 ---
@@ -86,6 +89,8 @@ The owner (GitHub `raldblox`, based in the Philippines) plays MCGG with the **Ch
 - `damageType()` in `heroes.ts` guesses magic vs physical from synergies (Mage/Stargazer = magic). This is a heuristic; replace it with real data if available.
 - `defaultRow()` guesses front/middle/back placement from synergies. It's used for auto-placement only.
 - **Licensing:** mcggdb.com is a fan site. Before heavy promotion, check their terms and credit them (the modal and footer already credit "public community sources (mcggdb.com)"). Moonton owns all names.
+
+**Capturing in-game data:** `scripts/capture.ps1` saves screenshots of the game window, and only while the game is the window in front, to `captures/` (git-ignored). The owner navigates; Claude reads the frames. The synergy guide was checked this way on 2026-12-15. Still to capture: hero detail pages (stats and skill numbers per star), the other equipment tabs, Encyclopedia rules (starting HP, creep rounds, selling, Go Go Cards, Chou), and ranked matches for checking the score against real fights.
 
 **In-game data:** the owner has the MCGG Windows client (`C:\Program Files (x86)\MagicChessGoGo\moontonmcgglauncher.exe`). The game runs elevated (anti-cheat), so automated screen reading is blocked. The plan is for the owner to screenshot encyclopedia, hero and synergy pages and leaderboards, then cross-check `heroes.ts` and `synergies.ts` against them. Treat in-game text as the source of truth over the fan site.
 

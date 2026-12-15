@@ -13,25 +13,36 @@ export const newUid = () => `u${Date.now().toString(36)}${(uidSeq++).toString(36
 
 /** Lay out heroes with simple rules: tanks front, carries in opposite back corners. */
 export function autoPlace(heroIds: string[], star: Unit["star"] = 2): Unit[] {
-  const units: Unit[] = heroIds.map((id) => ({
-    uid: newUid(), heroId: id, star, row: defaultRow(HERO_BY_ID[id]), col: 0,
-  }));
+  return arrange(heroIds.map((id) => ({ uid: newUid(), heroId: id, star, row: 0, col: 0 })));
+}
 
-  // Pair a Frostrider mount (front-liner) with a ranged Frostrider rider.
-  const fr = units.filter((u) => HERO_BY_ID[u.heroId].traits.includes("Frostrider"));
-  const mounts = fr.filter((u) => u.row === 0).sort((a, b) => unitBase(b) - unitBase(a));
-  const riders = fr.filter((u) => u.row !== 0).sort((a, b) => unitBase(b) - unitBase(a));
-  for (let i = 0; i < Math.min(mounts.length, riders.length); i++) {
-    mounts[i].mountOf = riders[i].uid;
-    riders[i].row = 1;
+/**
+ * Re-place existing units (keeping stars, crystals, Lightstick and mount pairs).
+ * `carryUids` forces the carries; otherwise the two strongest non-front fighters.
+ */
+export function arrange(input: Unit[], carryUids?: string[]): Unit[] {
+  const units: Unit[] = input.map((u) => ({ ...u, carry: false, row: defaultRow(HERO_BY_ID[u.heroId]), col: 0 }));
+
+  // Pair a Frostrider mount (front-liner) with a ranged Frostrider rider, unless pairs already exist.
+  if (!units.some((u) => u.mountOf)) {
+    const fr = units.filter((u) => HERO_BY_ID[u.heroId].traits.includes("Frostrider"));
+    const mounts = fr.filter((u) => u.row === 0).sort((a, b) => unitBase(b) - unitBase(a));
+    const riders = fr.filter((u) => u.row !== 0).sort((a, b) => unitBase(b) - unitBase(a));
+    for (let i = 0; i < Math.min(mounts.length, riders.length); i++) mounts[i].mountOf = riders[i].uid;
+  }
+  for (const m of units.filter((u) => u.mountOf)) {
+    const r = units.find((u) => u.uid === m.mountOf);
+    if (r) r.row = 1;
+    else m.mountOf = undefined;
   }
 
-  // Carries: the two strongest non-front fighters.
   const fighters = units.filter((u) => !u.mountOf);
-  const carries = fighters
-    .filter((u) => u.row !== 0)
-    .sort((a, b) => unitBase(b) - unitBase(a))
-    .slice(0, 2);
+  const carries = carryUids
+    ? fighters.filter((u) => carryUids.includes(u.uid))
+    : fighters
+        .filter((u) => u.row !== 0)
+        .sort((a, b) => unitBase(b) - unitBase(a))
+        .slice(0, 2);
   carries.forEach((c) => (c.carry = true));
 
   const taken = new Set<string>();
