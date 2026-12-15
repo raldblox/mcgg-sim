@@ -1,5 +1,5 @@
 {
- "source": "In-game Gallery > Hero Details, captured 2026-12-15 (patch 8.1). Transcribed from the owner's screenshots and spot-checked.",
+ "source": "In-game Gallery > Hero Details, captured 2026-12-15 (patch 8.1). Transcribed from the owner's screenshots and spot-checked. Alpha and the Chrono Wanderers (Bane, Gatotkaca, Moskov) are not in the Gallery.",
  "heroes": {
   "aldous": {
    "hp": [
@@ -2500,6 +2500,398 @@
     ]
    },
    "cost": 2
+  },
+  "vale": {
+   "hp": [
+    1550,
+    2790,
+    5020
+   ],
+   "atk": [
+    80,
+    120,
+    160
+   ],
+   "physAtk": [
+    80,
+    120,
+    160
+   ],
+   "magicAtk": [
+    80,
+    120,
+    160
+   ],
+   "as": [
+    0.75,
+    0.75,
+    0.75
+   ],
+   "range": [
+    4,
+    4,
+    4
+   ],
+   "mana0": [
+    20,
+    20,
+    20
+   ],
+   "mana": [
+    40,
+    40,
+    40
+   ],
+   "skill": "Wind Blade",
+   "skillAttrs": {
+    "Magic Bonus": [
+     "155%",
+     "155%",
+     "205%"
+    ]
+   },
+   "cost": 1
+  },
+  "irithel": {
+   "hp": [
+    1705,
+    3070,
+    5520
+   ],
+   "atk": [
+    110,
+    165,
+    220
+   ],
+   "physAtk": [
+    110,
+    165,
+    220
+   ],
+   "magicAtk": [
+    110,
+    165,
+    220
+   ],
+   "as": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "range": [
+    4,
+    4,
+    4
+   ],
+   "mana0": [
+    40,
+    40,
+    40
+   ],
+   "mana": [
+    60,
+    60,
+    60
+   ],
+   "skill": "Heavy Crossbow",
+   "skillAttrs": {
+    "Physical Bonus": [
+     "375%",
+     "375%",
+     "490%"
+    ]
+   },
+   "cost": 2
+  },
+  "edith": {
+   "hp": [
+    2615,
+    4705,
+    8890
+   ],
+   "atk": [
+    135,
+    205,
+    315
+   ],
+   "physAtk": [
+    135,
+    205,
+    315
+   ],
+   "magicAtk": [
+    135,
+    205,
+    315
+   ],
+   "as": [
+    0.65,
+    0.65,
+    0.65
+   ],
+   "range": [
+    1,
+    1,
+    1
+   ],
+   "mana0": [
+    60,
+    60,
+    60
+   ],
+   "mana": [
+    80,
+    80,
+    80
+   ],
+   "skill": "Onward",
+   "skillAttrs": {
+    "Physical Bonus": [
+     "500%",
+     "500%",
+     "890%"
+    ],
+    "Shield": [
+     "8%",
+     "8%",
+     "10%"
+    ]
+   },
+   "cost": 3
+  },
+  "ling": {
+   "hp": [
+    3545,
+    6380,
+    15770
+   ],
+   "atk": [
+    180,
+    270,
+    405
+   ],
+   "physAtk": [
+    180,
+    270,
+    405
+   ],
+   "magicAtk": [
+    180,
+    270,
+    405
+   ],
+   "as": [
+    0.75,
+    0.75,
+    0.75
+   ],
+   "range": [
+    1,
+    1,
+    1
+   ],
+   "mana0": [
+    90,
+    90,
+    90
+   ],
+   "mana": [
+    110,
+    110,
+    110
+   ],
+   "skill": "Tempest of Blades",
+   "skillAttrs": {
+    "Physical Bonus": [
+     "490%",
+     "490%",
+     "1180%"
+    ]
+   },
+   "cost": 4
+  },
+  "lucy": {
+   "hp": [
+    3100,
+    5580,
+    13795
+   ],
+   "atk": [
+    145,
+    220,
+    325
+   ],
+   "physAtk": [
+    145,
+    220,
+    325
+   ],
+   "magicAtk": [
+    145,
+    220,
+    325
+   ],
+   "as": [
+    0.75,
+    0.75,
+    0.75
+   ],
+   "range": [
+    4,
+    4,
+    4
+   ],
+   "mana0": [
+    50,
+    50,
+    50
+   ],
+   "mana": [
+    70,
+    70,
+    70
+   ],
+   "skill": "Taurus Impact",
+   "skillAttrs": {
+    "Magic Bonus": [
+     "210%",
+     "300%",
+     "600%"
+    ],
+    "Basic ATK DMG": [
+     "195%",
+     "300%",
+     "650%"
+    ]
+   },
+   "cost": 4
+  },
+  "balmond": {
+   "hp": [
+    4335,
+    7805,
+    53760
+   ],
+   "atk": [
+    230,
+    345,
+    740
+   ],
+   "physAtk": [
+    230,
+    345,
+    740
+   ],
+   "magicAtk": [
+    230,
+    345,
+    740
+   ],
+   "as": [
+    0.65,
+    0.65,
+    0.65
+   ],
+   "range": [
+    1,
+    1,
+    1
+   ],
+   "mana0": [
+    50,
+    50,
+    20
+   ],
+   "mana": [
+    70,
+    70,
+    170
+   ],
+   "skill": "Lethal Counter",
+   "skillAttrs": {
+    "Physical Bonus": [
+     "370%",
+     "370%",
+     "1200%"
+    ],
+    "Shield per Hit": [
+     "5%",
+     "5%",
+     "7%"
+    ],
+    "Spin DMG per Second": [
+     "90%",
+     "90%",
+     "165%"
+    ]
+   },
+   "cost": 5
+  },
+  "melissa": {
+   "hp": [
+    3565,
+    6415,
+    44205
+   ],
+   "atk": [
+    220,
+    330,
+    705
+   ],
+   "physAtk": [
+    220,
+    330,
+    705
+   ],
+   "magicAtk": [
+    220,
+    330,
+    705
+   ],
+   "as": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "range": [
+    12,
+    12,
+    12
+   ],
+   "mana0": [
+    20,
+    20,
+    20
+   ],
+   "mana": [
+    40,
+    40,
+    40
+   ],
+   "skill": "Eyes on You!",
+   "skillAttrs": {
+    "Summons per Cast": [
+     "1",
+     "2",
+     "3"
+    ],
+    "Physical Bonus": [
+     "160%",
+     "160%",
+     "320%"
+    ],
+    "ATK Speed Bonus": [
+     "20%",
+     "20%",
+     "200%"
+    ],
+    "Coordinated ATK DMG": [
+     "30%",
+     "30%",
+     "125%"
+    ]
+   },
+   "cost": 5
   }
  }
 }

@@ -99,7 +99,7 @@ The owner (GitHub `raldblox`, based in the Philippines) plays MCGG with the **Ch
 
 ## 5. How scoring works (read before touching `lib/score.ts`)
 
-Since 2026-12-15 the score uses **real per-star hero stats** from the in-game Hero Details pages (`src/data/s8/hero-stats.json`, read by `lib/heroStats.ts`). 45 of 56 heroes are captured; the rest (Vale, Irithel, Edith, Ling, Lucy, Balmond, Melissa, Alpha, Bane, Gatotkaca, Moskov) use the median of same-cost heroes, are flagged `estimated`, and trigger a warning. Capture their detail pages to replace the estimates.
+Since 2026-12-15 the score uses **real per-star hero stats** from the in-game Hero Details pages (`src/data/s8/hero-stats.json`, read by `lib/heroStats.ts`). 52 of 56 heroes are captured; the rest (Alpha, Bane, Gatotkaca, Moskov — not in the in-game Gallery) use the median of same-cost heroes, are flagged `estimated`, and trigger a warning. Capture their detail pages to replace the estimates.
 
 1. **Per hero:** HP, Hybrid ATK (the game shows Physical = Magic ATK), attack speed, Initial Mana Cap (first cast), Mana Cap (later casts), skill damage %. Skill % = biggest damage row + 50% of other damage rows (`SKILL_EXTRA_ROWS`); rows that are buffs, shields, stuns or HP-based are excluded by regex in `heroStats.ts`.
 2. **Damage over one fight** (`ASSUMPTIONS.fightSeconds` = 25 s): ATK × attack speed × T, plus casts × ATK × skill %. Mana: `manaPerAttack` = 10 per attack (assumption) + Stargazer mana/s.
@@ -112,6 +112,14 @@ Since 2026-12-15 the score uses **real per-star hero stats** from the in-game He
 Reference results (2★): SPECTRE+Mage+Balmond 700 (A at L10), Starbelle 6 board 620 (B), random junk 455 (C). The optimizer, the Fill button and the optimizer dialog default to the shop's max cost for the level.
 
 **Known limits:** skill effects that aren't damage (stuns, knock-ups, summons, ally heals), skill target counts, items, Go Go Cards, positioning beyond row weights and Shadeweaver columns, and the mana-per-attack value are not modelled or are assumptions. Next step to make it "really work": log real fights (board vs board, result) and fit `fightSeconds`, `manaPerAttack`, `SKILL_EXTRA_ROWS` and the weights to them.
+
+## 5b. Battle simulator, field and Best lineups (added 2026-12-15)
+
+- `lib/battle.ts` — deterministic fight between two boards on a 6×7 arena (ours y 3–5, enemy mirrored onto y 0–2). Uses `combatProfiles()` from `score.ts` (real stats + synergy effects), plus skill shields/stuns (`skillExtras`), Shadeweaver knock-ups, Phasewarper heal, lifesteal, DEF vs penetration (`100/(100+DEF−pen)`), Battle Acceleration after 30 s. Assumptions are in `BATTLE` and shown in the Battle tab: move 2 tiles/s to the nearest enemy, 10 mana per attack (`ASSUMPTIONS.manaPerAttack`) and 3 per hit taken, skill splash 40% within 1 tile, base DEF 20, average-value crits. Side order alternates each tick. ~3 ms per fight.
+- `lib/meta.ts` — `archetype(level, synergy)` builds the best board that runs a synergy as high as possible (shop-cost limited); `buildField` = one per synergy + highest power; `tournament` = round robin from both sides; `analyze(board, field)` → win rate, beats/loses to, strengths and weaknesses (win speed, front-line hold time, carry survival, damage concentration).
+- `src/data/s8/field.json` — precomputed field for levels 6–10 (`npm run field`, ~12 s). **Re-run after changing hero data, synergies or scoring.** `lib/field.ts` loads it.
+- UI is now three tabs: **Build** (board, Gallery-style hero table with search, sidebar: score, Strengths & weaknesses vs field, suggestions, synergies; blessings/commander under "options"), **Best lineups** (ranked field, optional "build around my heroes", Load / Battle / details), **Battle** (your board vs a field board, both sides, per-hero damage and death timeline). Boards over capacity are excluded from comparisons.
+- Known limits: no items, Go Go Cards, summons (Melissa's dolls, Chrono Wanderers), targeting beyond nearest enemy, or skill area beyond the splash rule. The field fills spare slots with individually strong 4–5 Gold units, so it is tougher than a real lobby where those are contested. Alpha and the Chrono Wanderers have estimated stats (not in the Gallery).
 
 ## 6. Code map
 

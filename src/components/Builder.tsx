@@ -14,7 +14,9 @@ import Board from "./Board";
 import CommanderPanel from "./CommanderPanel";
 import ExportModal from "./ExportModal";
 import GalleryTable from "./GalleryTable";
-import HeroPool from "./HeroPool";
+import AnalysisPanel from "./AnalysisPanel";
+import BattleView from "./BattleView";
+import BestLineups from "./BestLineups";
 import HowItWorks from "./HowItWorks";
 import Inspector from "./Inspector";
 import OptimizerModal from "./OptimizerModal";
@@ -33,6 +35,8 @@ export default function Builder() {
   const [modal, setModal] = useState<null | "how" | "opt" | "export">(null);
   const [blessing, setBlessing] = useState("");
   const [toast, setToast] = useState("");
+  const [tab, setTab] = useState<"build" | "best" | "battle">("build");
+  const [opponentId, setOpponentId] = useState<string | null>(null);
 
   // Load from a share link first, then from this browser.
   useEffect(() => {
@@ -209,188 +213,232 @@ export default function Builder() {
     setBlessing("");
   };
 
+  const levelSelect = (
+    <label className="flex items-center gap-1.5 text-sm">
+      <span className="text-muted">Level</span>
+      <select
+        value={lineup.level}
+        onChange={(e) => update((l) => ({ ...l, level: +e.target.value }))}
+        className="rounded-md border border-line bg-panel-2 px-2 py-1.5"
+      >
+        {Array.from({ length: 11 }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n}</option>)}
+      </select>
+    </label>
+  );
+
   return (
-    <div className="mx-auto flex min-h-screen max-w-[1500px] flex-col gap-3 p-3 lg:p-4">
-      <header className="flex flex-wrap items-center gap-3">
-        <div className="mr-auto flex items-center gap-2.5">
+    <div className="mx-auto flex min-h-screen max-w-[1400px] flex-col gap-3 p-3 lg:p-4">
+      <header className="sticky top-0 z-20 -mx-3 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line bg-ink/95 px-3 py-2 backdrop-blur lg:-mx-4 lg:px-4">
+        <div className="flex items-center gap-2.5">
           <div className="hex flex h-9 w-9 items-center justify-center bg-gold font-display text-sm font-black text-gold-ink" aria-hidden="true">LL</div>
-          <div>
+          <div className="hidden sm:block">
             <p className="font-display text-lg font-black leading-none">Lineup Lab</p>
-            <p className="text-xs text-muted">Magic Chess: Go Go · Season 8</p>
+            <p className="text-xs text-muted">Magic Chess: Go Go · S8</p>
           </div>
         </div>
-        <label className="sr-only" htmlFor="title">Lineup name</label>
-        <input
-          id="title"
-          value={lineup.title}
-          onChange={(e) => update((l) => ({ ...l, title: e.target.value.slice(0, 60) }))}
-          className="min-w-0 flex-1 rounded-lg border border-line bg-panel px-3 py-2 font-display font-bold sm:max-w-xs"
-        />
-        <select
-          aria-label="Load an example"
-          value=""
-          onChange={(e) => {
-            const p = PRESETS.find((x) => x.id === e.target.value);
-            if (p) {
-              setLineup((l) => ({ ...p.build(), commander: l.commander }));
-              setSelected(null);
-            }
-          }}
-          className="rounded-lg border border-line bg-panel px-2 py-2 text-sm"
-        >
-          <option value="">Examples…</option>
-          {PRESETS.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-        </select>
-        <button onClick={() => setModal("opt")} className="rounded-lg bg-violet px-3 py-2 text-sm font-semibold text-white">Find best lineup</button>
-        <button onClick={copyLink} className="rounded-lg border border-line px-3 py-2 text-sm font-semibold">Share</button>
-        <button onClick={() => setModal("export")} className="rounded-lg bg-gold px-3 py-2 text-sm font-bold text-gold-ink">Creator card</button>
+        <nav aria-label="Sections" className="flex rounded-lg bg-panel p-1">
+          {([
+            ["build", "Build"],
+            ["best", "Best lineups"],
+            ["battle", "Battle"],
+          ] as const).map(([id, label]) => (
+            <button
+              key={id}
+              onClick={() => setTab(id)}
+              aria-current={tab === id ? "page" : undefined}
+              className={`rounded-md px-3 py-1.5 text-sm font-semibold ${tab === id ? "bg-gold text-gold-ink" : "text-muted hover:text-text"}`}
+            >
+              {label}
+            </button>
+          ))}
+        </nav>
+        <div className="ml-auto flex items-center gap-2">
+          {levelSelect}
+          <button onClick={copyLink} className="rounded-lg border border-line px-3 py-1.5 text-sm font-semibold">Share</button>
+          <button onClick={() => setModal("export")} className="rounded-lg bg-gold px-3 py-1.5 text-sm font-bold text-gold-ink">Creator card</button>
+        </div>
       </header>
 
-      <main className="grid flex-1 gap-3 lg:grid-cols-[290px_minmax(0,1fr)_330px]">
-        <div className="order-2 h-[60vh] lg:order-1 lg:h-[calc(100vh-96px)] lg:sticky lg:top-3">
-          <HeroPool
-            usedIds={usedIds}
-            onPick={(id) => addHero(id)}
-          />
-        </div>
-
-        <div className="order-1 flex min-w-0 flex-col gap-3 lg:order-2">
-          <section className="rounded-2xl border border-line bg-panel p-3" aria-label="Board">
-            <div className="mb-3 flex flex-wrap items-center gap-2 text-sm">
-              <label className="flex items-center gap-2">
-                <span className="text-muted">Level</span>
+      {tab === "build" && (
+        <main className="grid flex-1 gap-3 lg:grid-cols-[minmax(0,1fr)_340px]">
+          <div className="flex min-w-0 flex-col gap-3">
+            <section className="rounded-2xl border border-line bg-panel p-3" aria-label="Board">
+              <div className="mb-3 flex flex-wrap items-center gap-2 text-sm">
+                <label className="sr-only" htmlFor="title">Lineup name</label>
+                <input
+                  id="title"
+                  value={lineup.title}
+                  onChange={(e) => update((l) => ({ ...l, title: e.target.value.slice(0, 60) }))}
+                  className="min-w-0 flex-1 rounded-lg border border-line bg-panel-2 px-3 py-1.5 font-display font-bold sm:max-w-xs"
+                />
+                <span className={`rounded-md px-2 py-1 text-xs font-semibold ${lineup.units.length > lineup.level ? "bg-red-500/20 text-red-200" : "bg-panel-2 text-muted"}`}>
+                  {lineup.units.length}/{lineup.level} heroes
+                </span>
                 <select
-                  value={lineup.level}
-                  onChange={(e) => update((l) => ({ ...l, level: +e.target.value }))}
-                  className="rounded-md border border-line bg-panel-2 px-2 py-1.5"
+                  aria-label="Load an example"
+                  value=""
+                  onChange={(e) => {
+                    const p = PRESETS.find((x) => x.id === e.target.value);
+                    if (p) {
+                      setLineup((l) => ({ ...p.build(), commander: l.commander }));
+                      setSelected(null);
+                    }
+                  }}
+                  className="rounded-md border border-line bg-panel-2 px-2 py-1.5 text-xs"
                 >
-                  {Array.from({ length: 11 }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n}</option>)}
+                  <option value="">Examples…</option>
+                  {PRESETS.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
                 </select>
-              </label>
-              <span className={`rounded-md px-2 py-1 text-xs font-semibold ${lineup.units.length > lineup.level ? "bg-red-500/20 text-red-200" : "bg-panel-2 text-muted"}`}>
-                {lineup.units.length}/{lineup.level} heroes
-              </span>
-              <span className="ml-auto hidden text-xs text-muted sm:inline">
-                Click a hero to add · drag or click to move · click a hero on the board for settings
-              </span>
-              <button
-                onClick={() => {
-                  if (lineup.units.length && !window.confirm("Clear the board?")) return;
-                  setLineup((l) => ({ ...emptyLineup(), title: l.title, level: l.level, commander: l.commander }));
-                  setSelected(null);
-                }}
-                className="rounded-md border border-line px-2 py-1 text-xs text-muted hover:text-text"
-              >
-                Clear
-              </button>
-            </div>
-            <Board
-              units={lineup.units}
-              selectedUid={selected}
-              targetTile={target}
-              mechaUid={mecha?.uid}
-              onTileClick={onTileClick}
-              onDropHero={(id, r, c) => addHero(id, [r, c])}
-              onDropUnit={(uid, r, c) => moveUnit(uid, r, c)}
-            />
-            <p className="mt-2 text-center text-[11px] text-muted">
-              ★ carry · ✦ Lightstick · ⬢ Mech Platform · ◆ crystal · indigo columns get Shadeweaver wind
-            </p>
-          </section>
-
-          <GalleryTable
-            level={lineup.level}
-            usedIds={usedIds}
-            active={score.active}
-            hints={hints}
-            onPick={(id) => addHero(id)}
-          />
-
-          {sel && (
-            <Inspector
-              unit={sel}
-              units={lineup.units}
-              score={score.units.find((u) => u.uid === sel.uid)}
-              onChange={(p) => patchUnit(sel.uid, p)}
-              onRemove={() => removeUnit(sel.uid)}
-              onPair={(partner) => pair(sel.uid, partner)}
-              onClose={() => setSelected(null)}
-            />
-          )}
-
-          <section className="rounded-2xl border border-line bg-panel p-3" aria-label="Blessings">
-            <h2 className="mb-2 font-display text-sm font-bold uppercase tracking-wider text-muted">Blessings & options</h2>
-            <div className="flex flex-wrap items-center gap-2 text-sm">
-              <label className="sr-only" htmlFor="bless">Add +1 to a synergy</label>
-              <select id="bless" value={blessing} onChange={(e) => setBlessing(e.target.value)} className="rounded-md border border-line bg-panel-2 px-2 py-1.5">
-                <option value="">+1 to a synergy…</option>
-                {SYNERGIES.map((s) => <option key={s.name} value={s.name}>{s.name}</option>)}
-              </select>
-              <button onClick={addBlessing} disabled={!blessing} className="rounded-md bg-panel-2 px-3 py-1.5 font-semibold disabled:opacity-50">Add</button>
-              {Object.entries(lineup.bonus).filter(([, n]) => n > 0).map(([k, n]) => (
+                <button onClick={() => setModal("opt")} className="rounded-md border border-line px-2 py-1.5 text-xs font-semibold">Optimizer</button>
                 <button
-                  key={k}
-                  onClick={() => update((l) => {
-                    const b = { ...l.bonus };
-                    if (b[k] > 1) b[k] -= 1; else delete b[k];
-                    return { ...l, bonus: b };
-                  })}
-                  className="rounded-full bg-cyan-500/15 px-3 py-1 text-xs font-semibold text-cyan-200"
-                  aria-label={`Remove one ${k} blessing`}
+                  onClick={() => {
+                    if (lineup.units.length && !window.confirm("Clear the board?")) return;
+                    setLineup((l) => ({ ...emptyLineup(), title: l.title, level: l.level, commander: l.commander }));
+                    setSelected(null);
+                  }}
+                  className="rounded-md border border-line px-2 py-1.5 text-xs text-muted hover:text-text"
                 >
-                  {k} +{n} ✕
+                  Clear
                 </button>
-              ))}
-            </div>
-            <label className="mt-2 flex items-center gap-2 text-xs text-muted">
-              <input
-                type="checkbox"
-                checked={lineup.lightstickCounts}
-                onChange={(e) => update((l) => ({ ...l, lightstickCounts: e.target.checked }))}
+              </div>
+              <Board
+                units={lineup.units}
+                selectedUid={selected}
+                targetTile={target}
+                mechaUid={mecha?.uid}
+                onTileClick={onTileClick}
+                onDropHero={(id, r, c) => addHero(id, [r, c])}
+                onDropUnit={(uid, r, c) => moveUnit(uid, r, c)}
               />
-              The Lightstick holder counts as a Starbelle (check in-game; unconfirmed for Season 8)
-            </label>
-          </section>
+              <p className="mt-2 text-center text-[11px] text-muted">
+                Click a hero below to add · drag or click to move · click a hero on the board for settings ·
+                ★ carry · ✦ Lightstick · ⬢ Mech Platform · ◆ crystal
+              </p>
+            </section>
 
-          <CommanderPanel lineup={lineup} onChange={(commander) => update((l) => ({ ...l, commander }))} />
-        </div>
+            {sel && (
+              <Inspector
+                unit={sel}
+                units={lineup.units}
+                score={score.units.find((u) => u.uid === sel.uid)}
+                onChange={(p) => patchUnit(sel.uid, p)}
+                onRemove={() => removeUnit(sel.uid)}
+                onPair={(partner) => pair(sel.uid, partner)}
+                onClose={() => setSelected(null)}
+              />
+            )}
 
-        <aside className="order-3 flex flex-col gap-3 lg:order-3">
-          <ScorePanel score={score} level={lineup.level} onHowItWorks={() => setModal("how")} />
-          <SuggestPanel
-            stale={staleMoves}
-            moves={allMoves.slice(0, 6)}
-            full={boardFull}
+            <GalleryTable
+              level={lineup.level}
+              usedIds={usedIds}
+              active={score.active}
+              hints={hints}
+              onPick={(id) => addHero(id)}
+            />
+
+            <details className="rounded-2xl border border-line bg-panel p-3">
+              <summary className="cursor-pointer font-display text-sm font-bold uppercase tracking-wider text-muted">
+                Blessings, commander & options
+              </summary>
+              <div className="mt-3 space-y-3">
+                <div className="flex flex-wrap items-center gap-2 text-sm">
+                  <label className="sr-only" htmlFor="bless">Add +1 to a synergy</label>
+                  <select id="bless" value={blessing} onChange={(e) => setBlessing(e.target.value)} className="rounded-md border border-line bg-panel-2 px-2 py-1.5">
+                    <option value="">+1 to a synergy (blessing)…</option>
+                    {SYNERGIES.map((s) => <option key={s.name} value={s.name}>{s.name}</option>)}
+                  </select>
+                  <button onClick={addBlessing} disabled={!blessing} className="rounded-md bg-panel-2 px-3 py-1.5 font-semibold disabled:opacity-50">Add</button>
+                  {Object.entries(lineup.bonus).filter(([, n]) => n > 0).map(([k, n]) => (
+                    <button
+                      key={k}
+                      onClick={() => update((l) => {
+                        const b = { ...l.bonus };
+                        if (b[k] > 1) b[k] -= 1; else delete b[k];
+                        return { ...l, bonus: b };
+                      })}
+                      className="rounded-full bg-cyan-500/15 px-3 py-1 text-xs font-semibold text-cyan-200"
+                      aria-label={`Remove one ${k} blessing`}
+                    >
+                      {k} +{n} ✕
+                    </button>
+                  ))}
+                </div>
+                <label className="flex items-center gap-2 text-xs text-muted">
+                  <input
+                    type="checkbox"
+                    checked={lineup.lightstickCounts}
+                    onChange={(e) => update((l) => ({ ...l, lightstickCounts: e.target.checked }))}
+                  />
+                  The Lightstick holder counts as a Starbelle (check in-game; unconfirmed for Season 8)
+                </label>
+                <CommanderPanel lineup={lineup} onChange={(commander) => update((l) => ({ ...l, commander }))} />
+              </div>
+            </details>
+          </div>
+
+          <aside className="flex flex-col gap-3">
+            <ScorePanel score={score} level={lineup.level} onHowItWorks={() => setModal("how")} />
+            <AnalysisPanel lineup={lineup} onOpenBattle={() => setTab("battle")} />
+            <SuggestPanel
+              stale={staleMoves}
+              moves={allMoves.slice(0, 6)}
+              full={boardFull}
+              level={lineup.level}
+              canFill={lineup.units.length < lineup.level && lineup.units.length > 0}
+              onApply={(m) => {
+                if (staleMoves) return;
+                update((l) => applyMove(l, m));
+                setToast(m.kind === "swap" ? `Swapped ${m.out?.name} for ${m.hero.name} (+${m.delta}).` : `Added ${m.hero.name} (+${m.delta}).`);
+              }}
+              onArrange={() => {
+                const before = score.power;
+                const next = autoArrange(lineup);
+                setLineup(next);
+                setSelected(null);
+                const after = scoreLineup(next).power;
+                setToast(after > before ? `Rearranged: power ${before} → ${after}.` : "Already the best arrangement found.");
+              }}
+              onFill={() => {
+                const next = fillBoard(lineup);
+                if (!next) return;
+                setLineup(next);
+                setSelected(null);
+                setToast(`Filled to level ${lineup.level}: power ${score.power} → ${scoreLineup(next).power}.`);
+              }}
+            />
+            <SynergyPanel active={score.active} />
+          </aside>
+        </main>
+      )}
+
+      {tab === "best" && (
+        <main className="flex-1">
+          <BestLineups
             level={lineup.level}
-            canFill={lineup.units.length < lineup.level && lineup.units.length > 0}
-            onApply={(m) => {
-              if (staleMoves) return;
-              update((l) => applyMove(l, m));
-              setToast(m.kind === "swap" ? `Swapped ${m.out?.name} for ${m.hero.name} (+${m.delta}).` : `Added ${m.hero.name} (+${m.delta}).`);
-            }}
-            onArrange={() => {
-              const before = score.power;
-              const next = autoArrange(lineup);
-              setLineup(next);
+            mine={lineup}
+            onLoad={(l) => {
+              setLineup((prev) => ({ ...l, level: prev.level, commander: prev.commander }));
               setSelected(null);
-              const after = scoreLineup(next).power;
-              setToast(after > before ? `Rearranged: power ${before} → ${after}.` : "Already the best arrangement found.");
+              setTab("build");
+              setToast(`Loaded ${l.title}.`);
             }}
-            onFill={() => {
-              const next = fillBoard(lineup);
-              if (!next) return;
-              setLineup(next);
-              setSelected(null);
-              setToast(`Filled to level ${lineup.level}: power ${score.power} → ${scoreLineup(next).power}.`);
+            onBattle={(f) => {
+              setOpponentId(f.id);
+              setTab("battle");
             }}
           />
-          <SynergyPanel active={score.active} />
-        </aside>
-      </main>
+        </main>
+      )}
+
+      {tab === "battle" && (
+        <main className="flex-1">
+          <BattleView mine={lineup} opponentId={opponentId} setOpponentId={setOpponentId} />
+        </main>
+      )}
 
       <footer className="pb-2 pt-4 text-center text-xs text-muted">
-        Fan-made tool, not affiliated with Moonton. Season 8 data from public community sources. The score compares
-        synergy value; it doesn&apos;t simulate fights.{" "}
+        Fan-made tool, not affiliated with Moonton. Hero stats and synergies from the game client (patch 8.1). Fights
+        are simulated with stated assumptions; test your top picks in a custom room.{" "}
         <button onClick={() => setModal("how")} className="underline underline-offset-2">How it works</button>
       </footer>
 

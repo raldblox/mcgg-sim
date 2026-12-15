@@ -83,3 +83,30 @@ export function heroStats(heroId: string, star: number): HeroStats {
 }
 
 export const MISSING_STATS = HEROES.filter((h) => !RAW[h.id]).map((h) => h.name);
+
+export type SkillExtras = {
+  shieldFlat: number; // flat shield on cast
+  shieldPct: number; // shield as % of max HP on cast
+  stun: number; // seconds of stun on the main target
+};
+
+/** Non-damage parts of a skill that the battle simulator models: self-shields and stuns. */
+export function skillExtras(heroId: string, star: number): SkillExtras {
+  const out: SkillExtras = { shieldFlat: 0, shieldPct: 0, stun: 0 };
+  const r = RAW[heroId];
+  if (!r) return out;
+  const i = Math.max(1, Math.min(3, star)) - 1;
+  for (const [label, vals] of Object.entries(r.skillAttrs)) {
+    const v = vals[i];
+    if (typeof v !== "string") continue;
+    const n = parseFloat(v);
+    if (!Number.isFinite(n)) continue;
+    if (/shield/i.test(label) && !/bonus/i.test(label)) {
+      if (v.includes("%")) out.shieldPct = Math.max(out.shieldPct, n);
+      else out.shieldFlat = Math.max(out.shieldFlat, n);
+    } else if (/stun/i.test(label)) {
+      out.stun = Math.max(out.stun, n);
+    }
+  }
+  return out;
+}

@@ -117,7 +117,7 @@ export function countSynergies(l: Lineup): ActiveSynergy[] {
 
 // ---- Scoring ------------------------------------------------------------
 
-type Stats = Required<Omit<Mod, "target">>;
+export type Stats = Required<Omit<Mod, "target">>;
 const zero = (): Stats => ({
   dmg: 0, atk: 0, magic: 0, phys: 0, as: 0, critC: 0, critD: 0, pen: 0, def: 0,
   shield: 0, dr: 0, ls: 0, mana: 0, heal: 0, basic: 0, double: 0, cheer: 0, mountShare: 0,
@@ -158,7 +158,19 @@ export function mechaUnit(l: Lineup): Unit | undefined {
   return titans.find((u) => u.mecha) ?? [...titans].sort((a, b) => unitBase(b) - unitBase(a))[0];
 }
 
-export function scoreLineup(l: Lineup): Score {
+export type SynergyState = {
+  active: ActiveSynergy[];
+  fighters: Unit[];
+  mountFor: Record<string, Unit>;
+  fan?: Unit;
+  mecha?: Unit;
+  shadeCols: Set<number>;
+  stats: Record<string, Stats>;
+  utility: number;
+};
+
+/** Which synergy bonuses each fighter gets. Shared by the score and the battle simulator. */
+export function synergyState(l: Lineup): SynergyState {
   const active = countSynergies(l);
   const fighters = l.units.filter((u) => !u.mountOf);
   const mountFor: Record<string, Unit> = {};
@@ -199,26 +211,53 @@ export function scoreLineup(l: Lineup): Score {
     }
   }
 
-  const units: UnitScore[] = [];
-  let off = 0, def = 0, off0 = 0, def0 = 0;
+  return { active, fighters, mountFor, fan, mecha, shadeCols, stats, utility };
+}
+
+/** A fighter's final combat numbers: real stats plus synergy effects. Used by the score and the battle sim. */
+export type CombatProfile = {
+  unit: Unit;
+  hero: Hero;
+  st: ReturnType<typeof heroStats>;
+  s: Stats;
+  mount?: Unit;
+  atk: number; // after ATK %, Starbelle cheer and Frostrider share
+  as: number; // attacks per second, incl. Bruiser double hits
+  hp: number; // incl. 80% of a Frostrider mount's HP
+};
+
+export function combatProfiles(l: Lineup, st0: SynergyState = synergyState(l)): CombatProfile[] {
+  const { fighters, mountFor, fan, stats } = st0;
   const fanAtk = fan ? heroStats(fan.heroId, fan.star).atk : 0;
-  for (const u of fighters) {
+  return fighters.map((u) => {
     const h = HERO_BY_ID[u.heroId];
     const s = stats[u.uid];
     const st = heroStats(u.heroId, u.star);
-    const base = unitBase(u);
     const mount = mountFor[u.uid];
     const ms = mount ? heroStats(mount.heroId, mount.star) : null;
-    const mountBase = mount ? unitBase(mount) : 0;
-
     // Flat ATK from other units: Starbelle cheer (% of the Fan's ATK) and Frostrider mount share.
     const flatAtk = (s.cheer > 0 && fan ? (s.cheer / 100) * fanAtk : 0) +
       (s.mountShare > 0 && ms ? (s.mountShare / 100) * ms.atk : 0);
-
     const dtype = damageType(h);
     const atkPct = s.atk + (dtype === "magic" ? s.magic + s.phys * 0.25 : s.phys + s.magic * 0.25);
-    const atk = st.atk * (1 + atkPct / 100) + flatAtk;
-    const as = st.as * (1 + s.as / 100) * (1 + s.double / 100);
+    return {
+      unit: u, hero: h, st, s, mount,
+      atk: st.atk * (1 + atkPct / 100) + flatAtk,
+      as: st.as * (1 + s.as / 100) * (1 + s.double / 100),
+      hp: st.hp + (ms ? (A.mountHpShare / 100) * ms.hp : 0),
+    };
+  });
+}
+
+export function scoreLineup(l: Lineup): Score {
+  const state = synergyState(l);
+  const { active, utility } = state;
+  const units: UnitScore[] = [];
+  let off = 0, def = 0, off0 = 0, def0 = 0;
+  for (const p of combatProfiles(l, state)) {
+    const { unit: u, hero: h, s, st, mount, atk, as, hp } = p;
+    const base = unitBase(u);
+    const mountBase = mount ? unitBase(mount) : 0;
     const crit = Math.min(100, s.critC) / 100;
     const mult =
       (1 + s.dmg / 100) *
@@ -230,7 +269,6 @@ export function scoreLineup(l: Lineup): Score {
     const dmg = soloDamage(atk, as, st.mana0, st.mana, st.skillPct, s.mana) * mult * (1 + (basicShare * s.basic) / 100);
     const dmg0 = soloDamage(st.atk, st.as, st.mana0, st.mana, st.skillPct, 0);
 
-    const hp = st.hp + (ms ? (A.mountHpShare / 100) * ms.hp : 0);
     const dmult =
       (1 + s.def / 100) *
       (1 + s.shield / 100) /
@@ -286,7 +324,7 @@ export function gradeFor(power: number, level: number): Score["grade"] {
 
 // Par = 85% of the optimizer's best 2-star board at each level, from costs the shop offers there (npm run calibrate).
 export const PAR_BY_LEVEL: Record<number, number> = {
-  1: 35, 2: 70, 3: 110, 4: 150, 5: 260, 6: 315, 7: 470, 8: 550, 9: 635, 10: 720, 11: 810,
+  1: 35, 2: 70, 3: 110, 4: 150, 5: 260, 6: 315, 7: 470, 8: 550, 9: 630, 10: 720, 11: 805,
 };
 
 function warnings(l: Lineup, active: ActiveSynergy[]): string[] {

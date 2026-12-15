@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { FACTIONS, GALLERY, ROLES, SPECIAL_HEROES } from "@/lib/gallery";
 import { HERO_BY_ID } from "@/lib/heroes";
 import { shopOdds } from "@/lib/rules";
@@ -28,6 +29,13 @@ export default function GalleryTable({
   onPick: (heroId: string) => void;
 }) {
   const byName = new Map(active.map((a) => [a.name, a]));
+  const [q, setQ] = useState("");
+  const needle = q.trim().toLowerCase();
+  const matches = (id: string) => {
+    if (!needle) return true;
+    const h = HERO_BY_ID[id];
+    return h.name.toLowerCase().includes(needle) || h.traits.some((t) => t.toLowerCase().includes(needle));
+  };
 
   const Header = ({ name, vertical }: { name: string; vertical?: boolean }) => {
     const a = byName.get(name);
@@ -63,7 +71,7 @@ export default function GalleryTable({
         onDragStart={(e) => e.dataTransfer.setData("hero", id)}
         onClick={() => onPick(id)}
         className={`relative rounded-md p-0.5 transition ${used ? "ring-2 ring-gold" : "hover:bg-panel-2"} ${
-          locked && !used ? "opacity-35" : ""
+          !matches(id) ? "opacity-15" : locked && !used ? "opacity-35" : ""
         }`}
         title={`${h.name} · ${h.cost} Gold · ${h.traits.join(", ")}${odds !== null ? ` · ${odds}% shop odds at level ${level}` : ""}${
           gain ? ` · +${gain} power` : ""
@@ -82,10 +90,18 @@ export default function GalleryTable({
 
   return (
     <section className="rounded-2xl border border-line bg-panel p-3" aria-label="Hero table">
-      <div className="mb-2 flex flex-wrap items-baseline gap-2">
-        <h2 className="font-display text-sm font-bold uppercase tracking-wider text-muted">Hero table</h2>
+      <div className="mb-2 flex flex-wrap items-center gap-2">
+        <h2 className="font-display text-sm font-bold uppercase tracking-wider text-muted">Heroes</h2>
+        <label className="sr-only" htmlFor="hero-search">Search heroes or synergies</label>
+        <input
+          id="hero-search"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder="Search hero or synergy"
+          className="w-48 rounded-md border border-line bg-panel-2 px-2 py-1 text-sm placeholder:text-muted"
+        />
         <p className="text-[11px] text-muted">
-          Same layout as the in-game Gallery. Green numbers = power gained. Faded = not in the shop at level {level}.
+          In-game Gallery layout. Green = power gained. Faded = not in the shop at level {level}.
         </p>
       </div>
       <div className="scroll-thin overflow-x-auto">
