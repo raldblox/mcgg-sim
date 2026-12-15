@@ -1,0 +1,3 @@
+# Never upload personal-use game art or screenshot captures to Vercel.
+public/heroes/
+captures/
