@@ -1,9 +1,9 @@
 "use client";
 
-import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { HERO_BY_ID, defaultRow } from "@/lib/heroes";
 import { newUid } from "@/lib/optimize";
-import { PRESETS } from "@/lib/presets";
+import { boardLayers, LAYERS, type LayerKind } from "@/lib/layers";
 import {
   emptyLineup, mechaUnit, scoreLineup, type Lineup, type Unit,
 } from "@/lib/score";
@@ -26,6 +26,7 @@ import OptimizerModal from "./OptimizerModal";
 import ScorePanel from "./ScorePanel";
 import SuggestPanel from "./SuggestPanel";
 import SynergyPanel from "./SynergyPanel";
+import SynergyStrip from "./SynergyStrip";
 import ThreeStarList from "./ThreeStarList";
 
 const STORAGE_KEY = "ll-lineup-v1";
@@ -218,6 +219,66 @@ export default function Builder() {
     setBlessing("");
   };
 
+  // ---- Positioning, fill and layers (on the board toolbar) ----------------
+  const bestPositions = async (start: Lineup, auto = false) => {
+    if (start.units.length < 2 || posBusy) return;
+    const opp = topOpponents(start.level);
+    const opps = opp.map((o) => ({ ...o.lineup, level: start.level }));
+    const winBefore = analyze(start, opp).winRate;
+    const lifeBefore = coreLife(start, opps);
+    setPosBusy(auto ? "Auto-positioning…" : "Testing 0%");
+    const res = await optimizePositions(start, opp, {
+      steps: auto ? 70 : 150, yieldEvery: 8,
+      onProgress: (p) => setPosBusy(`${auto ? "Auto-positioning" : "Testing"} ${Math.round((p.step / p.steps) * 100)}%`),
+    });
+    setPosBusy(undefined);
+    const improved = res.after > res.before + 0.01;
+    const notes = exposureNotes(improved ? res.lineup : start);
+    const tail = notes.length ? ` Weak spot: ${notes.join(" ")}` : "";
+    if (improved) {
+      const winAfter = analyze(res.lineup, opp).winRate;
+      const lifeAfter = coreLife(res.lineup, opps);
+      // Only apply if the board hasn't changed meanwhile.
+      setLineup((l) => (l === start ? res.lineup : l));
+      setToast(`${auto ? "Auto-positioned" : "Repositioned"}: wins vs top boards ${Math.round(winBefore * 100)}% → ${Math.round(winAfter * 100)}%, core heroes survive ${lifeBefore.toFixed(1)} s → ${lifeAfter.toFixed(1)} s.${tail}`);
+    } else if (!auto) {
+      setToast(`No better layout found (wins ${Math.round(winBefore * 100)}%, core heroes survive ${lifeBefore.toFixed(1)} s).${tail}`);
+    }
+  };
+
+  const fill = () => {
+    const next = fillBoard(lineup);
+    if (!next) return;
+    setLineup(next);
+    setSelected(null);
+    setToast(`Filled to capacity ${lineup.level}: power ${score.power} → ${scoreLineup(next).power}.`);
+  };
+
+  // Auto-position: re-optimize a moment after the heroes change (not when only positions change).
+  const [autoPos, setAutoPos] = useState(false);
+  useEffect(() => {
+    try { setAutoPos(localStorage.getItem("ll-autopos") === "1"); } catch {}
+  }, []);
+  const compKey = lineup.units
+    .map((u) => `${u.heroId}${u.star}${u.crystal ?? ""}${u.carry ? "*" : ""}${u.mountOf ? "m" : ""}`)
+    .sort()
+    .join(",") + `|${lineup.level}`;
+  useEffect(() => {
+    if (!autoPos || !loaded || lineup.units.length < 2) return;
+    const t = setTimeout(() => { void bestPositions(lineupRef.current, true); }, 900);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [compKey, autoPos, loaded]);
+  const lineupRef = useRef(lineup);
+  lineupRef.current = lineup;
+
+  const [layer, setLayer] = useState<LayerKind>("none");
+  const layerData = useMemo(
+    () => (layer === "none" || deferred.units.length < 2 ? null : boardLayers(deferred, topOpponents(deferred.level))),
+    [layer, deferred],
+  );
+  const layerInfo = LAYERS.find((x) => x.id === layer)!;
+
   const levelSelect = (
     <label className="flex items-center gap-1.5 text-sm">
       <span className="text-muted">Capacity</span>
@@ -268,7 +329,7 @@ export default function Builder() {
         <main className="grid flex-1 gap-3 lg:grid-cols-[minmax(0,1fr)_340px]">
           <div className="flex min-w-0 flex-col gap-3">
             <section className="rounded-2xl border border-line bg-panel p-3" aria-label="Board">
-              <div className="mb-3 flex flex-wrap items-center gap-2 text-sm">
+              <div className="mb-2 flex flex-wrap items-center gap-2 text-sm">
                 <label className="sr-only" htmlFor="title">Lineup name</label>
                 <input
                   id="title"
@@ -279,33 +340,50 @@ export default function Builder() {
                 <span className={`rounded-md px-2 py-1 text-xs font-semibold ${lineup.units.length > lineup.level ? "bg-red-500/20 text-red-200" : "bg-panel-2 text-muted"}`}>
                   {lineup.units.length}/{lineup.level} heroes
                 </span>
-                <select
-                  aria-label="Load an example"
-                  value=""
-                  onChange={(e) => {
-                    const p = PRESETS.find((x) => x.id === e.target.value);
-                    if (p) {
-                      setLineup((l) => ({ ...p.build(), commander: l.commander }));
-                      setSelected(null);
-                    }
-                  }}
-                  className="rounded-md border border-line bg-panel-2 px-2 py-1.5 text-xs"
-                >
-                  <option value="">Examples…</option>
-                  {PRESETS.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-                </select>
-                <button onClick={() => setModal("opt")} className="rounded-md border border-line px-2 py-1.5 text-xs font-semibold">Optimizer</button>
                 <button
                   onClick={() => {
                     if (lineup.units.length && !window.confirm("Clear the board?")) return;
                     setLineup((l) => ({ ...emptyLineup(), title: l.title, level: l.level, commander: l.commander }));
                     setSelected(null);
                   }}
-                  className="rounded-md border border-line px-2 py-1.5 text-xs text-muted hover:text-text"
+                  className="ml-auto rounded-md border border-line px-2 py-1.5 text-xs text-muted hover:text-text"
                 >
                   Clear
                 </button>
               </div>
+              <div className="mb-2 flex flex-wrap items-center gap-2 text-xs" role="toolbar" aria-label="Board actions">
+                <label className="flex items-center gap-1.5 rounded-md bg-panel-2 px-2 py-1.5 font-semibold" title="Re-optimize positions in simulated fights whenever your heroes change">
+                  <input
+                    type="checkbox"
+                    checked={autoPos}
+                    onChange={(e) => {
+                      setAutoPos(e.target.checked);
+                      try { localStorage.setItem("ll-autopos", e.target.checked ? "1" : "0"); } catch {}
+                    }}
+                  />
+                  Auto-position
+                </label>
+                <button onClick={() => bestPositions(lineup)} disabled={!!posBusy} className="rounded-md bg-violet px-2.5 py-1.5 font-semibold text-white disabled:opacity-60">
+                  {posBusy ?? "Best positions"}
+                </button>
+                <button onClick={fill} disabled={lineup.units.length >= lineup.level || !lineup.units.length} className="rounded-md border border-line px-2.5 py-1.5 font-semibold disabled:opacity-40">
+                  Fill to {lineup.level}
+                </button>
+                <button onClick={() => setModal("opt")} className="rounded-md border border-line px-2.5 py-1.5 font-semibold">Optimizer</button>
+                <label className="ml-auto flex items-center gap-1.5">
+                  <span className="text-muted">Layer</span>
+                  <select value={layer} onChange={(e) => setLayer(e.target.value as LayerKind)} className="rounded-md border border-line bg-panel-2 px-2 py-1">
+                    {LAYERS.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}
+                  </select>
+                </label>
+              </div>
+              {layer !== "none" && (
+                <p className="mb-2 text-[11px] text-muted">
+                  <span className="mr-1 inline-block h-2 w-2 rounded-sm align-middle" style={{ background: layerInfo.color }} />
+                  {layerInfo.hint}{layer !== "wind" && " — averaged over fights against the 6 strongest boards (both sides)."}
+                </p>
+              )}
+              <SynergyStrip active={score.active} />
               <Board
                 units={lineup.units}
                 selectedUid={selected}
@@ -314,6 +392,7 @@ export default function Builder() {
                 onTileClick={onTileClick}
                 onDropHero={(id, r, c) => addHero(id, [r, c])}
                 onDropUnit={(uid, r, c) => moveUnit(uid, r, c)}
+                heat={layer !== "none" && layerData ? { values: layerData[layer], color: layerInfo.color } : undefined}
               />
               <p className="mt-2 text-center text-[11px] text-muted">
                 Click a hero below to add · drag or click to move · click a hero on the board for settings ·
@@ -404,38 +483,7 @@ export default function Builder() {
                 setToast(after > before ? `Rearranged: power ${before} → ${after}.` : "Already the best arrangement found.");
               }}
               positionBusy={posBusy}
-            onBestPositions={async () => {
-              if (lineup.units.length < 2) return;
-              const start = lineup;
-              const opp = topOpponents(start.level);
-              const opps = opp.map((o) => ({ ...o.lineup, level: start.level }));
-              const winBefore = analyze(start, opp).winRate;
-              const lifeBefore = coreLife(start, opps);
-              setPosBusy("Testing 0%");
-              const res = await optimizePositions(start, opp, {
-                steps: 150, yieldEvery: 8,
-                onProgress: (p) => setPosBusy(`Testing ${Math.round((p.step / p.steps) * 100)}%`),
-              });
-              setPosBusy(undefined);
-              const notes = exposureNotes(res.after > res.before ? res.lineup : start);
-              const tail = notes.length ? ` Weak spot: ${notes.join(" ")}` : "";
-              if (res.after > res.before + 0.01) {
-                const winAfter = analyze(res.lineup, opp).winRate;
-                const lifeAfter = coreLife(res.lineup, opps);
-                setLineup((l) => (l === start ? res.lineup : l));
-                setSelected(null);
-                setToast(`Repositioned: wins vs top boards ${Math.round(winBefore * 100)}% → ${Math.round(winAfter * 100)}%, core heroes survive ${lifeBefore.toFixed(1)} s → ${lifeAfter.toFixed(1)} s.${tail}`);
-              } else {
-                setToast(`No better layout found (wins ${Math.round(winBefore * 100)}%, core heroes survive ${lifeBefore.toFixed(1)} s).${tail}`);
-              }
-            }}
-            onFill={() => {
-                const next = fillBoard(lineup);
-                if (!next) return;
-                setLineup(next);
-                setSelected(null);
-                setToast(`Filled to level ${lineup.level}: power ${score.power} → ${scoreLineup(next).power}.`);
-              }}
+            onFill={fill}
             />
             <ThreeStarList lineup={lineup} />
             <SynergyPanel active={score.active} />

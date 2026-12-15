@@ -105,7 +105,7 @@ export function buildField(level: number, opts: FieldOpts = {}): FieldBoard[] {
   return out;
 }
 
-export type FieldOpts = BuildOpts & { seed?: number; variants?: boolean };
+export type FieldOpts = BuildOpts & { seed?: number; variants?: boolean | number };
 
 /** Same as buildField, but yields to the page between synergies and reports progress. */
 export async function buildFieldAsync(
@@ -155,14 +155,19 @@ function* fieldSteps(level: number, opts: FieldOpts, out: FieldBoard[]): Generat
     const banned = [...(opts.banned ?? []), ...rerollBans(s.name)];
     const first = archetype(level, s.name, { ...opts, banned });
     push(s.name, first);
-    if (first && opts.variants !== false) {
-      // Variant: hold back the first board's three strongest support (non-focus) heroes.
-      const support = first.units
+    const nVariants = opts.variants === false ? 0 : typeof opts.variants === "number" ? opts.variants : 1;
+    // Variants: each holds back the previous board's three strongest support (non-focus) heroes too,
+    // so the collection explores other partners for the same synergy.
+    let prev = first;
+    const held: string[] = [];
+    for (let v = 1; v <= nVariants && prev; v++) {
+      held.push(...prev.units
         .filter((u) => !u.mountOf && !HERO_BY_ID[u.heroId].traits.includes(s.name) && !(opts.locked ?? []).includes(u.heroId))
         .sort((a, b) => unitBase(b) - unitBase(a))
         .slice(0, 3)
-        .map((u) => u.heroId);
-      push(s.name, archetype(level, s.name, { ...opts, banned: [...banned, ...support] }), "-alt");
+        .map((u) => u.heroId));
+      prev = archetype(level, s.name, { ...opts, banned: [...banned, ...held] });
+      push(s.name, prev, `-alt${v}`);
     }
     yield;
   }
@@ -186,8 +191,33 @@ export function duel(a: Lineup, b: Lineup): { score: number; results: BattleResu
   return { score: pts(r1, 0) + pts(r2, 1), results: [r1, r2] };
 }
 
+/** Round robin with yields between rows, for big collections in the page. */
+export async function tournamentAsync(
+  field: FieldBoard[],
+  onProgress?: (done: number, total: number) => void,
+  isCancelled?: () => boolean,
+): Promise<Ranked[] | null> {
+  const gen = tournamentSteps(field);
+  let r = gen.next();
+  let i = 0;
+  while (!r.done) {
+    if (isCancelled?.()) return null;
+    onProgress?.(++i, field.length);
+    await new Promise((res) => setTimeout(res, 0));
+    r = gen.next();
+  }
+  return r.value;
+}
+
 /** Round robin: every board fights every other board from both sides. */
 export function tournament(field: FieldBoard[]): Ranked[] {
+  const gen = tournamentSteps(field);
+  let r = gen.next();
+  while (!r.done) r = gen.next();
+  return r.value;
+}
+
+function* tournamentSteps(field: FieldBoard[]): Generator<void, Ranked[]> {
   const rec = field.map(() => ({ wins: 0, draws: 0, losses: 0, games: 0, beats: [] as string[], losesTo: [] as string[] }));
   for (let i = 0; i < field.length; i++) {
     for (let j = i + 1; j < field.length; j++) {
@@ -200,6 +230,7 @@ export function tournament(field: FieldBoard[]): Ranked[] {
       if (score > 1) { a.beats.push(field[j].focus); b.losesTo.push(field[i].focus); }
       else if (score < 1) { b.beats.push(field[i].focus); a.losesTo.push(field[j].focus); }
     }
+    yield;
   }
   return field
     .map((f, i) => {

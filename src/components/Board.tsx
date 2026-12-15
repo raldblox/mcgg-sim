@@ -1,6 +1,7 @@
 "use client";
 
 import { HERO_BY_ID } from "@/lib/heroes";
+import { SYNERGY_BY_NAME } from "@/lib/synergies";
 import { COLS, ROWS, inShadeWind, shadeReach, type Unit } from "@/lib/score";
 import HeroToken from "./HeroToken";
 
@@ -13,6 +14,7 @@ export default function Board({
   onDropHero,
   onDropUnit,
   compact = false,
+  heat,
 }: {
   units: Unit[];
   selectedUid?: string | null;
@@ -22,6 +24,8 @@ export default function Board({
   onDropHero?: (heroId: string, row: number, col: number) => void;
   onDropUnit?: (uid: string, row: number, col: number) => void;
   compact?: boolean;
+  /** Optional layer: per-unit value 0..1 (tints the tile) and a short label. */
+  heat?: { values: Record<string, { v: number; label: string }>; color: string };
 }) {
   const fighters = units.filter((u) => !u.mountOf);
   const mountOf = Object.fromEntries(units.filter((u) => u.mountOf).map((u) => [u.mountOf!, u]));
@@ -66,7 +70,9 @@ export default function Board({
                 }}
                 draggable={!!u}
                 onDragStart={(e) => u && e.dataTransfer.setData("unit", u.uid)}
-                className={`relative flex aspect-[0.86] flex-col items-center justify-center gap-1 rounded-lg border text-center transition-colors ${
+                title={u && h ? `${h.name}: ${[...h.traits, ...(u.crystal ? [`${u.crystal} (crystal)`] : [])].join(" · ")}` : undefined}
+                style={u && heat?.values[u.uid] ? { background: `color-mix(in srgb, ${heat.color} ${Math.round(12 + heat.values[u.uid].v * 60)}%, var(--color-panel-2))` } : undefined}
+                className={`group relative flex aspect-[0.86] flex-col items-center justify-center gap-1 rounded-lg border text-center transition-colors ${
                   selected
                     ? "border-gold bg-gold/10"
                     : isTarget
@@ -81,7 +87,19 @@ export default function Board({
                 )}
                 {u && h && (
                   <>
-                    <HeroToken hero={h} size={size} star={u.star} />
+                    <span className="relative">
+                      <HeroToken hero={h} size={size} star={u.star} />
+                      {u.crystal && SYNERGY_BY_NAME[u.crystal] && (
+                        // Blessed hero: the crystal's synergy, clipped onto the icon.
+                        <span
+                          className="absolute -right-3 -top-2 max-w-[72px] truncate rounded-full px-1.5 py-px text-[9px] font-bold leading-tight shadow ring-1 ring-black/40"
+                          style={{ background: SYNERGY_BY_NAME[u.crystal].color, color: "#0c0e13" }}
+                          title={`Magic Crystal: +1 ${u.crystal}`}
+                        >
+                          ◆ {u.crystal}
+                        </span>
+                      )}
+                    </span>
                     <span className={`mt-1 w-full truncate px-0.5 font-semibold ${compact ? "text-[10px]" : "text-[11px]"}`}>
                       {h.name}
                     </span>
@@ -89,7 +107,19 @@ export default function Board({
                       {u.carry && <span title="Carry" className="text-gold">★</span>}
                       {u.lightstick && <span title="Lightstick (Fan)" className="text-pink-400">✦</span>}
                       {u.uid === mechaUid && <span title="Mech Platform" className="text-slate-300">⬢</span>}
-                      {u.crystal && <span title={`Crystal: ${u.crystal}`} className="text-cyan-300">◆</span>}
+                    </span>
+                    {heat?.values[u.uid] && (
+                      <span className="pointer-events-none absolute bottom-1 right-1 rounded bg-black/50 px-1 text-[9px] font-semibold tabular-nums text-white">
+                        {heat.values[u.uid].label}
+                      </span>
+                    )}
+                    {/* Synergies appear on hover/focus only, to keep the board clean. */}
+                    <span className="pointer-events-none absolute inset-x-1 bottom-1 hidden flex-wrap justify-center gap-0.5 group-hover:flex group-focus-visible:flex">
+                      {[...h.traits, ...(u.crystal ? [u.crystal] : [])].map((t) => (
+                        <span key={t} className="rounded px-1 text-[9px] font-semibold leading-tight" style={{ background: SYNERGY_BY_NAME[t]?.color ?? "#555", color: "#0c0e13" }}>
+                          {t}
+                        </span>
+                      ))}
                     </span>
                     {mount && (
                       <span className="absolute right-1 top-1 rounded bg-sky-500/20 px-1 text-[9px] font-semibold text-sky-200" title={`Riding ${HERO_BY_ID[mount.heroId].name}`}>

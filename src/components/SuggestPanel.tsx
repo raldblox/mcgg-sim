@@ -22,7 +22,7 @@ export default function SuggestPanel({
   canFill: boolean;
   onApply: (m: Move) => void;
   onArrange: () => void;
-  onBestPositions: () => void;
+  onBestPositions?: () => void;
   positionBusy?: string;
   onFill: () => void;
 }) {
@@ -35,14 +35,15 @@ export default function SuggestPanel({
         <button onClick={onArrange} className="rounded-md bg-panel-2 px-2 py-1 text-xs font-semibold hover:text-gold">
           Auto-arrange
         </button>
-        <button
-          onClick={onBestPositions}
-          disabled={!!positionBusy}
-          title="Try other tile positions in simulated fights against the strongest boards and keep the best"
-          className="rounded-md bg-panel-2 px-2 py-1 text-xs font-semibold hover:text-gold disabled:opacity-60"
-        >
-          {positionBusy ?? "Best positions"}
-        </button>
+        {onBestPositions && (
+          <button
+            onClick={onBestPositions}
+            disabled={!!positionBusy}
+            className="rounded-md bg-panel-2 px-2 py-1 text-xs font-semibold hover:text-gold disabled:opacity-60"
+          >
+            {positionBusy ?? "Best positions"}
+          </button>
+        )}
         {canFill && (
           <button onClick={onFill} className="rounded-md bg-violet px-2 py-1 text-xs font-semibold text-white">
             Fill to {level}

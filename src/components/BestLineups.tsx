@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { fieldFor } from "@/lib/field";
+import { rankWithMine, rankedFor } from "@/lib/field";
 import { HERO_BY_ID } from "@/lib/heroes";
-import { analyze, boardName, buildFieldAsync, tournament, type FieldBoard, type Ranked } from "@/lib/meta";
+import { analyze, boardName, buildFieldAsync, tournamentAsync, type FieldBoard, type Ranked } from "@/lib/meta";
 import { optimizePositions } from "@/lib/position";
 import { maxShopCost, rarityCaps } from "@/lib/rules";
 import { scoreLineup, type Lineup } from "@/lib/score";
@@ -29,7 +29,6 @@ export default function BestLineups({
   onBattle: (opponent: FieldBoard) => void;
 }) {
   const [source, setSource] = useState<Source>({ kind: "preset" });
-  const [field, setField] = useState<FieldBoard[] | null>(null);
   const [ranked, setRanked] = useState<Ranked[] | null>(null);
   const [progress, setProgress] = useState("");
   const [open, setOpen] = useState<string | null>(null);
@@ -41,50 +40,53 @@ export default function BestLineups({
   const myKey = myHeroes.join(",");
   const mineFits = mine.units.length >= 2 && mine.units.length <= level;
 
-  // Build (or load) the collection whenever the capacity or source changes.
+  // The collection's own ranking: precomputed for the default collection, simulated live after a reroll.
+  const [base, setBase] = useState<Ranked[] | null>(null);
   useEffect(() => {
     const id = ++run.current;
     const cancelled = () => run.current !== id;
     (async () => {
       setRanked(null);
-      setField(null);
-      let boards: FieldBoard[] | null;
+      setBase(null);
       if (source.kind === "preset") {
-        boards = fieldFor(level).map((f) => ({ ...f, lineup: { ...f.lineup, level } }));
-      } else {
-        boards = await buildFieldAsync(
-          level,
-          { seed: source.seed || undefined, locked: source.aroundMine ? myHeroes : undefined },
-          (d, t) => setProgress(`Building lineups: ${d}/${t}`),
-          cancelled,
-        );
+        setBase(rankedFor(level).map((r) => ({ ...r, lineup: { ...r.lineup, level } })));
+        return;
       }
+      const boards = await buildFieldAsync(
+        level,
+        { seed: source.seed || undefined, locked: source.aroundMine ? myHeroes : undefined, variants: 2 },
+        (d, t) => setProgress(`Building lineups: ${d}/${t}`),
+        cancelled,
+      );
       if (!boards || cancelled()) return;
-      setField(boards);
+      const r = await tournamentAsync(boards, (d, t) => setProgress(`Battling ${boards.length} lineups: ${d}/${t}`), cancelled);
+      if (!r || cancelled()) return;
+      setBase(r);
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [level, source, source.kind === "live" && source.aroundMine ? myKey : ""]);
 
-  // Rank the collection (plus your board) by simulated fights.
+  // Your board fights every board in the collection (both sides) and joins the ranking.
   useEffect(() => {
-    if (!field) return;
+    if (!base) return;
     const id = ++run.current;
+    const cancelled = () => run.current !== id;
     (async () => {
-      const all = mineFits ? [{ id: "mine", focus: MINE, lineup: { ...mine, level } }, ...field] : field;
-      setProgress(`Simulating ${all.length * (all.length - 1)} fights…`);
-      await tick();
-      if (run.current !== id) return;
-      const r = tournament(all);
-      if (run.current === id) {
-        setRanked(r);
+      if (!mineFits) {
+        setRanked(base);
         setProgress("");
+        return;
       }
+      const r = await rankWithMine(base, { ...mine, level }, (d, t) => setProgress(`Your board vs the collection: ${d}/${t}`), cancelled);
+      if (!r || cancelled()) return;
+      setRanked(r);
+      setProgress("");
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [field, mineFits ? JSON.stringify(mine.units) : ""]);
+  }, [base, mineFits ? JSON.stringify(mine.units) : ""]);
 
   const optimizeBoard = async (r: Ranked) => {
-    if (!field || !ranked) return;
+    if (!ranked) return;
     setBusyId(r.id);
     const opponents = ranked.filter((x) => x.id !== r.id).slice(0, 6);
     const res = await optimizePositions(r.lineup, opponents, {
@@ -94,7 +96,7 @@ export default function BestLineups({
     setBusyId(null);
     setProgress("");
     if (r.id === "mine") onLoad({ ...res.lineup, title: mine.title });
-    else setField(field.map((f) => (f.id === r.id ? { ...f, lineup: res.lineup } : f)));
+    else if (base) setBase(base.map((f) => (f.id === r.id ? { ...f, lineup: res.lineup } : f)));
   };
 
   const shown = (ranked ?? []).filter(
@@ -155,12 +157,6 @@ export default function BestLineups({
         </label>
       </section>
 
-      {level > 10 && (
-        <p className="rounded-xl bg-amber-500/10 px-3 py-2 text-sm text-amber-200">
-          Collections go up to capacity 10, so at capacity {level} you&apos;re compared with 10-hero boards: an extra
-          hero is an advantage the ranking doesn&apos;t correct for.
-        </p>
-      )}
       {mine.units.length > level && (
         <p className="rounded-xl bg-amber-500/10 px-3 py-2 text-sm text-amber-200">
           Your board has {mine.units.length} heroes, more than capacity {level}, so it isn&apos;t ranked here. Remove{" "}

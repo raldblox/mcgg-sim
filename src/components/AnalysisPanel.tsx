@@ -35,7 +35,7 @@ export default function AnalysisPanel({ lineup, onOpenBattle }: { lineup: Lineup
       ) : (
         <div className={`space-y-2 text-xs transition-opacity ${stale ? "opacity-50" : ""}`}>
           <p className="text-muted">
-            Won {Math.round(a.winRate * 100)}% of {a.fights} simulated fights against the capacity-{Math.min(10, Math.max(3, lineup.level))} field.
+            Won {Math.round(a.winRate * 100)}% of {a.fights} simulated fights against the capacity-{Math.min(11, Math.max(3, lineup.level))} field.
           </p>
           {a.strengths.length > 0 && (
             <ul className="space-y-1">

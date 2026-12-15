@@ -50,7 +50,7 @@ export default function BattleView({
         <div className="flex flex-wrap items-end gap-3">
           <div className="min-w-0 flex-1">
             <h1 className="font-display text-xl font-black">Battle simulator</h1>
-            <p className="text-sm text-muted">Your board against a board from the capacity-{Math.min(10, Math.max(3, mine.level))} field, fought from both sides of the arena.</p>
+            <p className="text-sm text-muted">Your board against a board from the capacity-{Math.min(11, Math.max(3, mine.level))} field, fought from both sides of the arena.</p>
           </div>
           <label className="flex flex-col gap-1 text-sm">
             <span className="text-xs text-muted">Opponent</span>
