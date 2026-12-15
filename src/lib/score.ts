@@ -68,9 +68,8 @@ function soloDamage(atk: number, as: number, mana0: number, mana: number, skillP
 }
 
 /**
- * Shadeweaver wind: it sweeps from each Shadeweaver's tile toward the enemy, so it boosts the
- * Shadeweaver and the allies in front of it in the same column. Returns column -> back-most
- * Shadeweaver row (allies with row <= that row in the column are in the wind).
+ * Shadeweaver wind sweeps the whole column from its last tile (in-game text), so every ally in a
+ * Shadeweaver's column gets the ATK Speed. Returns column -> back-most Shadeweaver row.
  */
 export function shadeReach(units: Unit[]): Map<number, number> {
   const reach = new Map<number, number>();
@@ -81,8 +80,7 @@ export function shadeReach(units: Unit[]): Map<number, number> {
   return reach;
 }
 
-export const inShadeWind = (u: Unit, reach: Map<number, number>) =>
-  reach.has(u.col) && u.row <= (reach.get(u.col) ?? -1);
+export const inShadeWind = (u: Unit, reach: Map<number, number>) => reach.has(u.col);
 
 export function unitTraits(u: Unit): string[] {
   const h = HERO_BY_ID[u.heroId];
@@ -329,7 +327,7 @@ export function scoreLineup(l: Lineup): Score {
 
 /** Grade relative to what a strong board at this level usually reaches. */
 export function gradeFor(power: number, level: number): Score["grade"] {
-  const par = PAR_BY_LEVEL[Math.max(1, Math.min(11, level))] ?? 705;
+  const par = PAR_BY_LEVEL[Math.max(1, Math.min(11, level))] ?? 735;
   const r = power / par;
   if (r >= 1.15) return "S";
   if (r >= 0.95) return "A";
@@ -340,7 +338,7 @@ export function gradeFor(power: number, level: number): Score["grade"] {
 
 // Par = 85% of the optimizer's best 2-star board per capacity: shop costs, rarity caps, 1 crystal (npm run calibrate).
 export const PAR_BY_LEVEL: Record<number, number> = {
-  1: 35, 2: 80, 3: 120, 4: 165, 5: 215, 6: 275, 7: 360, 8: 495, 9: 590, 10: 705, 11: 790,
+  1: 35, 2: 80, 3: 130, 4: 175, 5: 230, 6: 310, 7: 390, 8: 505, 9: 630, 10: 735, 11: 825,
 };
 
 function warnings(l: Lineup, active: ActiveSynergy[]): string[] {

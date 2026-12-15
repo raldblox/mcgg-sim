@@ -68,7 +68,7 @@ export default function HowItWorks({ onClose }: { onClose: () => void }) {
           <p>
             Lineups are built and compared at 2★; 3★ contenders are listed separately with how reachable 9 copies are.
             Every suggested lineup carries one Magic Crystal (+1 synergy), so 5 heroes plus a crystal count as 6.
-            Shadeweaver wind boosts the Shadeweaver and the allies in front of it in its column. Heroes start in the
+            Shadeweaver wind boosts every ally in a Shadeweaver's column. Heroes start in the
             row their attack range suits, and Best positions tests other placements in simulated fights.
           </p>
         </section>

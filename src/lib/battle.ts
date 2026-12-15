@@ -1,4 +1,4 @@
-import { skillExtras } from "./heroStats";
+import { skillExtras, skillModel } from "./heroStats";
 import { ASSUMPTIONS, COLS, combatProfiles, synergyState, type Lineup } from "./score";
 
 // A deterministic fight between two boards, using real hero stats and synergy effects.
@@ -13,8 +13,11 @@ export const BATTLE = {
   moveSpeed: 2, // tiles per second
   manaPerHitTaken: 3, // mana gained when hit (assumption)
   baseDef: 20, // Hybrid DEF every hero has before synergies (mcggdb lists ~24)
-  splashRadius: 1, // skills also hit enemies within 1 tile of the target...
-  splashShare: 0.4, // ...for 40% of the damage (most skill texts say damage falls off per extra enemy hit)
+  splashRadius: 1, // default area radius when a skill has none
+  falloffPerTarget: 0.12, // "DMG decreases with the number of enemies hit": -12% per extra enemy…
+  falloffFloor: 0.45, // …down to 45% each
+  lineWidth: 0.6, // line skills hit enemies within this distance of the line
+  diveRange: 3, // Helcurt/Karina blink to the furthest enemy within 3 tiles (in-game text)
   castTime: 0.5, // seconds a cast pauses attacks
   shadeStun: 1, // Shadeweaver wind: enemies in the path are airborne for 1 s
 };
@@ -210,14 +213,67 @@ export function simulate(mine: Lineup, theirs: Lineup, opts: SimOptions = {}): B
         f.casts++;
         f.busyUntil = t + B.castTime;
         f.shield += f.extras.shieldFlat + (f.extras.shieldPct / 100) * f.maxHp;
-        if (f.skillPct > 0) {
-          const dmg = f.atk * (f.skillPct / 100);
-          for (const e of alive(tgt.side)) {
-            if (e === tgt) hit(f, e, dmg);
-            else if (dist(e, tgt) <= B.splashRadius + 0.01) hit(f, e, dmg * B.splashShare);
+        const m = skillModel(f.heroId);
+        const foes = alive(tgt.side);
+        const r = m.r ?? B.splashRadius;
+        const near = (c: FighterState, rad: number) => foes.filter((e) => dist(e, c) <= rad + 0.01);
+        const landNext = (e: FighterState) => {
+          const dx = f.x - e.x, dy = f.y - e.y, len = Math.hypot(dx, dy) || 1;
+          f.x = e.x + (dx / len) * 0.9;
+          f.y = e.y + (dy / len) * 0.9;
+        };
+        let center = tgt;
+        // Divers: first cast blinks/dashes to the furthest enemy within 3 tiles and stays on it.
+        if (m.move === "dive3" && f.casts === 1) {
+          const inReach = foes.filter((e) => dist(f, e) <= B.diveRange + 0.01);
+          const far = (inReach.length ? inReach : foes).reduce((a, b) => (dist(f, b) > dist(f, a) ? b : a), tgt);
+          landNext(far);
+          f.target = far;
+          center = far;
+        }
+        // Crowd skills aim at the enemy with the most others around it (within reach); leapers land there.
+        if (m.shape === "crowd") {
+          const reach = m.move === "leap" ? (m.reach ?? 3) : Math.max(f.range, 4);
+          const pool = foes.filter((e) => dist(f, e) <= reach + 0.01);
+          const cands = pool.length ? pool : foes;
+          center = cands.reduce((a, b) => (near(b, r).length > near(a, r).length ? b : a), cands[0]);
+          if (m.move === "leap") { landNext(center); f.target = center; }
+        }
+        const total = f.atk * (f.skillPct / 100);
+        const fall = (n: number) => (n <= 1 ? 1 : Math.max(B.falloffFloor, 1 - B.falloffPerTarget * (n - 1)));
+        const area = (victims: FighterState[]) => {
+          const v = victims.length ? victims : [center];
+          for (const e of v) hit(f, e, total * fall(v.length));
+        };
+        if (total > 0) {
+          switch (m.shape) {
+            case "single": hit(f, center, total); break;
+            case "splash": case "crowd": area(near(center, r)); break;
+            case "around": area(near(f, r)); break;
+            case "line": {
+              const dx = center.x - f.x, dy = center.y - f.y, len = Math.hypot(dx, dy) || 1;
+              area(foes.filter((e) => {
+                const ex = e.x - f.x, ey = e.y - f.y;
+                const along = (ex * dx + ey * dy) / len;
+                return along > 0 && along <= f.range + 2 && Math.abs(ex * dy - ey * dx) / len <= B.lineWidth;
+              }));
+              break;
+            }
+            case "spread": {
+              // Hits scattered over different enemies (Popol's spears reach the back line too).
+              const pool = m.inRange ? foes.filter((e) => dist(f, e) <= f.range + 0.01) : foes;
+              const list = pool.length ? [...pool] : [center];
+              if (rand) list.sort(() => rand() - 0.5);
+              else list.sort((a, b) => dist(f, a) - dist(f, b));
+              const hits = Math.max(1, m.hits ?? 1);
+              for (let k = 0; k < hits; k++) hit(f, list[k % list.length], total / hits);
+              break;
+            }
+            case "all": area(foes.filter((e) => dist(f, e) <= f.range + 0.01)); break;
           }
         }
-        if (f.extras.stun && tgt.alive) tgt.stunUntil = Math.max(tgt.stunUntil, t + f.extras.stun);
+        const stun = Math.max(f.extras.stun, m.stun ?? 0);
+        if (stun && center.alive) center.stunUntil = Math.max(center.stunUntil, t + stun);
         continue;
       }
       if (t >= f.nextAttack) {

@@ -52,9 +52,10 @@ export function arrange(input: Unit[], carryUids?: string[]): Unit[] {
     u.row = row;
     u.col = col;
   };
+  // Overflow goes toward the middle, never wraps a back-row hero to the front.
+  const ROW_PREF: Record<number, number[]> = { 0: [0, 1, 2], 1: [1, 2, 0], 2: [2, 1, 0] };
   const put = (u: Unit, row: number, order: number[]) => {
-    for (let r = row; r < ROWS + row; r++) {
-      const rr = ((r % ROWS) + ROWS) % ROWS;
+    for (const rr of ROW_PREF[row] ?? [0, 1, 2]) {
       for (const c of order) {
         if (!taken.has(`${rr}:${c}`)) return place(u, rr, c);
       }
@@ -64,31 +65,25 @@ export function arrange(input: Unit[], carryUids?: string[]): Unit[] {
   const ranged = (u: Unit) => defaultRow(HERO_BY_ID[u.heroId]) !== 0;
   const done = new Set<string>();
 
-  // Lanes: carries sit in the corner columns. Shadeweaver wind boosts the Shadeweaver and
-  // allies in front of it, so a ranged Shadeweaver goes at the back of the lane with the
-  // carry directly in front of it (or a carry that is itself a Shadeweaver goes at the back).
+  // Lanes: carries stay in the back row of the corner columns (the safest tiles). Shadeweaver wind
+  // boosts the whole column, so a Shadeweaver shares the carry's column in front of it: middle row
+  // if ranged, front row if melee. A carry that is itself a Shadeweaver just takes the back tile.
   const laneCols = [0, 6, 1, 5];
-  const spareShades = fighters.filter((u) => !u.carry && isShade(u) && ranged(u))
+  const spareShades = fighters.filter((u) => !u.carry && isShade(u))
     .sort((a, b) => unitBase(b) - unitBase(a));
   const lanes: number[] = [];
   carries.forEach((c, i) => {
     const col = laneCols[i];
     lanes.push(col);
-    if (isShade(c)) {
-      place(c, 2, col);
-      const front = fighters
-        .filter((u) => !done.has(u.uid) && u !== c && !u.carry && ranged(u))
-        .sort((a, b) => unitBase(b) - unitBase(a))[0];
-      if (front) { place(front, 1, col); done.add(front.uid); }
-    } else if (spareShades.length) {
-      const sh = spareShades.shift()!;
-      place(sh, 2, col);
-      done.add(sh.uid);
-      place(c, 1, col);
-    } else {
-      place(c, 2, col);
-    }
+    // Ranged carries take the back corner; melee carries (small boards) stay in front of their lane.
+    if (ranged(c)) place(c, 2, col);
+    else put(c, 0, [col, ...COL_ORDER]);
     done.add(c.uid);
+    if (!isShade(c) && spareShades.length) {
+      const sh = spareShades.shift()!;
+      place(sh, ranged(sh) ? 1 : 0, col);
+      done.add(sh.uid);
+    }
   });
 
   // Front-liners fill the lane columns first (they get the wind and shield the carry), then the centre.

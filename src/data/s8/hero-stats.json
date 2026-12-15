@@ -60,7 +60,10 @@
      "295%"
     ]
    },
-   "cost": 3
+   "cost": 3,
+   "model": {
+    "shape": "single"
+   }
   },
   "angela": {
    "hp": [
@@ -116,7 +119,10 @@
      "150%"
     ]
    },
-   "cost": 1
+   "cost": 1,
+   "model": {
+    "shape": "single"
+   }
   },
   "argus": {
    "hp": [
@@ -177,7 +183,12 @@
      "1.5"
     ]
    },
-   "cost": 4
+   "cost": 4,
+   "model": {
+    "shape": "splash",
+    "r": 1,
+    "hits": 2
+   }
   },
   "atlas": {
    "hp": [
@@ -228,7 +239,13 @@
      "2700%"
     ]
    },
-   "cost": 4
+   "cost": 4,
+   "model": {
+    "shape": "crowd",
+    "r": 1.5,
+    "move": "leap",
+    "reach": 2
+   }
   },
   "barbiel": {
    "hp": [
@@ -279,7 +296,11 @@
      "750%"
     ]
    },
-   "cost": 3
+   "cost": 3,
+   "model": {
+    "shape": "around",
+    "r": 1
+   }
   },
   "bruno": {
    "hp": [
@@ -330,7 +351,10 @@
      "1000%"
     ]
    },
-   "cost": 3
+   "cost": 3,
+   "model": {
+    "shape": "single"
+   }
   },
   "cici": {
    "hp": [
@@ -381,7 +405,11 @@
      "325%"
     ]
    },
-   "cost": 1
+   "cost": 1,
+   "model": {
+    "shape": "single",
+    "hits": 2
+   }
   },
   "erza": {
    "hp": [
@@ -447,7 +475,10 @@
      "50%"
     ]
    },
-   "cost": 3
+   "cost": 3,
+   "model": {
+    "shape": "single"
+   }
   },
   "eudora": {
    "hp": [
@@ -503,7 +534,11 @@
      "400%"
     ]
    },
-   "cost": 4
+   "cost": 4,
+   "model": {
+    "shape": "splash",
+    "r": 1.2
+   }
   },
   "fanny": {
    "hp": [
@@ -564,7 +599,10 @@
      "670%"
     ]
    },
-   "cost": 5
+   "cost": 5,
+   "model": {
+    "shape": "line"
+   }
   },
   "gray": {
    "hp": [
@@ -615,7 +653,12 @@
      "1165%"
     ]
    },
-   "cost": 4
+   "cost": 4,
+   "model": {
+    "shape": "spread",
+    "hits": 5,
+    "inRange": true
+   }
   },
   "grock": {
    "hp": [
@@ -676,7 +719,10 @@
      "24"
     ]
    },
-   "cost": 1
+   "cost": 1,
+   "model": {
+    "shape": "single"
+   }
   },
   "harley": {
    "hp": [
@@ -727,7 +773,11 @@
      "125%"
     ]
    },
-   "cost": 2
+   "cost": 2,
+   "model": {
+    "shape": "line",
+    "hits": 3
+   }
   },
   "helcurt": {
    "hp": [
@@ -778,7 +828,12 @@
      "135%"
     ]
    },
-   "cost": 2
+   "cost": 2,
+   "model": {
+    "shape": "single",
+    "hits": 5,
+    "move": "dive3"
+   }
   },
   "hilda": {
    "hp": [
@@ -834,7 +889,11 @@
      "12%"
     ]
    },
-   "cost": 3
+   "cost": 3,
+   "model": {
+    "shape": "splash",
+    "r": 1
+   }
   },
   "hylos": {
    "hp": [
@@ -890,7 +949,10 @@
      "640%"
     ]
    },
-   "cost": 2
+   "cost": 2,
+   "model": {
+    "shape": "single"
+   }
   },
   "jawhead": {
    "hp": [
@@ -946,7 +1008,11 @@
      "850"
     ]
    },
-   "cost": 1
+   "cost": 1,
+   "model": {
+    "shape": "single",
+    "stun": 0.6
+   }
   },
   "johnson": {
    "hp": [
@@ -1002,7 +1068,10 @@
      "18%"
     ]
    },
-   "cost": 3
+   "cost": 3,
+   "model": {
+    "shape": "single"
+   }
   },
   "juvia": {
    "hp": [
@@ -1053,7 +1122,10 @@
      "985%"
     ]
    },
-   "cost": 2
+   "cost": 2,
+   "model": {
+    "shape": "single"
+   }
   },
   "kadita": {
    "hp": [
@@ -1104,7 +1176,11 @@
      "325%"
     ]
    },
-   "cost": 3
+   "cost": 3,
+   "model": {
+    "shape": "splash",
+    "r": 1
+   }
   },
   "karina": {
    "hp": [
@@ -1155,7 +1231,12 @@
      "600%"
     ]
    },
-   "cost": 3
+   "cost": 3,
+   "model": {
+    "shape": "around",
+    "r": 1,
+    "move": "dive3"
+   }
   },
   "kimmy": {
    "hp": [
@@ -1211,7 +1292,11 @@
      "1050%"
     ]
    },
-   "cost": 4
+   "cost": 4,
+   "model": {
+    "shape": "splash",
+    "r": 1
+   }
   },
   "kupa": {
    "hp": [
@@ -1262,7 +1347,10 @@
      "870%"
     ]
    },
-   "cost": 3
+   "cost": 3,
+   "model": {
+    "shape": "single"
+   }
   },
   "lapu-lapu": {
    "hp": [
@@ -1313,7 +1401,11 @@
      "200%"
     ]
    },
-   "cost": 2
+   "cost": 2,
+   "model": {
+    "shape": "line",
+    "hits": 4
+   }
   },
   "leo": {
    "hp": [
@@ -1369,7 +1461,10 @@
      "15%"
     ]
    },
-   "cost": 1
+   "cost": 1,
+   "model": {
+    "shape": "single"
+   }
   },
   "leomord": {
    "hp": [
@@ -1425,7 +1520,11 @@
      "15%"
     ]
    },
-   "cost": 4
+   "cost": 4,
+   "model": {
+    "shape": "around",
+    "r": 1
+   }
   },
   "lolita": {
    "hp": [
@@ -1491,7 +1590,11 @@
      "15%"
     ]
    },
-   "cost": 4
+   "cost": 4,
+   "model": {
+    "shape": "around",
+    "r": 1.5
+   }
   },
   "masha": {
    "hp": [
@@ -1542,7 +1645,11 @@
      "550%"
     ]
    },
-   "cost": 2
+   "cost": 2,
+   "model": {
+    "shape": "splash",
+    "r": 1
+   }
   },
   "mathilda": {
    "hp": [
@@ -1598,7 +1705,12 @@
      "410%"
     ]
    },
-   "cost": 3
+   "cost": 3,
+   "model": {
+    "shape": "spread",
+    "hits": 3,
+    "inRange": true
+   }
   },
   "miya": {
    "hp": [
@@ -1649,7 +1761,10 @@
      "45%"
     ]
    },
-   "cost": 2
+   "cost": 2,
+   "model": {
+    "shape": "single"
+   }
   },
   "nana": {
    "hp": [
@@ -1713,7 +1828,10 @@
    "cost": 5,
    "threeStarOnly": [
     "Magic Bonus (3rd row)"
-   ]
+   ],
+   "model": {
+    "shape": "line"
+   }
   },
   "natsu": {
    "hp": [
@@ -1779,7 +1897,10 @@
      "1265%"
     ]
    },
-   "cost": 5
+   "cost": 5,
+   "model": {
+    "shape": "line"
+   }
   },
   "pharsa": {
    "hp": [
@@ -1830,7 +1951,12 @@
      "1035%"
     ]
    },
-   "cost": 4
+   "cost": 4,
+   "model": {
+    "shape": "crowd",
+    "r": 1.2,
+    "hits": 4
+   }
   },
   "popol": {
    "hp": [
@@ -1894,7 +2020,11 @@
    "cost": 5,
    "threeStarOnly": [
     "Physical Bonus (second row)"
-   ]
+   ],
+   "model": {
+    "shape": "spread",
+    "hits": 18
+   }
   },
   "selena": {
    "hp": [
@@ -1945,7 +2075,10 @@
      "950%"
     ]
    },
-   "cost": 2
+   "cost": 2,
+   "model": {
+    "shape": "single"
+   }
   },
   "sora": {
    "hp": [
@@ -1996,7 +2129,14 @@
      "1200%"
     ]
    },
-   "cost": 4
+   "cost": 4,
+   "model": {
+    "shape": "crowd",
+    "r": 1,
+    "hits": 3,
+    "move": "leap",
+    "reach": 2
+   }
   },
   "terizla": {
    "hp": [
@@ -2062,7 +2202,13 @@
      "30%"
     ]
    },
-   "cost": 5
+   "cost": 5,
+   "model": {
+    "shape": "crowd",
+    "r": 1.2,
+    "move": "leap",
+    "reach": 3
+   }
   },
   "thamuz": {
    "hp": [
@@ -2128,7 +2274,13 @@
      "1500%"
     ]
    },
-   "cost": 5
+   "cost": 5,
+   "model": {
+    "shape": "crowd",
+    "r": 1,
+    "move": "leap",
+    "reach": 3
+   }
   },
   "uranus": {
    "hp": [
@@ -2179,7 +2331,10 @@
      "1500"
     ]
    },
-   "cost": 1
+   "cost": 1,
+   "model": {
+    "shape": "single"
+   }
   },
   "valentina": {
    "hp": [
@@ -2235,7 +2390,12 @@
      "80%"
     ]
    },
-   "cost": 5
+   "cost": 5,
+   "model": {
+    "shape": "spread",
+    "hits": 1,
+    "inRange": true
+   }
   },
   "valir": {
    "hp": [
@@ -2296,7 +2456,11 @@
      "395%"
     ]
    },
-   "cost": 3
+   "cost": 3,
+   "model": {
+    "shape": "crowd",
+    "r": 1.2
+   }
   },
   "wendy": {
    "hp": [
@@ -2347,7 +2511,10 @@
      "580%"
     ]
    },
-   "cost": 1
+   "cost": 1,
+   "model": {
+    "shape": "single"
+   }
   },
   "yi-sun-shin": {
    "hp": [
@@ -2398,7 +2565,10 @@
      "380%"
     ]
    },
-   "cost": 2
+   "cost": 2,
+   "model": {
+    "shape": "single"
+   }
   },
   "yu-zhong": {
    "hp": [
@@ -2454,7 +2624,10 @@
      "1300%"
     ]
    },
-   "cost": 4
+   "cost": 4,
+   "model": {
+    "shape": "line"
+   }
   },
   "zhuxin": {
    "hp": [
@@ -2505,7 +2678,11 @@
      "295%"
     ]
    },
-   "cost": 2
+   "cost": 2,
+   "model": {
+    "shape": "all",
+    "hits": 3
+   }
   },
   "vale": {
    "hp": [
@@ -2556,7 +2733,11 @@
      "205%"
     ]
    },
-   "cost": 1
+   "cost": 1,
+   "model": {
+    "shape": "splash",
+    "r": 1.2
+   }
   },
   "irithel": {
    "hp": [
@@ -2607,7 +2788,11 @@
      "490%"
     ]
    },
-   "cost": 2
+   "cost": 2,
+   "model": {
+    "shape": "single",
+    "hits": 3
+   }
   },
   "edith": {
    "hp": [
@@ -2663,7 +2848,11 @@
      "10%"
     ]
    },
-   "cost": 3
+   "cost": 3,
+   "model": {
+    "shape": "around",
+    "r": 1.5
+   }
   },
   "ling": {
    "hp": [
@@ -2714,7 +2903,13 @@
      "1180%"
     ]
    },
-   "cost": 4
+   "cost": 4,
+   "model": {
+    "shape": "crowd",
+    "r": 1.2,
+    "move": "leap",
+    "reach": 3
+   }
   },
   "lucy": {
    "hp": [
@@ -2770,7 +2965,11 @@
      "650%"
     ]
    },
-   "cost": 4
+   "cost": 4,
+   "model": {
+    "shape": "crowd",
+    "r": 1.2
+   }
   },
   "balmond": {
    "hp": [
@@ -2831,7 +3030,11 @@
      "165%"
     ]
    },
-   "cost": 5
+   "cost": 5,
+   "model": {
+    "shape": "around",
+    "r": 1.5
+   }
   },
   "melissa": {
    "hp": [
@@ -2897,7 +3100,12 @@
      "125%"
     ]
    },
-   "cost": 5
+   "cost": 5,
+   "model": {
+    "shape": "splash",
+    "r": 1
+   }
   }
- }
+ },
+ "models": "Skill models hand-mapped from each hero's in-game skill text (shape, hits per cast, movement)."
 }

@@ -139,12 +139,15 @@ export default function BattleView({
       )}
 
       <p className="text-[11px] text-muted">
-        Simulator assumptions (the game doesn&apos;t publish these): heroes move {BATTLE.moveSpeed} tiles/s to the
-        nearest enemy; {ASSUMPTIONS.manaPerAttack} mana per attack and {BATTLE.manaPerHitTaken} per hit taken; skills
-        hit the target fully and enemies within {BATTLE.splashRadius} tile for {BATTLE.splashShare * 100}%; base Hybrid
-        DEF {BATTLE.baseDef}; crits use their average; Battle Acceleration from {BATTLE.accelFrom} s adds{" "}
-        {BATTLE.accelPerSec * 100}% damage and attack speed per second. Items, Go Go Cards, summons and stuns other
-        than skill stun rows and Shadeweaver knock-ups are not modelled.
+        Skills follow each hero&apos;s in-game text: single target, area around the target or the caster, lines,
+        hits scattered over the enemy board (Popol, Gray, Mathilda), bombardments on the most crowded spot (Pharsa,
+        Lucy, Valir), divers that blink to the furthest enemy within {BATTLE.diveRange} tiles (Helcurt, Karina) and
+        leapers that land in the crowd (Thamuz, Terizla, Ling, Atlas, Sora). Area damage drops{" "}
+        {BATTLE.falloffPerTarget * 100}% per extra enemy hit (to {BATTLE.falloffFloor * 100}% at most). Assumptions
+        (the game doesn&apos;t publish these): heroes move {BATTLE.moveSpeed} tiles/s to the nearest enemy;{" "}
+        {ASSUMPTIONS.manaPerAttack} mana per attack and {BATTLE.manaPerHitTaken} per hit taken; base Hybrid DEF{" "}
+        {BATTLE.baseDef}; Battle Acceleration from {BATTLE.accelFrom} s adds {BATTLE.accelPerSec * 100}% damage and
+        attack speed per second. Items, Go Go Cards and summoned units are not modelled.
       </p>
     </div>
   );

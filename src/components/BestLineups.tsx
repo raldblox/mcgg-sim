@@ -155,6 +155,12 @@ export default function BestLineups({
         </label>
       </section>
 
+      {level > 10 && (
+        <p className="rounded-xl bg-amber-500/10 px-3 py-2 text-sm text-amber-200">
+          Collections go up to capacity 10, so at capacity {level} you&apos;re compared with 10-hero boards: an extra
+          hero is an advantage the ranking doesn&apos;t correct for.
+        </p>
+      )}
       {mine.units.length > level && (
         <p className="rounded-xl bg-amber-500/10 px-3 py-2 text-sm text-amber-200">
           Your board has {mine.units.length} heroes, more than capacity {level}, so it isn&apos;t ranked here. Remove{" "}

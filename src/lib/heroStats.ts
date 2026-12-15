@@ -9,6 +9,18 @@ type Raw = {
   skill: string; skillAttrs: Record<string, string[]>; cost: number;
   /** Skill rows that only apply at 3★ even though the table lists them at every star (e.g. Nana's Kirin). */
   threeStarOnly?: string[];
+  model?: SkillModel;
+};
+
+/** How a skill lands, hand-mapped from the in-game skill text (src/data/s8/hero-stats.json). */
+export type SkillModel = {
+  shape: "single" | "splash" | "around" | "crowd" | "line" | "spread" | "all";
+  r?: number; // area radius in tiles
+  hits?: number; // damage instances per cast when the table value is per hit (Pharsa 4, Popol 18…)
+  move?: "dive3" | "leap"; // dive3: first cast blinks to the furthest enemy within 3 tiles; leap: lands on the crowd
+  reach?: number; // leap distance in tiles
+  inRange?: boolean; // spread hits only enemies within attack range
+  stun?: number;
 };
 
 export type HeroStats = {
@@ -35,7 +47,7 @@ const IS_DAMAGE = /bonus|dmg|damage/i;
  *  conditional parts of one skill, so the biggest row counts fully and the rest at half. */
 export const SKILL_EXTRA_ROWS = 0.5;
 
-function skillPct(attrs: Record<string, string[]>, star: number, threeStarOnly: string[] = []): number {
+function skillPct(attrs: Record<string, string[]>, star: number, threeStarOnly: string[] = [], hits = 1): number {
   const rows: number[] = [];
   for (const [label, vals] of Object.entries(attrs)) {
     if (!IS_DAMAGE.test(label) || NOT_DAMAGE.test(label)) continue;
@@ -44,6 +56,8 @@ function skillPct(attrs: Record<string, string[]>, star: number, threeStarOnly: 
     if (typeof v === "string" && v.trim().endsWith("%")) rows.push(parseFloat(v) || 0);
   }
   if (!rows.length) return 0;
+  // Multi-hit skills: the table value is per hit (checked against the text), so count every hit.
+  if (hits > 1) return rows[0] * hits;
   rows.sort((x, y) => y - x);
   return rows[0] + rows.slice(1).reduce((t, x) => t + x * SKILL_EXTRA_ROWS, 0);
 }
@@ -79,7 +93,7 @@ export function heroStats(heroId: string, star: number): HeroStats {
   const out: HeroStats = r
     ? {
         hp: r.hp[i], atk: r.atk[i], as: r.as[i], range: r.range[i], mana0: r.mana0[i], mana: r.mana[i],
-        skillPct: skillPct(r.skillAttrs, i + 1, r.threeStarOnly), skill: r.skill, estimated: false,
+        skillPct: skillPct(r.skillAttrs, i + 1, r.threeStarOnly, r.model?.hits), skill: r.skill, estimated: false,
       }
     : { ...estimate(HERO_BY_ID[heroId]?.cost ?? 1, i + 1), estimated: true };
   cache.set(key, out);
@@ -113,4 +127,9 @@ export function skillExtras(heroId: string, star: number): SkillExtras {
     }
   }
   return out;
+}
+
+/** The skill model for a hero (single-target with adjacent splash when unknown). */
+export function skillModel(heroId: string): SkillModel {
+  return RAW[heroId]?.model ?? { shape: "splash", r: 1 };
 }

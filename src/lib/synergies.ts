@@ -8,7 +8,7 @@ export type Target =
   | "members" // heroes with this synergy
   | "all" // every ally
   | "fan" // the Lightstick holder (Starbelle)
-  | "column" // the Shadeweaver and allies in front of it in its column
+  | "column" // every ally in a Shadeweaver's column
   | "mecha" // the Titan on the Mech Platform
   | "riders"; // mounted Frostriders
 
@@ -150,10 +150,10 @@ export const SYNERGIES: Synergy[] = [
     name: "Shadeweaver",
     kind: "faction",
     color: "#6366f1",
-    summary: "At battle start, wind sweeps forward from each Shadeweaver along its column: it and the allies in front of it gain ATK Speed; enemies in the path are knocked up.",
+    summary: "At battle start, wind sweeps the column of each Shadeweaver from its last tile: every ally in that column gains ATK Speed; enemies in the path are knocked up.",
     tiers: [
-      { n: 2, text: "+25% ATK Speed for it and allies in front of it, 1s knock-up.", mods: [{ target: "column", as: 25 }], utility: 3 },
-      { n: 3, text: "+50% ATK Speed for it and allies in front of it, 1s knock-up.", mods: [{ target: "column", as: 50 }], utility: 5 },
+      { n: 2, text: "+25% ATK Speed for allies in the column, 1s knock-up.", mods: [{ target: "column", as: 25 }], utility: 3 },
+      { n: 3, text: "+50% ATK Speed for allies in the column, 1s knock-up.", mods: [{ target: "column", as: 50 }], utility: 5 },
     ],
   },
   {
