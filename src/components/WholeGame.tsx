@@ -14,6 +14,7 @@ type Snap = { s: number; hp: number; lv: number; g: number; d: number; b: string
 type Row = {
   id: string; cap: number; roll: "high" | "low"; focus: string; code: string; games: number;
   avgPlace: number; top4: number; first: number; online: number | null; hp: number[]; path: Snap[];
+  summon?: number | null; summonShare?: number;
 };
 const ROWS = (data as { games: number; plans: Row[] }).plans;
 const GAMES = (data as { games: number }).games;
@@ -59,6 +60,7 @@ export default function WholeGame({ mine, onLoad }: { mine: Lineup; onLoad: (l: 
     setMineRow({
       id: "mine", cap: mine.level, roll, focus: "Your board", code: "", games: s.games,
       avgPlace: s.avgPlace, top4: s.top4, first: s.first, online: s.avgOnline, hp: s.hpByStage.map(Math.round),
+      summon: s.avgSummon, summonShare: s.summonShare,
       path: typical.snapshots.map((x) => ({ s: x.stage, hp: x.hp, lv: x.level, g: x.gold, d: x.done, b: x.board.map((u) => `${u.heroId}:${u.star}`) })),
     });
     setOpen("mine");
@@ -96,8 +98,10 @@ export default function WholeGame({ mine, onLoad }: { mine: Lineup; onLoad: (l: 
         </div>
         <p className="mt-2 text-xs text-muted">
           Assumed (not published in game): starting HP {GAME.startHp}; stage I is {GAME.stage1Rounds} creep rounds, later stages{" "}
-          {GAME.roundsPerStage - 1} player rounds + 1 creep round ({GAME.creepGold} gold); bench {GAME.bench}; Chrono Wanderer
-          1★ at Echomancer 2, 2★ at 4+; the players&apos; leveling/rolling habits. Bots have no commander. No items.
+          {GAME.roundsPerStage - 1} player rounds + 1 creep round ({GAME.creepGold} gold); bench {GAME.bench}; the Chrono Wanderer
+          joins 1★ at 100 Echo Energy and grows to 2★ at {GAME.wandererGrowsAt}; plans that keep it open with Echomancer{" "}
+          {GAME.openerEchomancers}, sell the extras at 2★ and keep Echomancer 2 with one Echomancer + blessing; the players&apos;
+          leveling/rolling habits. Bots have no commander. No items.
         </p>
       </section>
       {busy && <p className="rounded-xl bg-panel px-3 py-2 text-sm text-muted" role="status">{busy}</p>}
@@ -123,6 +127,12 @@ export default function WholeGame({ mine, onLoad }: { mine: Lineup; onLoad: (l: 
                     capacity {r.cap} · top 4 in {pct(r.top4)} · 1st in {pct(r.first)} · {r.games} games
                     {r.online !== null ? ` · full board out by ~${roundLabel(Math.round(r.online))}` : " · full board rarely completed"}
                   </p>
+                  {r.summon != null && (
+                    <p className="mt-0.5 text-xs text-teal-200" title="Opens with Echomancer 4 (cheap Echomancers) to build Echo Energy, sells them once the Chrono Wanderer is 2★, then keeps Echomancer 2 (one Echomancer + blessing) for the real lineup">
+                      Echomancer opener → 2★ summon by ~{roundLabel(Math.round(r.summon))}
+                      {r.summonShare !== undefined && r.summonShare < 0.95 ? ` (in ${pct(r.summonShare)} of games)` : ""}, then sell and pivot
+                    </p>
+                  )}
                 </div>
                 <HpBars hp={r.hp} />
                 <div className="text-right">

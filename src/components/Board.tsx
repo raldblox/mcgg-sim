@@ -74,7 +74,7 @@ export default function Board({
                 }}
                 draggable={!!u}
                 onDragStart={(e) => u && e.dataTransfer.setData("unit", u.uid)}
-                title={u && h ? `${h.name}: ${[...h.traits, ...(u.crystal ? [`${u.crystal} (crystal)`] : [])].join(" · ")}` : undefined}
+                title={u && h ? `${h.name}: ${h.traits.join(" · ")}${u.crystal ? ` · ◆ +1 ${u.crystal} (crystal)` : ""}` : undefined}
                 style={u && heat?.values[u.uid] ? { background: `color-mix(in srgb, ${heat.color} ${Math.round(12 + heat.values[u.uid].v * 60)}%, var(--color-panel-2))` } : undefined}
                 className={`group relative flex aspect-[0.86] flex-col items-center justify-center gap-1 rounded-lg border text-center transition-colors ${
                   selected
@@ -125,9 +125,9 @@ export default function Board({
                     )}
                     {/* Synergies appear on hover/focus only, to keep the board clean. */}
                     <span className="pointer-events-none absolute inset-x-1 bottom-1 hidden flex-wrap justify-center gap-0.5 group-hover:flex group-focus-visible:flex">
-                      {[...h.traits, ...(u.crystal ? [u.crystal] : [])].map((t) => (
+                      {[...h.traits, ...(u.crystal && !h.traits.includes(u.crystal) ? [u.crystal] : [])].map((t) => (
                         <span key={t} className="rounded px-1 text-[9px] font-semibold leading-tight" style={{ background: SYNERGY_BY_NAME[t]?.color ?? "#555", color: "#0c0e13" }}>
-                          {t}
+                          {t === u.crystal ? `◆ ${t}` : t}
                         </span>
                       ))}
                     </span>

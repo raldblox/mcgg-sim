@@ -74,12 +74,23 @@ export default function HowItWorks({ onClose }: { onClose: () => void }) {
         </section>
 
         <section>
+          <h3 className="mb-1 font-semibold text-text">6. High roll, low roll and the whole game</h3>
+          <p>
+            Collections have high-roll boards (2★, expensive heroes) and low-roll boards (capacity 5–8, cheap heroes
+            rerolled to 3★). SPECTRE 6 with a 2★ Valentina adds a 1★ Alpha. Echomancer 2 (often one Echomancer and a
+            blessing) keeps a grown 2★ Chrono Wanderer that fights without a capacity slot. The Whole game view plays
+            8-player matches from round 1 with gold, EXP, shop odds, a shared hero pool and stars: plans that keep the
+            Wanderer open with Echomancer 4, sell the extras once it&apos;s 2★, then build the real lineup.
+          </p>
+        </section>
+
+        <section>
           <h3 className="mb-1 font-semibold text-text">What it doesn&apos;t cover</h3>
           <ul className="list-disc space-y-0.5 pl-5">
-            <li>Skill effects that aren&apos;t damage (stuns, knock-ups, summons, healing allies), and how many enemies a skill hits</li>
+            <li>Some skill effects (skill summons like Melissa&apos;s dolls, healing allies); stuns, shields and skill area are approximated</li>
             <li>Items and Go Go Cards. Commander skills are shown in the Commander panel with a rough fit check, but don&apos;t change power</li>
             <li>Targeting, movement, range and what your opponent is playing</li>
-            <li>Contested heroes and how hard a lineup is to assemble</li>
+            <li>In the Whole game: real players&apos; decisions, Go Go Cards, items, creep drops and the exact round structure (assumed)</li>
           </ul>
         </section>
 

@@ -32,6 +32,8 @@ export type Lineup = {
   wanderer?: string;
   /** Echo Energy hasn't reached 100 yet, so no Chrono Wanderer (used by the game simulator). */
   noSummon?: boolean;
+  /** The Chrono Wanderer's star: it joins at 1★ and grows to 2★ during the match (default 2★, grown). */
+  wandererStar?: 1 | 2;
 };
 
 export const emptyLineup = (): Lineup => ({
@@ -105,9 +107,11 @@ export const CHRONO_WANDERERS = ["bane", "gatotkaca", "moskov"];
 export const TYPICAL_WANDERER = "gatotkaca";
 
 /**
- * Echomancer 2+ summons one random 5-Gold Chrono Wanderer that joins battles once Echo Energy hits 100.
+ * Echomancer summons one random 5-Gold Chrono Wanderer that joins battles once Echo Energy hits 100.
  * It's a summon, so it never uses a capacity slot; it stands on a free tile (melee front, ranged back).
- * Assumed 1★ at Echomancer 2 and 2★ at Echomancer 4+ (the game doesn't say).
+ * Owner (in game): open with Echomancer 4–6 to build Echo Energy fast; once the summon is 2★, sell
+ * them and keep Echomancer 2 alive with one Echomancer + an Echomancer blessing (crystal) while the real
+ * lineup goes in. So boards here need Echomancer 2 (heroes + crystals + blessings) and get the grown 2★.
  */
 export function summonUnit(l: Lineup): Unit | null {
   if (l.noSummon) return null;
@@ -126,7 +130,7 @@ export function summonUnit(l: Lineup): Unit | null {
   const cols = [3, 2, 4, 1, 5, 0, 6];
   for (const row of rows) for (const col of cols) {
     if (!taken.has(`${row}:${col}`)) {
-      return { uid: "summon", heroId, star: echo >= 4 ? 2 : 1, row, col, summon: true };
+      return { uid: "summon", heroId, star: l.wandererStar ?? 2, row, col, summon: true };
     }
   }
   return null;
@@ -398,7 +402,7 @@ export function scoreLineup(l: Lineup): Score {
 
 /** Grade relative to what a strong board at this level usually reaches. */
 export function gradeFor(power: number, level: number): Score["grade"] {
-  const par = PAR_BY_LEVEL[Math.max(1, Math.min(11, level))] ?? 740;
+  const par = PAR_BY_LEVEL[Math.max(1, Math.min(11, level))] ?? 765;
   const r = power / par;
   if (r >= 1.15) return "S";
   if (r >= 0.95) return "A";
@@ -409,7 +413,7 @@ export function gradeFor(power: number, level: number): Score["grade"] {
 
 // Par = 85% of the optimizer's best 2-star board per capacity: shop costs, rarity caps, 1 crystal (npm run calibrate).
 export const PAR_BY_LEVEL: Record<number, number> = {
-  1: 55, 2: 105, 3: 150, 4: 195, 5: 260, 6: 345, 7: 415, 8: 525, 9: 625, 10: 740, 11: 840,
+  1: 75, 2: 125, 3: 170, 4: 215, 5: 280, 6: 355, 7: 430, 8: 545, 9: 645, 10: 765, 11: 860,
 };
 
 function warnings(l: Lineup, active: ActiveSynergy[]): string[] {

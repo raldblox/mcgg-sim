@@ -2,7 +2,7 @@ import { simulate } from "./battle";
 import { fillCrystals } from "./crystal";
 import { HEROES, HERO_BY_ID, defaultRow } from "./heroes";
 import { ECONOMY, EXP_TO_REACH, POOL_COPIES, SHOP_ODDS, baseDamage } from "./rules";
-import { CHRONO_WANDERERS, countSynergies, unitBase, type Lineup, type Unit } from "./score";
+import { CHRONO_WANDERERS, countSynergies, summonUnit, unitBase, type Lineup, type Unit } from "./score";
 
 // A whole match, round 1 to the end: 8 players share one hero pool, earn gold (base, interest,
 // streaks), level up with EXP, roll 5-hero shops at the real odds, buy copies (3 = 2★, 9 = 3★),
@@ -28,6 +28,10 @@ export const GAME = {
   econFloor: 20, // interest is capped at 20 gold (2 per 10, max 4)
   maxRollsPerRound: 25,
   crystalFromStage: 2, // Choice Magic Crystal at the start of stage II
+  /** Chrono Wanderer joins at 100 Echo Energy (1★) and is assumed grown to 2★ at this much energy. */
+  wandererGrowsAt: 200,
+  /** Echomancers an opener runs while charging (Echomancer 4 from 1–3 Gold heroes). */
+  openerEchomancers: 4,
 };
 
 /** Level a high-roll player aims for at each stage and round (standard curve). */
@@ -68,6 +72,8 @@ export type PlayerResult = {
   wins: number;
   losses: number;
   rolls: number;
+  /** Round the Chrono Wanderer reached 2★ (Echomancer opener), null if it never did / no opener. */
+  summonRound: number | null;
 };
 
 export type GameResult = { players: PlayerResult[]; rounds: number };
@@ -89,6 +95,8 @@ type Player = {
   needs: Map<string, number>; // copies wanted per target hero
   rolledDown: boolean;
   commander?: { win: number; loss: number };
+  echoPlan: boolean; // the plan keeps a Chrono Wanderer, so it opens with Echomancers
+  openerSold: boolean;
 };
 
 const COPIES_FOR = { 1: 1, 2: 3, 3: 9 } as const;
@@ -128,9 +136,10 @@ export function playGame(plans: Plan[], opts: GameOptions = {}): GameResult {
     plan, hp: GAME.startHp, gold: ECONOMY.startGold, level: ECONOMY.startLevel, exp: 0,
     copies: new Map(), streak: 0, energy: 0, milestones: new Set(), gifts: new Set(),
     wanderer: CHRONO_WANDERERS[Math.floor(rand() * 3)], dead: null, rolledDown: false,
+    echoPlan: !!summonUnit({ ...plan.target, noSummon: false }), openerSold: false,
     needs: needsFor(plan.target),
     commander: i === 0 ? opts.commander : undefined,
-    result: { planId: plan.id, place: 0, hp: 0, snapshots: [], onlineRound: null, wins: 0, losses: 0, rolls: 0 },
+    result: { planId: plan.id, place: 0, hp: 0, snapshots: [], onlineRound: null, wins: 0, losses: 0, rolls: 0, summonRound: null },
   }));
 
   const take = (id: string) => {
@@ -161,11 +170,17 @@ export function playGame(plans: Plan[], opts: GameOptions = {}): GameResult {
   const lowDone = (p: Player) =>
     ![...p.needs.entries()].some(([id, n]) => n >= 9 && (p.copies.get(id) ?? 0) < 9);
 
+  // Echomancer opener (owner, in game): plans that keep a Chrono Wanderer (Echomancer 2 in the final board,
+  // often one Echomancer + a blessing) open with Echomancer 4 from cheap Echomancers to build Echo Energy
+  // fast. Once the summon is 2★, the extra Echomancers are sold and the real lineup goes in.
+  const echoPlan = (p: Player) => p.echoPlan;
+  const charging = (p: Player) => p.echoPlan && p.energy < GAME.wandererGrowsAt;
   const value = (p: Player, id: string, n: number) => {
     const star = starOf(n);
     if (!star) return 0;
     const v = unitBase({ uid: "v", heroId: id, star, row: 0, col: 0 });
-    return v * (p.needs.has(id) ? 1.35 : 1);
+    const opener = charging(p) && HERO_BY_ID[id].traits.includes("Echomancer");
+    return v * (p.needs.has(id) ? 1.35 : 1) * (opener ? 2 : 1);
   };
 
   const sellExtras = (p: Player) => {
@@ -189,7 +204,11 @@ export function playGame(plans: Plan[], opts: GameOptions = {}): GameResult {
       const have = p.copies.get(id) ?? 0;
       const need = p.needs.get(id) ?? 0;
       let buy = false;
+      const echoHeroes = owned(p).filter(([x]) => HERO_BY_ID[x].traits.includes("Echomancer")).length;
       if (need && have < need) buy = true;
+      // Opener: cheap Echomancers up to Echomancer 4 while the Wanderer hasn't grown yet.
+      else if (!have && charging(p) && echoHeroes < GAME.openerEchomancers &&
+        HERO_BY_ID[id].traits.includes("Echomancer") && cost <= 3) buy = true;
       else if (!need && p.gold - cost >= floor) {
         const distinct = owned(p).length;
         // Fillers: fill empty slots, pair cheap heroes toward 2★, and upgrade the weakest slot.
@@ -287,6 +306,7 @@ export function playGame(plans: Plan[], opts: GameOptions = {}): GameResult {
     let l: Lineup = {
       title: p.plan.focus, level: p.level, units, bonus: {}, lightstickCounts: false,
       wanderer: p.wanderer, noSummon: p.energy < 100,
+      wandererStar: p.energy >= GAME.wandererGrowsAt ? 2 : 1,
     };
     if (stage >= GAME.crystalFromStage) {
       const holder = t.units.find((u) => u.crystal);
@@ -305,6 +325,17 @@ export function playGame(plans: Plan[], opts: GameOptions = {}): GameResult {
     const allies = board.units.filter((u) => !u.mountOf).length;
     const gain = { 2: [6, 1], 4: [16, 2], 6: [22, 3] }[tier]!;
     p.energy = Math.min(999, p.energy + gain[0] + gain[1] * allies);
+    // The summon is 2★: sell the opener's extra Echomancers (the plan's own stay).
+    if (p.echoPlan && !p.openerSold && p.energy >= GAME.wandererGrowsAt) {
+      p.openerSold = true;
+      p.result.summonRound = roundIndex;
+      for (const [id, n] of owned(p)) {
+        if (!HERO_BY_ID[id].traits.includes("Echomancer") || p.needs.has(id)) continue;
+        p.copies.delete(id);
+        pool.set(id, (pool.get(id) ?? 0) + n);
+        p.gold += HERO_BY_ID[id].cost * n;
+      }
+    }
     // Milestone rewards (gold and EXP only; chests and free heroes aren't modelled).
     const rewards: [number, number, number][] = [[300, 17, 12], [600, 28, 0], [999, 30, 0]];
     for (const [at, gold, exp] of rewards) {
@@ -456,15 +487,18 @@ export type PlanStats = {
   top4: number; // share of games in the top 4
   first: number; // share of games won
   avgOnline: number | null; // average round the full target board was out
+  avgSummon: number | null; // average round the Chrono Wanderer reached 2★
+  summonShare: number; // share of games where it did
   hpByStage: number[]; // average HP at the end of each stage (dead = 0)
 };
 
 /** Aggregate many games into per-plan stats. */
 export function aggregate(results: GameResult[]): Map<string, PlanStats> {
-  const acc = new Map<string, { n: number; place: number; top4: number; first: number; online: number[]; hp: number[][] }>();
+  const acc = new Map<string, { n: number; place: number; top4: number; first: number; online: number[]; summon: number[]; hp: number[][] }>();
   for (const g of results) {
     for (const p of g.players) {
-      const a = acc.get(p.planId) ?? { n: 0, place: 0, top4: 0, first: 0, online: [], hp: [] };
+      const a = acc.get(p.planId) ?? { n: 0, place: 0, top4: 0, first: 0, online: [], summon: [], hp: [] };
+      if (p.summonRound !== null) a.summon.push(p.summonRound);
       a.n++;
       a.place += p.place;
       if (p.place <= 4) a.top4++;
@@ -482,6 +516,8 @@ export function aggregate(results: GameResult[]): Map<string, PlanStats> {
     out.set(id, {
       planId: id, games: a.n, avgPlace: a.place / a.n, top4: a.top4 / a.n, first: a.first / a.n,
       avgOnline: a.online.length ? a.online.reduce((x, y) => x + y, 0) / a.online.length : null,
+      avgSummon: a.summon.length ? a.summon.reduce((x, y) => x + y, 0) / a.summon.length : null,
+      summonShare: a.summon.length / a.n,
       hpByStage: a.hp.map((xs) => xs.reduce((x, y) => x + y, 0) / Math.max(1, xs.length)),
     });
   }

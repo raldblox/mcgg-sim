@@ -541,7 +541,7 @@ export default function Builder() {
               />
               {summonUnit(lineup) && (
                 <label className="mt-2 flex items-center justify-center gap-2 text-[11px] text-muted">
-                  Echomancer summons a Chrono Wanderer (random each match, no capacity slot):
+                  Echomancer 2 keeps a grown 2★ Chrono Wanderer (random each match, no capacity slot):
                   <select
                     value={lineup.wanderer ?? TYPICAL_WANDERER}
                     onChange={(e) => setLineup({ ...lineup, wanderer: e.target.value })}

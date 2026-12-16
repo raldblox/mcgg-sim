@@ -48,6 +48,7 @@ const out = plans.map((p) => {
     id: p.id, cap: p.cap, roll: p.roll, focus: p.focus, code: encodeLineup(p.target),
     games: s.games, avgPlace: +s.avgPlace.toFixed(2), top4: +s.top4.toFixed(3), first: +s.first.toFixed(3),
     online: s.avgOnline === null ? null : +s.avgOnline.toFixed(1),
+    summon: s.avgSummon === null ? null : +s.avgSummon.toFixed(1), summonShare: +s.summonShare.toFixed(2),
     hp: s.hpByStage.map((x) => Math.round(x)),
     path: typical?.snapshots.map((x) => ({ s: x.stage, hp: x.hp, lv: x.level, g: x.gold, d: +x.done.toFixed(2), b: x.board.map((u) => `${u.heroId}:${u.star}`) })) ?? [],
   };

@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import portraits from "@/data/portraits.json";
 import { COST_COLORS, type Hero } from "@/lib/heroes";
+
+// Portraits that exist on this machine (scripts/portraits.mjs); empty on the public site.
+const HAS_PORTRAIT = new Set<string>(portraits as string[]);
 
 const initials = (name: string) => {
   const parts = name.replace(/-/g, " ").split(" ").filter(Boolean);
@@ -23,12 +27,13 @@ export default function HeroToken({
   star?: number;
 }) {
   const color = COST_COLORS[hero.cost];
-  const [noIcon, setNoIcon] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const noIcon = failed || !HAS_PORTRAIT.has(hero.id);
   const img = useRef<HTMLImageElement>(null);
   // A missing file can fail before React attaches onError (server-rendered <img>), so check once mounted.
   useEffect(() => {
     const el = img.current;
-    if (el && el.complete && el.naturalWidth === 0) setNoIcon(true);
+    if (el && el.complete && el.naturalWidth === 0) setFailed(true);
   }, [hero.id]);
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }}>
@@ -57,7 +62,7 @@ export default function HeroToken({
           width={size}
           height={size}
           draggable={false}
-          onError={() => setNoIcon(true)}
+          onError={() => setFailed(true)}
           style={{
             width: size,
             height: size,
