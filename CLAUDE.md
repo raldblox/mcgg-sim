@@ -245,7 +245,7 @@ Manual smoke test after UI changes: load both Examples; open Melissa's settings;
 ## 9. Deploying to Vercel
 
 - **Live: https://mcgg-sim.vercel.app** (first deployed 2026-12-16). Vercel project `mcgg-sim` under the owner's account, linked in `.vercel/` (git-ignored).
-- Deploy: `npm run build` must pass, then `vercel deploy --prod --yes` from the project folder. GitHub pushes do **not** deploy by themselves unless the repo is connected (`vercel git connect`).
+- Deploy: `npm run build` must pass. The repo is connected to Vercel: **every push to `main` deploys to production** (checked 2026-12-16: the push created a production deployment with a `git-main` alias). `vercel deploy --prod --yes` also works for a manual deploy.
 - `.vercelignore` keeps `public/heroes/` (personal-use portraits) and `captures/` out of deploys; the live site shows the original badges. Never remove those lines.
 - Per-deployment URLs (`mcgg-xxxx-raldblox.vercel.app`) redirect to a Vercel login (deployment protection); the production alias is public.
 
