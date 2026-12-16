@@ -18,6 +18,7 @@ export type Unit = {
   crystal?: string; // extra synergy from a Magic Crystal or blessing
   mountOf?: string; // uid of the rider this unit carries (same tile)
   items?: string[]; // equipment ids (lib/items.ts)
+  summon?: boolean; // the Chrono Wanderer (derived, never stored on a board)
 };
 
 export type Lineup = {
@@ -27,6 +28,10 @@ export type Lineup = {
   bonus: Record<string, number>; // +N to a synergy (blessings)
   lightstickCounts: boolean; // treat the Fan as a Starbelle
   commander?: { id: string; level: number }; // shown separately; never changes power
+  /** Which Chrono Wanderer Echomancer summoned this match (random in game); default = the typical one. */
+  wanderer?: string;
+  /** Echo Energy hasn't reached 100 yet, so no Chrono Wanderer (used by the game simulator). */
+  noSummon?: boolean;
 };
 
 export const emptyLineup = (): Lineup => ({
@@ -93,6 +98,40 @@ export function unitTraits(u: Unit): string[] {
   return t;
 }
 
+// ---- Chrono Wanderer (Echomancer summon) ---------------------------------
+
+export const CHRONO_WANDERERS = ["bane", "gatotkaca", "moskov"];
+/** The middle one by strength, used when the board doesn't say which one it got. */
+export const TYPICAL_WANDERER = "gatotkaca";
+
+/**
+ * Echomancer 2+ summons one random 5-Gold Chrono Wanderer that joins battles once Echo Energy hits 100.
+ * It's a summon, so it never uses a capacity slot; it stands on a free tile (melee front, ranged back).
+ * Assumed 1★ at Echomancer 2 and 2★ at Echomancer 4+ (the game doesn't say).
+ */
+export function summonUnit(l: Lineup): Unit | null {
+  if (l.noSummon) return null;
+  const seen = new Set<string>();
+  let crystals = 0;
+  for (const u of l.units) {
+    if (HERO_BY_ID[u.heroId].traits.includes("Echomancer")) seen.add(u.heroId);
+    if (u.crystal === "Echomancer") crystals++;
+  }
+  const echo = seen.size + crystals + (l.bonus["Echomancer"] ?? 0);
+  if (echo < 2) return null;
+  const heroId = l.wanderer && CHRONO_WANDERERS.includes(l.wanderer) ? l.wanderer : TYPICAL_WANDERER;
+  const taken = new Set(l.units.map((u) => `${u.row}:${u.col}`));
+  const st = heroStats(heroId, 2);
+  const rows = st.range <= 1 ? [0, 1, 2] : [2, 1, 0];
+  const cols = [3, 2, 4, 1, 5, 0, 6];
+  for (const row of rows) for (const col of cols) {
+    if (!taken.has(`${row}:${col}`)) {
+      return { uid: "summon", heroId, star: echo >= 4 ? 2 : 1, row, col, summon: true };
+    }
+  }
+  return null;
+}
+
 // ---- Synergy counting ----------------------------------------------------
 
 export type ActiveSynergy = {
@@ -141,7 +180,7 @@ export function countSynergies(l: Lineup): ActiveSynergy[] {
 export type Stats = Required<Omit<Mod, "target">>;
 const zero = (): Stats => ({
   dmg: 0, atk: 0, magic: 0, phys: 0, as: 0, critC: 0, critD: 0, pen: 0, def: 0,
-  shield: 0, dr: 0, ls: 0, mana: 0, heal: 0, basic: 0, double: 0, cheer: 0, mountShare: 0,
+  shield: 0, dr: 0, ls: 0, mana: 0, heal: 0, basic: 0, double: 0, cheer: 0, mountShare: 0, skill: 0, hp: 0,
 });
 
 function add(s: Stats, m: Mod) {
@@ -193,7 +232,9 @@ export type SynergyState = {
 /** Which synergy bonuses each fighter gets. Shared by the score and the battle simulator. */
 export function synergyState(l: Lineup): SynergyState {
   const active = countSynergies(l);
+  const summon = summonUnit(l);
   const fighters = l.units.filter((u) => !u.mountOf);
+  if (summon) fighters.push(summon);
   const mountFor: Record<string, Unit> = {};
   for (const u of l.units) if (u.mountOf) mountFor[u.mountOf] = u;
 
@@ -216,7 +257,9 @@ export function synergyState(l: Lineup): SynergyState {
         const isMember =
           traits.includes(a.name) ||
           (mounted ? unitTraits(mounted).includes(a.name) : false) ||
-          (a.name === "Starbelle" && l.lightstickCounts && u === fan);
+          (a.name === "Starbelle" && l.lightstickCounts && u === fan) ||
+          // Chrono Wanderer: "gains the attribute bonuses of the Echomancer synergy".
+          (a.name === "Echomancer" && traits.includes("Chrono Wanderer"));
         let hit = false;
         switch (m.target) {
           case "members": hit = isMember; break;
@@ -277,9 +320,9 @@ export function combatProfiles(l: Lineup, st0: SynergyState = synergyState(l)): 
       unit: u, hero: h, st, s, mount,
       atk: st.atk * (1 + atkPct / 100) + flatAtk,
       as: st.as * (1 + s.as / 100) * (1 + s.double / 100) * itemAs,
-      hp: (st.hp + (ms ? (A.mountHpShare / 100) * ms.hp : 0)) * (1 + (fx?.hp ?? 0) / 100),
+      hp: (st.hp + (ms ? (A.mountHpShare / 100) * ms.hp : 0)) * (1 + (fx?.hp ?? 0) / 100) * (1 + s.hp / 100),
       penPct: Math.min(80, fx?.pen ?? 0),
-      skillBonus: fx?.skill ?? 0,
+      skillBonus: (fx?.skill ?? 0) + s.skill,
       manaCast: fx?.manaCast ?? 0,
       hpHit: fx?.hpHit ?? 0,
     };
@@ -355,7 +398,7 @@ export function scoreLineup(l: Lineup): Score {
 
 /** Grade relative to what a strong board at this level usually reaches. */
 export function gradeFor(power: number, level: number): Score["grade"] {
-  const par = PAR_BY_LEVEL[Math.max(1, Math.min(11, level))] ?? 720;
+  const par = PAR_BY_LEVEL[Math.max(1, Math.min(11, level))] ?? 740;
   const r = power / par;
   if (r >= 1.15) return "S";
   if (r >= 0.95) return "A";
@@ -366,7 +409,7 @@ export function gradeFor(power: number, level: number): Score["grade"] {
 
 // Par = 85% of the optimizer's best 2-star board per capacity: shop costs, rarity caps, 1 crystal (npm run calibrate).
 export const PAR_BY_LEVEL: Record<number, number> = {
-  1: 40, 2: 80, 3: 125, 4: 170, 5: 225, 6: 305, 7: 375, 8: 485, 9: 620, 10: 720, 11: 810,
+  1: 55, 2: 105, 3: 150, 4: 195, 5: 260, 6: 345, 7: 415, 8: 525, 9: 625, 10: 740, 11: 840,
 };
 
 function warnings(l: Lineup, active: ActiveSynergy[]): string[] {

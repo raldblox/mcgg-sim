@@ -10,7 +10,110 @@ import { SYNERGIES, SYNERGY_BY_NAME } from "./synergies";
 // The "field": one strong board built around each synergy, for a level. Boards are
 // ranked by simulated fights against every other board in the field (both sides).
 
-export type FieldBoard = { id: string; focus: string; lineup: Lineup };
+export type FieldBoard = {
+  id: string;
+  focus: string;
+  lineup: Lineup;
+  /** "low": a reroll board (cheap heroes at 3★, few 4/5-Gold); otherwise a high-roll 2★ board. */
+  roll?: "low";
+};
+
+/** Combat synergies only (not Chrono Wanderer / gold-only ones), for shapes like "6-4" or "6-2-2". */
+export function shapeOf(l: Lineup): string {
+  const tiers = countSynergies(l)
+    .filter((a) => a.tier && a.name !== "Chrono Wanderer" && a.tier.n >= 2)
+    .map((a) => a.tier!.n)
+    .sort((a, b) => b - a)
+    .slice(0, 3);
+  return tiers.join("-") || "none";
+}
+
+/** Low roll at this capacity: which costs get rerolled to 3★, how many, and how few expensive heroes. */
+export function lowRollPlan(level: number): { threeStarCost: number; threeStarMax: number; caps: Record<number, number> } | null {
+  if (level < 5 || level > 8) return null;
+  return {
+    threeStarCost: level <= 5 ? 2 : 3,
+    threeStarMax: level <= 5 ? 2 : 3,
+    // Gold goes into rolling, so expensive heroes are rarer than on a high-roll board.
+    caps: { 4: level >= 8 ? 2 : level >= 6 ? 1 : 0, 5: 0 },
+  };
+}
+
+/**
+ * SPECTRE 6 + a 2★ Valentina gifts Alpha (7 Gold, only 3 copies, so 1★). Adds him on a free slot or
+ * in place of the hero he beats by most, as long as SPECTRE stays at 6.
+ */
+export function giftAlpha(l: Lineup): Lineup {
+  const has = (id: string) => l.units.some((u) => u.heroId === id);
+  if (has("alpha") || !l.units.some((u) => u.heroId === "valentina" && u.star >= 2)) return l;
+  const spectre = (x: Lineup) => countSynergies(x).find((a) => a.name === "SPECTRE")?.count ?? 0;
+  if (spectre(l) < 6) return l;
+  const alpha = { uid: `alpha-${l.units.length}`, heroId: "alpha", star: 1 as const, row: 0, col: 0 };
+  const cands: Lineup[] = [];
+  const slots = l.units.filter((u) => !u.mountOf).length;
+  if (slots < l.level) cands.push({ ...l, units: [...l.units, alpha] });
+  for (const u of l.units) {
+    if (u.heroId === "valentina" || u.mountOf || l.units.some((m) => m.mountOf === u.uid)) continue;
+    const units = l.units.filter((x) => x.uid !== u.uid).concat(alpha);
+    const c = fillCrystals({ ...l, units }, DEFAULT_CRYSTALS);
+    if (spectre(c) >= 6) cands.push(c);
+  }
+  let best = l, bestP = scoreLineup(l).power;
+  for (const c of cands) {
+    const a = autoArrange(c);
+    const p = scoreLineup(a).power;
+    if (p > bestP) { best = a; bestP = p; }
+  }
+  return best === l ? l : { ...best, title: boardName(best) };
+}
+
+/**
+ * The best board that runs every target synergy at its tier (e.g. Starbelle 6 + Mage 4), for
+ * comparing shapes: deep 6-6, 6-4, or one 6 with 2s. Null when it can't fit.
+ */
+export function shapeArchetype(level: number, targets: [string, number][], opts: BuildOpts = {}): Lineup | null {
+  const maxCost = opts.maxCost ?? maxShopCost(level);
+  const caps = opts.rarity === false ? undefined : rarityCaps(level);
+  const star = opts.star ?? 2;
+  const banned = new Set(opts.banned ?? []);
+  const lock: string[] = [];
+  const costCount = (c: number) => lock.filter((id) => HERO_BY_ID[id].cost === c).length;
+  const strength = (id: string) => unitBase({ uid: "x", heroId: id, star, row: 0, col: 0 });
+  // A crystal can add one to the first target.
+  const crystal = CRYSTAL_SYNERGIES.includes(targets[0][0]) ? 1 : 0;
+  for (const [syn, n] of targets) {
+    const need = n - (syn === targets[0][0] ? crystal : 0);
+    const members = HEROES
+      .filter((h) => !h.special && h.cost <= maxCost && h.traits.includes(syn) && !banned.has(h.id))
+      // Heroes that also serve another target first, then the strongest.
+      .sort((a, b) => {
+        const both = (h: typeof a) => targets.filter(([t]) => h.traits.includes(t)).length;
+        return both(b) - both(a) || strength(b.id) - strength(a.id);
+      });
+    for (const h of members) {
+      if (lock.filter((id) => HERO_BY_ID[id].traits.includes(syn)).length >= need) break;
+      if (lock.includes(h.id)) continue;
+      if (caps && h.cost in caps && costCount(h.cost) >= caps[h.cost]) continue;
+      lock.push(h.id);
+    }
+    if (lock.filter((id) => HERO_BY_ID[id].traits.includes(syn)).length < need) return null;
+  }
+  if (lock.length > level) return null;
+  const [top] = optimize({
+    level, locked: lock, banned: [...banned], bonus: {}, lightstickCounts: false,
+    star, includeSpecial: false, maxCost, beam: 6, maxByCost: caps,
+  });
+  if (!top) return null;
+  let l = top.lineup;
+  const first = targets[0][0];
+  const cnt = countSynergies(l).find((a) => a.name === first)?.count ?? 0;
+  if (cnt < targets[0][1]) l = withCrystal(l, first) ?? l;
+  l = fillCrystals(l, opts.crystals ?? DEFAULT_CRYSTALS);
+  const act = new Map(countSynergies(l).map((a) => [a.name, a.count]));
+  if (targets.some(([t, n]) => (act.get(t) ?? 0) < n)) return null;
+  l = giftAlpha(autoArrange({ ...l, title: "" }));
+  return { ...l, title: boardName(l) };
+}
 
 /** Short name like "SPECTRE 6 · Mage 4" from the board's active synergies. */
 export function boardName(l: Lineup): string {
@@ -27,6 +130,8 @@ export type BuildOpts = {
   crystals?: number;
   /** Realistic 4/5-Gold counts for the capacity (default on). */
   rarity?: boolean;
+  /** Low roll: cheap heroes at 3★ (see lowRollPlan). */
+  lowRoll?: boolean;
 };
 
 /** The strongest board at this capacity that runs the given synergy as high as it can go. */
@@ -34,7 +139,9 @@ export function archetype(level: number, synergy: string, opts: BuildOpts = {}):
   const maxCost = opts.maxCost ?? maxShopCost(level);
   const star = opts.star ?? 2;
   const crystals = opts.crystals ?? DEFAULT_CRYSTALS;
-  const caps = opts.rarity === false ? undefined : rarityCaps(level);
+  const low = opts.lowRoll ? lowRollPlan(level) : null;
+  if (opts.lowRoll && !low) return null;
+  const caps = low ? low.caps : opts.rarity === false ? undefined : rarityCaps(level);
   const banned = new Set(opts.banned ?? []);
   // A crystal on the focus synergy counts as one more member (only for synergies a crystal can offer).
   const useCrystal = crystals > 0 && CRYSTAL_SYNERGIES.includes(synergy) ? 1 : 0;
@@ -67,13 +174,14 @@ export function archetype(level: number, synergy: string, opts: BuildOpts = {}):
   const [top] = optimize({
     level, locked: lock.slice(0, level), banned: [...banned], bonus: {}, lightstickCounts: false,
     star, includeSpecial: false, maxCost, beam: 10, maxByCost: caps,
+    threeStarCost: low?.threeStarCost, threeStarMax: low?.threeStarMax,
   });
   if (!top) return null;
   let l = top.lineup;
   const count = countSynergies(l).find((a) => a.name === synergy)?.count ?? 0;
   if (useCrystal && count < target.n) l = withCrystal(l, synergy) ?? l;
   l = fillCrystals(l, crystals);
-  l = autoArrange({ ...l, title: "" });
+  l = giftAlpha(autoArrange({ ...l, title: "" }));
   return { ...l, title: boardName(l) };
 }
 
@@ -105,7 +213,14 @@ export function buildField(level: number, opts: FieldOpts = {}): FieldBoard[] {
   return out;
 }
 
-export type FieldOpts = BuildOpts & { seed?: number; variants?: boolean | number };
+export type FieldOpts = BuildOpts & {
+  seed?: number;
+  variants?: boolean | number;
+  /** Add low-roll (reroll, 3★ cheap heroes) boards at capacity 5–9 (default on). */
+  lowRolls?: boolean;
+  /** Add shape boards (6-6, 6-4, 4-4…) at capacity 7+ (default on). */
+  shapes?: boolean;
+};
 
 /** Same as buildField, but yields to the page between synergies and reports progress. */
 export async function buildFieldAsync(
@@ -116,7 +231,7 @@ export async function buildFieldAsync(
 ): Promise<FieldBoard[] | null> {
   const out: FieldBoard[] = [];
   const gen = fieldSteps(level, opts, out);
-  const total = SYNERGIES.length;
+  const total = SYNERGIES.length * 2 + 2;
   let i = 0;
   while (!gen.next().done) {
     if (isCancelled?.()) return null;
@@ -128,10 +243,10 @@ export async function buildFieldAsync(
 
 function* fieldSteps(level: number, opts: FieldOpts, out: FieldBoard[]): Generator<void> {
   const rand = opts.seed ? rng(opts.seed) : null;
-  const push = (focus: string, l: Lineup | null, tag = "") => {
+  const push = (focus: string, l: Lineup | null, tag = "", roll?: "low") => {
     if (!l || l.units.length < Math.min(level, 2)) return;
-    if (out.some((o) => similar(o.lineup, l))) return;
-    out.push({ id: `${level}-${focus}${tag}-${out.length}`, focus, lineup: { ...l, level } });
+    if (out.some((o) => similar(o.lineup, l) && !!o.roll === !!roll)) return;
+    out.push({ id: `${level}-${focus}${tag}-${out.length}`, focus, lineup: { ...l, level }, ...(roll ? { roll } : {}) });
   };
   const maxCost = opts.maxCost ?? maxShopCost(level);
   const caps = opts.rarity === false ? undefined : rarityCaps(level);
@@ -146,7 +261,7 @@ function* fieldSteps(level: number, opts: FieldOpts, out: FieldBoard[]): Generat
     star: 2, includeSpecial: false, maxCost, beam: 12, crystals, maxByCost: caps,
   });
   if (best) {
-    const l = autoArrange(best.lineup);
+    const l = giftAlpha(autoArrange(best.lineup));
     push("Highest power", { ...l, title: boardName(l) });
   }
   yield;
@@ -170,6 +285,43 @@ function* fieldSteps(level: number, opts: FieldOpts, out: FieldBoard[]): Generat
       push(s.name, prev, `-alt${v}`);
     }
     yield;
+  }
+
+  // Low roll: the same synergies built from cheap heroes rerolled to 3★.
+  if (opts.lowRolls !== false && lowRollPlan(level)) {
+    for (const s of SYNERGIES) {
+      if (s.name === "Chrono Wanderer") continue;
+      const l = archetype(level, s.name, { ...opts, lowRoll: true, banned: [...(opts.banned ?? []), ...rerollBans(s.name)] });
+      if (l && l.units.filter((u) => u.star === 3).length >= 2) push(s.name, l, "-low", "low");
+      yield;
+    }
+  }
+
+  // Shapes: deep pairs (6-6, 6-4, 4-4) against the one-big-synergy boards above.
+  if (opts.shapes !== false && level >= 7) {
+    const deep = SYNERGIES.filter((s) => s.name !== "Chrono Wanderer" && s.tiers.some((t) => t.mods.length) && s.tiers.some((t) => t.n === 4));
+    const shapes: [number, number][] = level >= 9 ? [[6, 6], [6, 4], [4, 4]] : [[6, 4], [4, 4]];
+    const best = new Map<string, { l: Lineup; p: number; focus: string }[]>();
+    for (const [na, nb] of shapes) {
+      for (const a of deep) {
+        if (!a.tiers.some((t) => t.n === na)) continue;
+        for (const b of deep) {
+          if (a.name === b.name || !b.tiers.some((t) => t.n === nb)) continue;
+          if (na === nb && a.name > b.name) continue;
+          const l = shapeArchetype(level, [[a.name, na], [b.name, nb]], opts);
+          if (!l) continue;
+          const key = `${na}-${nb}`;
+          const list = best.get(key) ?? [];
+          list.push({ l, p: scoreLineup(l).power, focus: `${a.name} ${na} + ${b.name} ${nb}` });
+          best.set(key, list);
+        }
+      }
+      yield;
+    }
+    for (const list of best.values()) {
+      list.sort((x, y) => y.p - x.p);
+      for (const c of list.slice(0, 3)) push(c.focus, c.l, "-shape");
+    }
   }
 }
 

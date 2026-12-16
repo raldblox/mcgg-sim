@@ -5,8 +5,7 @@ import { HERO_BY_ID, defaultRow } from "@/lib/heroes";
 import { newUid } from "@/lib/optimize";
 import { boardLayers, LAYERS, type LayerKind } from "@/lib/layers";
 import {
-  emptyLineup, mechaUnit, scoreLineup, type Lineup, type Unit,
-} from "@/lib/score";
+  emptyLineup, mechaUnit, scoreLineup, type Lineup, type Unit, summonUnit, CHRONO_WANDERERS, TYPICAL_WANDERER } from "@/lib/score";
 import { decodeLineup, encodeLineup } from "@/lib/share";
 import { topOpponents } from "@/lib/field";
 import { analyze } from "@/lib/meta";
@@ -538,7 +537,20 @@ export default function Builder() {
                 onDropHero={(id, r, c) => addHero(id, [r, c])}
                 onDropUnit={(uid, r, c) => moveUnit(uid, r, c)}
                 heat={layer !== "none" && layerData ? { values: layerData[layer], color: layerInfo.color } : undefined}
+                summon={summonUnit(lineup)}
               />
+              {summonUnit(lineup) && (
+                <label className="mt-2 flex items-center justify-center gap-2 text-[11px] text-muted">
+                  Echomancer summons a Chrono Wanderer (random each match, no capacity slot):
+                  <select
+                    value={lineup.wanderer ?? TYPICAL_WANDERER}
+                    onChange={(e) => setLineup({ ...lineup, wanderer: e.target.value })}
+                    className="rounded border border-line bg-panel-2 px-1.5 py-0.5 text-text"
+                  >
+                    {CHRONO_WANDERERS.map((id) => <option key={id} value={id}>{HERO_BY_ID[id].name}</option>)}
+                  </select>
+                </label>
+              )}
               <p className="mt-2 text-center text-[11px] text-muted">
                 Click a hero below to add · drag or click to move · click a hero on the board for settings ·
                 ★ carry · ✦ Lightstick · ⬢ Mech Platform · ◆ crystal

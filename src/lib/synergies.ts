@@ -32,6 +32,8 @@ export type Mod = {
   double?: number; // % chance to hit twice
   cheer?: number; // Starbelle: % of the Fan's ATK shared
   mountShare?: number; // Frostrider: % of mount's ATK
+  skill?: number; // % skill damage
+  hp?: number; // % max HP
 };
 
 export type Tier = {
@@ -126,12 +128,12 @@ export const SYNERGIES: Synergy[] = [
     name: "Echomancer",
     kind: "faction",
     color: "#14b8a6",
-    summary: "Builds Echo Energy for gold, items and a free 5-Gold Chrono Wanderer.",
+    summary: "Builds Echo Energy (+0.03% Skill DMG and HP per point for Echomancers and the Chrono Wanderer). At 100 energy a random 5-Gold Chrono Wanderer (Bane, Gatotkaca or Moskov) joins your battles; 300/600/999 energy give gold, EXP, chests and Echomancer heroes.",
     tiers: [
-      { n: 2, text: "+6 Echo Energy per battle, +1 per ally.", mods: [], utility: 3 },
-      { n: 4, text: "+16 Echo Energy per battle, +2 per ally.", mods: [], utility: 6 },
-      { n: 6, text: "+22 Echo Energy per battle, +3 per ally.", mods: [], utility: 9 },
-      { n: 10, text: "Echo Energy maxes out, +45 Gold, then 10 Gold a round.", mods: [], utility: 25 },
+      { n: 2, text: "+6 Echo Energy per battle, +1 per ally. Chrono Wanderer joins at 100 energy.", mods: [{ target: "members", skill: 8, hp: 8 }], utility: 3, approx: true },
+      { n: 4, text: "+16 Echo Energy per battle, +2 per ally.", mods: [{ target: "members", skill: 18, hp: 18 }], utility: 6, approx: true },
+      { n: 6, text: "+22 Echo Energy per battle, +3 per ally.", mods: [{ target: "members", skill: 28, hp: 28 }], utility: 9, approx: true },
+      { n: 10, text: "Echo Energy maxes out, +45 Gold, then 10 Gold a round.", mods: [{ target: "members", skill: 30, hp: 30 }], utility: 25, approx: true },
     ],
   },
   {

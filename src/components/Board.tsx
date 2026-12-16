@@ -15,6 +15,7 @@ export default function Board({
   onDropUnit,
   compact = false,
   heat,
+  summon,
 }: {
   units: Unit[];
   selectedUid?: string | null;
@@ -26,6 +27,8 @@ export default function Board({
   compact?: boolean;
   /** Optional layer: per-unit value 0..1 (tints the tile) and a short label. */
   heat?: { values: Record<string, { v: number; label: string }>; color: string };
+  /** Echomancer's Chrono Wanderer: shown on its tile, not a board unit (no capacity slot). */
+  summon?: Unit | null;
 }) {
   const fighters = units.filter((u) => !u.mountOf);
   const mountOf = Object.fromEntries(units.filter((u) => u.mountOf).map((u) => [u.mountOf!, u]));
@@ -52,6 +55,7 @@ export default function Board({
             const key = `${r}:${c}`;
             const selected = u && u.uid === selectedUid;
             const isTarget = !u && targetTile === key;
+            const sm = !u && summon && summon.row === r && summon.col === c ? summon : null;
             return (
               <button
                 key={key}
@@ -84,6 +88,12 @@ export default function Board({
               >
                 {windy(r, c) && r === 0 && (
                   <span className="pointer-events-none absolute -top-1 left-1/2 h-1 w-6 -translate-x-1/2 rounded bg-indigo-400/70" aria-hidden="true" />
+                )}
+                {sm && (
+                  <span className="pointer-events-none flex flex-col items-center opacity-70" title="Chrono Wanderer (Echomancer summon): random each match, joins at 100 Echo Energy, no capacity slot">
+                    <HeroToken hero={HERO_BY_ID[sm.heroId]} size={size - 6} star={sm.star} />
+                    <span className="mt-1 text-[10px] font-semibold text-muted">summon</span>
+                  </span>
                 )}
                 {u && h && (
                   <>

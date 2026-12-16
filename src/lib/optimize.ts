@@ -117,12 +117,31 @@ export type OptimizeOptions = {
   beam?: number;
   crystals?: number; // Magic Crystals to place (+1 synergy each); default 0 here, callers pass 1
   maxByCost?: Record<number, number>; // e.g. {4: 3, 5: 1}: realistic counts of expensive heroes (rarityCaps)
+  /** Low roll: heroes up to this cost may be 3★ (rerolled)… */
+  threeStarCost?: number;
+  /** …and at most this many of them. */
+  threeStarMax?: number;
 };
+
+/** Low roll: the cheap heroes whose 3★ adds the most get 3★, the rest stay at the board's star. */
+export function applyThreeStars(units: Unit[], maxCost: number, max: number): Unit[] {
+  const gain = (u: Unit) =>
+    unitBase({ ...u, star: 3 }) - unitBase({ ...u, star: 2 });
+  const pick = new Set(
+    units
+      .filter((u) => !u.summon && HERO_BY_ID[u.heroId].cost <= maxCost && !HERO_BY_ID[u.heroId].special)
+      .sort((a, b) => gain(b) - gain(a))
+      .slice(0, max)
+      .map((u) => u.uid),
+  );
+  return units.map((u) => (pick.has(u.uid) ? { ...u, star: 3 as const } : u));
+}
 
 export type Suggestion = { lineup: Lineup; power: number };
 
 function build(ids: string[], o: OptimizeOptions): Lineup {
-  const units = autoPlace(ids, o.star);
+  let units = autoPlace(ids, o.star);
+  if (o.threeStarCost && o.threeStarMax) units = applyThreeStars(units, o.threeStarCost, o.threeStarMax);
   const l: Lineup = {
     title: "Suggested lineup",
     level: o.level,

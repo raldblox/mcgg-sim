@@ -147,7 +147,7 @@ export default function BattleView({
         (the game doesn&apos;t publish these): heroes move {BATTLE.moveSpeed} tiles/s to the nearest enemy;{" "}
         {ASSUMPTIONS.manaPerAttack} mana per attack and {BATTLE.manaPerHitTaken} per hit taken; base Hybrid DEF{" "}
         {BATTLE.baseDef}; Battle Acceleration from {BATTLE.accelFrom} s adds {BATTLE.accelPerSec * 100}% damage and
-        attack speed per second. Items, Go Go Cards and summoned units are not modelled.
+        attack speed per second. Items, Go Go Cards and skill summons (e.g. Melissa's dolls) are not modelled; the Echomancer Chrono Wanderer is.
       </p>
     </div>
   );

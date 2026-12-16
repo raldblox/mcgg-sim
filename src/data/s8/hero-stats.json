@@ -1,5 +1,5 @@
 {
- "source": "In-game Gallery > Hero Details, captured 2026-12-15 (patch 8.1). Transcribed from the owner's screenshots and spot-checked. Alpha and the Chrono Wanderers (Bane, Gatotkaca, Moskov) are not in the Gallery.",
+ "source": "In-game Gallery > Hero Details, captured 2026-12-15 (patch 8.1). Transcribed from the owner's screenshots and spot-checked. Alpha and the Chrono Wanderers (Bane, Gatotkaca, Moskov) are not in the Gallery. Alpha, Bane, Gatotkaca and Moskov from mcggdb.com hero pages (2026-12-16); their ATK Speed is assumed (the site lists 1 for every hero).",
  "heroes": {
   "aldous": {
    "hp": [
@@ -3105,6 +3105,269 @@
     "shape": "splash",
     "r": 1
    }
+  },
+  "alpha": {
+   "hp": [
+    5400,
+    10260,
+    100000
+   ],
+   "atk": [
+    295,
+    360,
+    1735
+   ],
+   "as": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "range": [
+    1,
+    1,
+    1
+   ],
+   "mana0": [
+    60,
+    60,
+    60
+   ],
+   "mana": [
+    60,
+    60,
+    60
+   ],
+   "skill": "Alpha, Charge!",
+   "skillAttrs": {
+    "Rift DMG": [
+     "135%",
+     "160%",
+     "1620%"
+    ],
+    "Beta DMG": [
+     "135%",
+     "160%",
+     "0%"
+    ],
+    "Charge AoE DMG": [
+     "50%",
+     "70%",
+     "0%"
+    ],
+    "Stun Duration": [
+     "1s",
+     "1s",
+     "0s"
+    ],
+    "Basic ATK Force Wave": [
+     "120%",
+     "145%",
+     "735%"
+    ]
+   },
+   "cost": 7,
+   "model": {
+    "shape": "crowd",
+    "r": 1.2,
+    "move": "leap",
+    "reach": 3
+   },
+   "physAtk": [
+    295,
+    360,
+    1735
+   ],
+   "magicAtk": [
+    295,
+    360,
+    1735
+   ],
+   "source": "mcggdb.com (not in the in-game Gallery); ATK Speed and first-cast mana assumed"
+  },
+  "bane": {
+   "hp": [
+    4985,
+    8975,
+    61825
+   ],
+   "atk": [
+    230,
+    345,
+    740
+   ],
+   "as": [
+    0.7,
+    0.7,
+    0.7
+   ],
+   "range": [
+    1,
+    1,
+    1
+   ],
+   "mana0": [
+    100,
+    100,
+    80
+   ],
+   "mana": [
+    100,
+    100,
+    80
+   ],
+   "skill": "Deadly Catch",
+   "skillAttrs": {
+    "Magic Bonus": [
+     "240%",
+     "260%",
+     "1100%"
+    ],
+    "Freeze Stun Duration": [
+     "1.2s",
+     "1.2s",
+     "2.5s"
+    ]
+   },
+   "cost": 5,
+   "model": {
+    "shape": "crowd",
+    "r": 1.5
+   },
+   "physAtk": [
+    230,
+    345,
+    740
+   ],
+   "magicAtk": [
+    230,
+    345,
+    740
+   ],
+   "source": "mcggdb.com (not in the in-game Gallery); ATK Speed and first-cast mana assumed"
+  },
+  "gatotkaca": {
+   "hp": [
+    4335,
+    7805,
+    53760
+   ],
+   "atk": [
+    250,
+    375,
+    740
+   ],
+   "as": [
+    0.7,
+    0.7,
+    0.7
+   ],
+   "range": [
+    1,
+    1,
+    1
+   ],
+   "mana0": [
+    100,
+    100,
+    100
+   ],
+   "mana": [
+    100,
+    100,
+    100
+   ],
+   "skill": "Avatar of the Guardian",
+   "skillAttrs": {
+    "Magic Bonus": [
+     "185%",
+     "265%",
+     "1135%"
+    ],
+    "Knock-up Stun Duration": [
+     "1.2s",
+     "1.2s",
+     "1.32s"
+    ],
+    "Enhanced Basic ATK DMG": [
+     "250%",
+     "250%",
+     "900%"
+    ]
+   },
+   "cost": 5,
+   "model": {
+    "shape": "crowd",
+    "r": 1.2,
+    "move": "leap",
+    "reach": 3
+   },
+   "physAtk": [
+    250,
+    375,
+    740
+   ],
+   "magicAtk": [
+    250,
+    375,
+    740
+   ],
+   "source": "mcggdb.com (not in the in-game Gallery); ATK Speed and first-cast mana assumed"
+  },
+  "moskov": {
+   "hp": [
+    3565,
+    6417,
+    44205
+   ],
+   "atk": [
+    220,
+    330,
+    705
+   ],
+   "as": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "range": [
+    4,
+    4,
+    4
+   ],
+   "mana0": [
+    80,
+    80,
+    90
+   ],
+   "mana": [
+    80,
+    80,
+    90
+   ],
+   "skill": "Spear of Destruction",
+   "skillAttrs": {
+    "Physical Bonus": [
+     "260%",
+     "275%",
+     "4000%"
+    ]
+   },
+   "cost": 5,
+   "model": {
+    "shape": "crowd",
+    "r": 1.2
+   },
+   "physAtk": [
+    220,
+    330,
+    705
+   ],
+   "magicAtk": [
+    220,
+    330,
+    705
+   ],
+   "source": "mcggdb.com (not in the in-game Gallery); ATK Speed and first-cast mana assumed"
   }
  },
  "models": "Skill models hand-mapped from each hero's in-game skill text (shape, hits per cast, movement)."

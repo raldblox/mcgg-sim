@@ -5,7 +5,7 @@ import { decodeLineup } from "./share";
 
 // Precomputed collections (npm run field): boards per capacity plus their round-robin records,
 // so the app opens instantly and only has to fight your own board against them.
-type Raw = { focus: string; code: string; w?: number; d?: number; l?: number; beats?: string[]; losesTo?: string[] };
+type Raw = { focus: string; code: string; w?: number; d?: number; l?: number; beats?: string[]; losesTo?: string[]; r?: "low" };
 const RAW = data as Record<string, Raw[]>;
 const cache = new Map<number, Ranked[]>();
 
@@ -31,6 +31,7 @@ export function rankedFor(level: number): Ranked[] {
         record: { wins: b.w ?? 0, draws: b.d ?? 0, losses: b.l ?? 0, games },
         winRate: games ? ((b.w ?? 0) + (b.d ?? 0) / 2) / games : 0,
         beats: b.beats ?? [], losesTo: b.losesTo ?? [],
+        ...(b.r ? { roll: b.r } : {}),
       };
     })
     .filter((b): b is Ranked => !!b);

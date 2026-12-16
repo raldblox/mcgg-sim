@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { rankWithMine, rankedFor } from "@/lib/field";
 import { HERO_BY_ID } from "@/lib/heroes";
-import { analyze, boardName, buildFieldAsync, tournamentAsync, type FieldBoard, type Ranked } from "@/lib/meta";
+import { analyze, boardName, buildFieldAsync, shapeOf, tournamentAsync, type FieldBoard, type Ranked } from "@/lib/meta";
 import { optimizePositions } from "@/lib/position";
 import { maxShopCost, rarityCaps } from "@/lib/rules";
 import { scoreLineup, type Lineup } from "@/lib/score";
@@ -11,23 +11,39 @@ import { SYNERGIES } from "@/lib/synergies";
 import { GRADE_COLORS } from "./ScorePanel";
 import LineupStrip from "./LineupStrip";
 import ThreeStarList from "./ThreeStarList";
+import WholeGame from "./WholeGame";
 
 const MINE = "Your board";
 const tick = () => new Promise((r) => setTimeout(r, 0));
 
 type Source = { kind: "preset" } | { kind: "live"; seed: number; aroundMine: boolean };
 
-export default function BestLineups({
-  level,
-  mine,
-  onLoad,
-  onBattle,
-}: {
+type Props = {
   level: number;
   mine: Lineup;
   onLoad: (l: Lineup) => void;
   onBattle: (opponent: FieldBoard) => void;
-}) {
+};
+
+export default function BestLineups(props: Props) {
+  const [mode, setMode] = useState<"fights" | "game">("fights");
+  return (
+    <div className="space-y-3">
+      <div className="flex flex-wrap gap-1 rounded-xl border border-line bg-panel p-1 text-sm" role="tablist">
+        {([["fights", `Fights at capacity ${props.level}`], ["game", "Whole game (round 1 → end)"]] as const).map(([m, label]) => (
+          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)}
+            className={`flex-1 rounded-lg px-3 py-1.5 font-semibold ${mode === m ? "bg-panel-2 text-text" : "text-muted"}`}>
+            {label}
+          </button>
+        ))}
+      </div>
+      {mode === "fights" ? <FightsView {...props} /> : <WholeGame mine={props.mine} onLoad={props.onLoad} />}
+    </div>
+  );
+}
+
+function FightsView({ level, mine, onLoad, onBattle }: Props) {
+  const [roll, setRoll] = useState<"all" | "high" | "low">("all");
   const [source, setSource] = useState<Source>({ kind: "preset" });
   const [ranked, setRanked] = useState<Ranked[] | null>(null);
   const [progress, setProgress] = useState("");
@@ -100,7 +116,8 @@ export default function BestLineups({
   };
 
   const shown = (ranked ?? []).filter(
-    (r) => !onlySyn || r.lineup.units.some((u) => HERO_BY_ID[u.heroId].traits.includes(onlySyn) || u.crystal === onlySyn),
+    (r) => (!onlySyn || r.lineup.units.some((u) => HERO_BY_ID[u.heroId].traits.includes(onlySyn) || u.crystal === onlySyn)) &&
+      (roll === "all" || (roll === "low") === (r.roll === "low")),
   );
   const caps = rarityCaps(level);
 
@@ -113,8 +130,10 @@ export default function BestLineups({
             <p className="mt-1 text-sm text-muted">
               A collection of different boards: the best board around each synergy plus a variant, from heroes the
               shop offers at capacity {level} (up to {maxShopCost(level)} Gold, at most {caps[4]}× 4-Gold and{" "}
-              {caps[5]}× 5-Gold), all at 2★ with one Magic Crystal (+1 synergy). Every board fights every other board
-              from both sides; the ranking is the share of fights won.
+              {caps[5]}× 5-Gold), at 2★ with one Magic Crystal (+1 synergy) — the high roll. Low-roll boards
+              (capacity 5–8) reroll cheap heroes to 3★ instead; shape boards (capacity 7+) force two deep synergies
+              (6-6, 6-4, 4-4). Every board fights every other board from both sides; the ranking is the share of
+              fights won. For economy and survival over a whole match, see Whole game.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -153,9 +172,19 @@ export default function BestLineups({
             <option value="">any synergy</option>
             {SYNERGIES.map((s) => <option key={s.name} value={s.name}>{s.name}</option>)}
           </select>
+          <span className="ml-2 flex gap-1">
+            {(["all", "high", "low"] as const).map((f) => (
+              <button key={f} onClick={() => setRoll(f)} aria-pressed={roll === f}
+                className={`rounded-md px-2 py-1 text-xs font-semibold ${roll === f ? "bg-gold text-gold-ink" : "border border-line"}`}>
+                {f === "all" ? "All" : f === "high" ? "High roll" : "Low roll"}
+              </button>
+            ))}
+          </span>
           {ranked && <span className="text-xs text-muted">{shown.length} boards</span>}
         </label>
       </section>
+
+      {ranked && <Shapes ranked={ranked} />}
 
       {mine.units.length > level && (
         <p className="rounded-xl bg-amber-500/10 px-3 py-2 text-sm text-amber-200">
@@ -183,6 +212,13 @@ export default function BestLineups({
                       {isMine ? `${MINE}: ${boardName(r.lineup)}` : boardName(r.lineup)}
                     </p>
                     <p className="text-xs text-muted">
+                      {r.roll === "low" && (
+                        <span className="mr-1 rounded bg-emerald-500/15 px-1.5 py-0.5 font-semibold text-emerald-200"
+                          title="Reroll board: cheap heroes at 3★, few expensive heroes">
+                          Low roll · 3★ {r.lineup.units.filter((u) => u.star === 3).map((u) => HERO_BY_ID[u.heroId].name).join(", ")}
+                        </span>
+                      )}
+                      <span className="mr-1 rounded bg-panel-2 px-1.5 py-0.5 font-semibold tabular-nums" title="Shape: the board's top synergy tiers">{shapeOf(r.lineup)}</span>
                       {isMine ? "" : r.focus === "Highest power" ? "Highest power score · " : `Built around ${r.focus} · `}
                       {r.record.wins}W {r.record.draws ? `${r.record.draws}D ` : ""}{r.record.losses}L · power {s.power}
                     </p>
@@ -259,5 +295,54 @@ function Details({ board, field }: { board: Ranked; field: Ranked[] }) {
       </div>
       <ThreeStarList lineup={board.lineup} compact />
     </div>
+  );
+}
+
+/** Which shape wins more: one deep synergy with 2s (6-2-2), two deep ones (6-4, 6-6), or a spread (4-4-2). */
+function Shapes({ ranked }: { ranked: Ranked[] }) {
+  const [open, setOpen] = useState(false);
+  const groups = useMemo(() => {
+    const m = new Map<string, Ranked[]>();
+    for (const r of ranked) {
+      if (r.focus === MINE || r.roll === "low") continue;
+      const k = shapeOf(r.lineup);
+      m.set(k, [...(m.get(k) ?? []), r]);
+    }
+    return [...m.entries()]
+      .map(([shape, rs]) => ({
+        shape, n: rs.length,
+        best: rs.reduce((a, b) => (b.winRate > a.winRate ? b : a)),
+        avg: rs.reduce((t, r) => t + r.winRate, 0) / rs.length,
+      }))
+      .filter((g) => g.n >= 1)
+      .sort((a, b) => b.best.winRate - a.best.winRate);
+  }, [ranked]);
+  if (groups.length < 2) return null;
+  return (
+    <section className="rounded-2xl border border-line bg-panel p-3">
+      <button onClick={() => setOpen(!open)} aria-expanded={open} className="flex w-full items-center justify-between text-left">
+        <span className="font-display text-sm font-bold">Synergy shapes: deep (6-6, 6-4) vs one big + 2s (6-2-2) vs spread (4-4-2)</span>
+        <span className="text-xs text-muted">{open ? "Hide" : `Best: ${groups[0].shape} (${Math.round(groups[0].best.winRate * 100)}%)`}</span>
+      </button>
+      {open && (
+        <table className="mt-2 w-full text-xs">
+          <thead className="text-muted">
+            <tr><th className="py-1 text-left font-normal">Shape</th><th className="text-right font-normal">Boards</th><th className="text-right font-normal">Best</th><th className="text-right font-normal">Average</th><th className="pl-3 text-left font-normal">Best board</th></tr>
+          </thead>
+          <tbody>
+            {groups.map((g) => (
+              <tr key={g.shape} className="border-t border-line">
+                <td className="py-1 font-semibold tabular-nums">{g.shape}</td>
+                <td className="text-right tabular-nums">{g.n}</td>
+                <td className="text-right tabular-nums">{Math.round(g.best.winRate * 100)}%</td>
+                <td className="text-right tabular-nums">{Math.round(g.avg * 100)}%</td>
+                <td className="truncate pl-3 text-muted">{boardName(g.best.lineup)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      {open && <p className="mt-2 text-[11px] text-muted">High-roll boards only, win share against the whole collection at this capacity.</p>}
+    </section>
   );
 }
